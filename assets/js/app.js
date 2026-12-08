@@ -236,12 +236,11 @@ function renderHome(){
     + '<div class="rd-line" id="homeRomaji"></div>'
     + '<div class="home-count" id="homeCount"></div>'
     + '<div class="home-progress"><i id="homeBar"></i></div></div>'
-    + '<p class="home-about">ここは、うたたね標本の『うちの子』31人の標本室です。<br>気になる子がいたら、標本をタップしてみてください。</p>'
-    + '<div class="guide-cards">'
-    + '<a class="guide-card" href="#/characters"><span class="gc-en">Characters</span><span class="gc-ja">31人の標本が並ぶ壁</span></a>'
-    + '<a class="guide-card" href="#/prompts"><span class="gc-en">Prompts</span><span class="gc-ja">生成プロンプトの置き場</span></a>'
-    + '<a class="guide-card" href="#/profile"><span class="gc-en">Profile</span><span class="gc-ja">部屋の主について</span></a>'
-    + '<a class="guide-card" href="#/distributed"><span class="gc-en">Distributed</span><span class="gc-ja">Xで配布中のプロンプト</span></a>'
+    + '<div class="home-guides">'
+    + '<a class="home-guide" href="#/characters"><img src="assets/home-guides/guide-characters.jpg" alt="Character List"></a>'
+    + '<a class="home-guide" href="#/prompts"><img src="assets/home-guides/guide-prompts.jpg" alt="Prompts"></a>'
+    + '<a class="home-guide" href="#/profile"><img src="assets/home-guides/guide-profile.jpg" alt="Profile"></a>'
+    + '<a class="home-guide" href="#/distributed"><img src="assets/home-guides/guide-distributed.jpg" alt="Distributed on X"></a>'
     + '</div>';
   el.innerHTML = html;
   var vp = $('#sliderVp');

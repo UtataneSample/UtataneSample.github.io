@@ -278,9 +278,7 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .home-count{font-family:var(--serif); font-size:.82rem; letter-spacing:.22em; color:var(--ink-soft); margin-top:.35rem}
 .home-progress{width:min(220px,60%); height:2px; background:var(--line); margin:.45rem auto 0}
 .home-progress i{display:block; height:100%; background:var(--gold-2); transition:width .3s ease}
-.home-about{text-align:center; color:var(--ink-soft); font-size:.92rem; margin:1.5rem 0 .4rem}
-.guide-cards{display:grid; grid-template-columns:1fr; gap:.8rem; margin:1.2rem 0 .4rem}
-@media (min-width:640px){.guide-cards{grid-template-columns:1fr 1fr}}
-.guide-card{display:block; text-decoration:none; text-align:center; background:#fffdf4; border:1px solid var(--gold-2); outline:1px solid var(--line); outline-offset:3px; padding:1rem .8rem .9rem; box-shadow:0 8px 18px rgba(58,48,32,.10)}
-.guide-card .gc-en{display:block; font-family:var(--serif); letter-spacing:.22em; font-size:1.05rem; color:var(--ink)}
-.guide-card .gc-ja{display:block; font-size:.84rem; color:var(--ink-soft); margin-top:.25rem}
+.home-guides{margin-top:1.6rem}
+.home-guide{display:block; margin:0 0 1.2rem}
+.home-guide:last-child{margin-bottom:0}
+.home-guide img{display:block; width:100vw; max-width:none; margin-left:calc(50% - 50vw)}
