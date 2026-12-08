@@ -218,7 +218,7 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
   display:grid; grid-template-columns:84px 1fr; gap:.9rem; background:#fffdf4;
   border:1px solid var(--line); padding:.8rem; margin-bottom:.9rem;
 }
-.prompt-card img{width:84px; height:112px; object-fit:cover; background:var(--paper-2)}
+.prompt-card img{width:84px; aspect-ratio:1104/1824; object-fit:contain; background:var(--paper-2)}
 .prompt-card h5{margin:.1rem 0; font-size:1.05rem}
 .prompt-card .rd{font-size:.78rem; color:var(--ink-soft)}
 .prompt-card .actions{display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.5rem}
