@@ -214,6 +214,10 @@ function renderWall(){
       + '<div class="tg">'+tagChipsHTML(c,false)+'</div></figcaption></a></figure>';
   });
   html += '</div>'
+    + '<div class="paintings">'
+    + '<figure><img src="assets/paintings/rococo-dress-1.jpg" alt="" loading="lazy"></figure>'
+    + '<figure><img src="assets/paintings/rococo-dress-2.jpg" alt="" loading="lazy"></figure>'
+    + '</div>'
     + '<div class="wall-links">'
     + '<a class="btn" href="#/profile">Profile</a>'
     + '<a class="btn" href="#/prompts">View All Prompts</a>'
@@ -230,6 +234,10 @@ function renderCharacter(id){
   var next = CHARACTERS[(i+1)%CHARACTERS.length];
   var html = '<div class="ch-detail"><figure class="ch-portrait">'
     + '<img src="assets/characters/'+esc(c.image)+'" alt="'+esc(c.name)+'">'
+    + '<img class="corner tl" src="assets/dividers/corner-rococo.png" alt="" aria-hidden="true">'
+    + '<img class="corner tr" src="assets/dividers/corner-rococo.png" alt="" aria-hidden="true">'
+    + '<img class="corner bl" src="assets/dividers/corner-rococo.png" alt="" aria-hidden="true">'
+    + '<img class="corner br" src="assets/dividers/corner-rococo.png" alt="" aria-hidden="true">'
     + '<figcaption>'+esc(c.name)+(c.reading && c.reading !== c.name ? ' ／ '+esc(c.reading) : '')+'</figcaption></figure>'
     + '<div class="ch-info"><h4>'+esc(c.name)+'</h4>'
     + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
@@ -393,6 +401,7 @@ function renderProfile(){
   var p = SITE.profile;
   var html = '<h3>Profile</h3>'
     + '<p class="sub"><span class="sub-en">The keeper of this room.</span></p>'
+    + '<div class="lace-band" aria-hidden="true"></div>'
     + '<div class="profile-panels"><div class="panel"><h4>'+esc(p.heading)+'</h4>'
     + p.lines.map(function(l){ return '<p>'+esc(l)+'</p>'; }).join('')
     + '</div><div class="panel"><h4>'+esc(p.favouritesHeading)+'</h4><ul class="fav-list">'

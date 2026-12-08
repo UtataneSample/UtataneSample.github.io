@@ -183,7 +183,7 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 /* character detail */
 .ch-detail{display:grid; gap:1.4rem; grid-template-columns:1fr}
 @media (min-width:720px){.ch-detail{grid-template-columns:minmax(240px,340px) 1fr}}
-.ch-portrait{margin:0; background:#fffdf4; border:1px solid var(--gold-2);
+.ch-portrait{position:relative; margin:0; background:#fffdf4; border:1px solid var(--gold-2);
   outline:1px solid var(--line); outline-offset:3px; padding:.5rem;
   box-shadow:0 10px 22px rgba(58,48,32,.12)}
 .ch-portrait img{width:100%}
@@ -257,3 +257,17 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .room-foot .divider{margin-top:.1rem}
 .room-foot .divider-band{margin-top:.1rem}
 .room-foot a{color:var(--ink-faint)}
+
+.corner{position:absolute; width:70px; height:70px; pointer-events:none; z-index:2}
+.corner.tl{top:-8px; left:-8px; transform:scaleX(-1)}
+.corner.tr{top:-8px; right:-8px}
+.corner.bl{bottom:-8px; left:-8px; transform:scale(-1,-1)}
+.corner.br{bottom:-8px; right:-8px; transform:scaleY(-1)}
+.lace-band{
+  width:100vw; margin:.2rem 0 .9rem calc(50% - 50vw); height:22px; opacity:.85;
+  background:url('../dividers/lace-2523.png') repeat-x center/auto 100%;
+}
+.paintings{display:flex; gap:1rem; justify-content:center; align-items:flex-start; margin:1.6rem 0 .2rem}
+.paintings figure{margin:0; width:min(150px,38%); background:#fffdf4; border:1px solid var(--gold-2);
+  outline:1px solid var(--line); outline-offset:3px; padding:.35rem; box-shadow:0 10px 22px rgba(58,48,32,.12)}
+.paintings img{width:100%; height:148px; object-fit:contain; display:block; background:var(--paper-2)}
