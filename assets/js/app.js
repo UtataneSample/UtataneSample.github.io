@@ -391,7 +391,7 @@ function bindCopyButtons(root){
 function renderProfile(){
   var el = $('#view-profile');
   var p = SITE.profile;
-  var html = '<p class="sub"><span class="sub-en">The keeper of this room.</span></p>'
+  var html = '<img class="keeper-banner" src="assets/profile/keeper-banner.jpg" alt="The keeper of this room.">'
     + '<div class="profile-panels"><div class="panel"><h4>'+esc(p.heading)+'</h4>'
     + p.lines.map(function(l){ return '<p>'+esc(l).replace(/\n/g,'<br>')+'</p>'; }).join('')
     + '</div><div class="panel"><h4>'+esc(p.favouritesHeading)+'</h4><ul class="fav-list">'
