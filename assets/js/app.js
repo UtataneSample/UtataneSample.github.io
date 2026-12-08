@@ -199,6 +199,78 @@ function tagChipsHTML(c, link){
 function variantLabel(v){ return v.label; }
 function readingSlot(c){ return (c.reading && c.reading !== c.name) ? c.reading : ''; }
 
+var homeState = { index: 0 };
+function homeGoTo(i, smooth){
+  var vp = $('#sliderVp'); if(!vp) return;
+  var n = CHARACTERS.length;
+  i = ((i % n) + n) % n;
+  var slide = vp.children[0].children[i]; if(!slide) return;
+  var target = slide.offsetLeft - (vp.clientWidth - slide.clientWidth) / 2;
+  vp.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
+  homePlate(i);
+}
+function homePlate(i){
+  homeState.index = i;
+  var c = CHARACTERS[i]; if(!c) return;
+  var nm = $('#homeName'), rd = $('#homeReading'), rm = $('#homeRomaji'), ct = $('#homeCount'), bar = $('#homeBar');
+  if(nm) nm.textContent = c.name;
+  if(rd) rd.textContent = readingSlot(c);
+  if(rm) rm.textContent = c.romaji || '';
+  if(ct) ct.textContent = 'No. ' + String(i + 1).padStart(2, '0') + ' / ' + CHARACTERS.length;
+  if(bar) bar.style.width = ((i + 1) / CHARACTERS.length * 100) + '%';
+}
+function renderHome(){
+  var el = $('#view-home');
+  homeState.index = Math.floor(Math.random() * CHARACTERS.length);
+  var html = '<p class="home-welcome">This is my specimen room.<br>May you find one to your liking.</p>'
+    + '<div class="slider-wrap"><button class="slider-btn prev" id="homePrev" aria-label="前の標本">‹</button>'
+    + '<div class="slider-vp" id="sliderVp"><div class="slider-track">';
+  CHARACTERS.forEach(function(c, i){
+    html += '<a class="slide" data-slide="' + i + '" href="#/ch/' + c.id + '">'
+      + '<img src="' + (c.specimen ? 'assets/specimens/' + esc(c.specimen) : 'assets/characters/' + esc(c.image)) + '" alt="' + esc(c.name) + '" loading="lazy"></a>';
+  });
+  html += '</div></div>'
+    + '<button class="slider-btn next" id="homeNext" aria-label="次の標本">›</button></div>'
+    + '<div class="home-plate"><div class="home-nm" id="homeName"></div>'
+    + '<div class="rd-line" id="homeReading"></div>'
+    + '<div class="rd-line" id="homeRomaji"></div>'
+    + '<div class="home-count" id="homeCount"></div>'
+    + '<div class="home-progress"><i id="homeBar"></i></div></div>'
+    + '<p class="home-about">ここは、うたたね標本の『うちの子』31人の標本室です。<br>気になる子がいたら、標本をタップしてみてください。</p>'
+    + '<div class="guide-cards">'
+    + '<a class="guide-card" href="#/characters"><span class="gc-en">Characters</span><span class="gc-ja">31人の標本が並ぶ壁</span></a>'
+    + '<a class="guide-card" href="#/prompts"><span class="gc-en">Prompts</span><span class="gc-ja">生成プロンプトの置き場</span></a>'
+    + '<a class="guide-card" href="#/profile"><span class="gc-en">Profile</span><span class="gc-ja">部屋の主について</span></a>'
+    + '<a class="guide-card" href="#/distributed"><span class="gc-en">Distributed</span><span class="gc-ja">Xで配布中のプロンプト</span></a>'
+    + '</div>';
+  el.innerHTML = html;
+  var vp = $('#sliderVp');
+  var start = homeState.index;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ homeGoTo(start, false); }); });
+  var ticking = false;
+  vp.addEventListener('scroll', function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var track = vp.children[0], best = 0, bestD = Infinity, center = vp.scrollLeft + vp.clientWidth / 2;
+      for(var i = 0; i < track.children.length; i++){
+        var s = track.children[i], mid = s.offsetLeft + s.clientWidth / 2, d = Math.abs(mid - center);
+        if(d < bestD){ bestD = d; best = i; }
+      }
+      if(best !== homeState.index) homePlate(best);
+    });
+  }, { passive: true });
+  $$('#sliderVp .slide').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var i = parseInt(a.getAttribute('data-slide'), 10);
+      if(i !== homeState.index){ e.preventDefault(); homeGoTo(i, true); }
+    });
+  });
+  $('#homePrev').addEventListener('click', function(){ homeGoTo(homeState.index - 1, true); });
+  $('#homeNext').addEventListener('click', function(){ homeGoTo(homeState.index + 1, true); });
+  homePlate(start);
+}
+
 function renderWall(){
   var el = $('#view-wall');
   var html = '<img class="page-banner" src="assets/banners/banner-characters.jpg" alt="Character List">'
@@ -473,8 +545,10 @@ function route(){
     renderWall(); showView('wall');
   } else if(h.indexOf('#/profile') === 0){
     renderProfile(); showView('profile');
+  } else if(h.indexOf('#/home') === 0){
+    renderHome(); showView('home');
   } else {
-    renderWall(); showView('wall');
+    renderHome(); showView('home');
   }
   window.scrollTo(0,0);
 }
@@ -505,7 +579,7 @@ function boot(){
       if(!SITE) return;
       renderWall();
       try{
-        var deepLink = /^#\/(ch\/\d+|prompts|profile|distributed|characters)/.test(location.hash || '');
+        var deepLink = /^#\/(ch\/\d+|prompts|profile|distributed|characters|home)/.test(location.hash || '');
         if(deepLink || sessionStorage.getItem('utatane-entered') === '1'){
           var entry = $('#entry'), room = $('#room');
           entry.style.display = 'none';
