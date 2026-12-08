@@ -242,6 +242,13 @@ function renderHome(){
     + '<a class="home-guide" href="#/profile"><img src="assets/home-guides/guide-profile.jpg" alt="Profile"></a>'
     + '<a class="home-guide" href="#/distributed"><img src="assets/home-guides/guide-distributed.jpg" alt="Distributed on X"></a>'
     + '</div>';
+  if(SITE && SITE.updates && SITE.updates.length){
+    html += '<div class="updates"><h3 class="updates-h">Update History</h3>'
+      + SITE.updates.slice(0, 5).map(function(u){
+          return '<div class="update-row"><span class="update-date">' + esc(u.date) + '</span><span class="update-text">' + esc(u.text) + '</span></div>';
+        }).join('')
+      + '</div>';
+  }
   el.innerHTML = html;
   var vp = $('#sliderVp');
   var start = homeState.index;

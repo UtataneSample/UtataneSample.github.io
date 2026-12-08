@@ -278,6 +278,12 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .home-count{font-family:var(--serif); font-size:.82rem; letter-spacing:.22em; color:var(--ink-soft); margin-top:.35rem}
 .home-progress{width:min(220px,60%); height:2px; background:var(--line); margin:.45rem auto 0}
 .home-progress i{display:block; height:100%; background:var(--gold-2); transition:width .3s ease}
+.updates{margin:2.2rem auto 0; max-width:560px}
+.updates-h{font-family:var(--serif); letter-spacing:.22em; text-align:center; font-size:1.1rem; font-weight:600; margin:0 0 .6rem}
+.update-row{display:flex; gap:1.1rem; align-items:baseline; padding:.5rem .2rem; border-bottom:1px solid var(--line)}
+.update-row:first-of-type{border-top:1px solid var(--line)}
+.update-date{font-family:var(--serif); color:var(--gold-deep); letter-spacing:.12em; font-size:.9rem; white-space:nowrap}
+.update-text{color:var(--ink-soft); font-size:.9rem}
 .home-guides{margin-top:1.6rem}
 .home-guide{display:block; margin:0 0 1.2rem}
 .home-guide:last-child{margin-bottom:0}

@@ -86,5 +86,23 @@
   "xHandle": "@Utatane_sample",
   "xUrl": "https://x.com/Utatane_sample",
   "zetaHandle": "@UtataneSample",
-  "zetaUrl": "https://zeta-ai.io/@UtataneSample?share_id=qq54uus7q"
+  "zetaUrl": "https://zeta-ai.io/@UtataneSample?share_id=qq54uus7q",
+  "updates": [
+    {
+      "date": "2026.12.08",
+      "text": "Home page added."
+    },
+    {
+      "date": "2026.12.08",
+      "text": "All introductions renewed."
+    },
+    {
+      "date": "2026.12.08",
+      "text": "Specimens and portraits placed."
+    },
+    {
+      "date": "2026.12.08",
+      "text": "Site opened."
+    }
+  ]
 }
