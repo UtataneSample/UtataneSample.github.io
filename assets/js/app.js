@@ -200,8 +200,8 @@ function variantLabel(v){ return v.label; }
 
 function renderWall(){
   var el = $('#view-wall');
-  var html = '<h3>壁 ／ THE WALL</h3>'
-    + '<p class="sub">Thirty-one portraits line the wall. Tap a frame to open that character\'s profile.<br>'
+  var html = '<h3>Character List</h3>'
+    + '<p class="sub">Thirty-one portraits line the wall.<br>Tap a frame to open that character\'s profile.<br>'
     + '<span class="sub-en">31 Characters</span></p>'
     + '<div class="wall">';
   CHARACTERS.forEach(function(c){
