@@ -233,11 +233,11 @@ function renderCharacter(id){
     + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
     + '<div class="rd-line">'+esc(c.romaji||'')+'</div>'
     + '<div class="tg">'+tagChipsHTML(c,true)+'</div>'
-    + '<dl class="spec">'
-    + '<dt>種族 / SPECIES</dt><dd>'+esc(c.kind||'—')+'</dd>'
-    + (c.age ? '<dt>年齢 / AGE</dt><dd>'+esc(c.age)+'</dd>' : '')
-    + (c.height ? '<dt>身長 / HEIGHT</dt><dd>'+esc(c.height)+'</dd>' : '')
-    + '</dl>'
+    + '<div class="spec">'
+    + '<div class="spec-row"><span class="spec-k">種族 / SPECIES</span><span class="spec-v">'+esc(c.kind||'—')+'</span></div>'
+    + (c.age ? '<div class="spec-row"><span class="spec-k">年齢 / AGE</span><span class="spec-v">'+esc(c.age)+'</span></div>' : '')
+    + (c.height ? '<div class="spec-row"><span class="spec-k">身長 / HEIGHT</span><span class="spec-v">'+esc(c.height)+'</span></div>' : '')
+    + '</div>'
     + '<p class="intro">'+esc(c.intro)+'</p>'
     + '<div class="actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">'
     + '<a class="btn gold" href="#/prompts?ch='+c.id+'">View Prompt</a>'

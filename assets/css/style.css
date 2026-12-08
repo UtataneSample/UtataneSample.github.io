@@ -174,7 +174,8 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .frame-card .nm{font-size:1rem; margin:.5rem 0 0; letter-spacing:.06em}
 .frame-card .rd{font-size:.74rem; color:var(--ink-soft); letter-spacing:.1em}
 .rd-line{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.6; min-height:1.6em; font-size:.74rem; color:var(--ink-soft); letter-spacing:.1em}
-.ch-info .rd-line{font-size:.88rem}
+.ch-info .rd-line{font-size:.88rem; text-align:center}
+.ch-info .tg{text-align:center}
 .prompt-card .rd-line{font-size:.78rem}
 .frame-card figcaption{display:flex; flex-direction:column; flex:1}
 .frame-card .tg{margin-top:auto; padding-top:.25rem}
@@ -188,12 +189,11 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
   box-shadow:0 10px 22px rgba(58,48,32,.12)}
 .ch-portrait img{width:100%}
 .ch-portrait figcaption{text-align:center; font-size:.8rem; color:var(--ink-soft); padding-top:.4rem}
-.ch-info h4{font-size:1.5rem; margin:.1rem 0; letter-spacing:.05em}
+.ch-info h4{font-size:1.5rem; margin:.1rem 0; letter-spacing:.05em; text-align:center}
 .ch-info .rd{color:var(--ink-soft); font-size:.88rem; letter-spacing:.1em}
-.spec{display:grid; grid-template-columns:auto 1fr; gap:.15rem .9rem; margin:.9rem 0;
-  font-size:.92rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.6rem 0}
-.spec dt{color:var(--ink-soft); font-size:.8rem; letter-spacing:.14em}
-.spec dd{margin:0}
+.spec{margin:.9rem 0; font-size:.92rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.6rem 0; text-align:center}
+.spec-row{margin:.15rem 0}
+.spec-k{color:var(--ink-soft); font-size:.8rem; letter-spacing:.14em; margin-right:.9rem}
 .intro{white-space:pre-wrap}
 .prompt-tabs{display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0 .6rem}
 .prompt-tabs .ctl[aria-pressed="true"]{background:var(--gold-deep); border-color:var(--gold-deep); color:#fff}
