@@ -201,9 +201,7 @@ function readingSlot(c){ return (c.reading && c.reading !== c.name) ? c.reading 
 
 function renderWall(){
   var el = $('#view-wall');
-  var html = '<h3>Character List</h3>'
-    + '<p class="sub">Thirty-one portraits line the wall.<br>Tap a frame to open that character\'s profile.<br>'
-    + '<span class="sub-en">31 Characters</span></p>'
+  var html = '<img class="page-banner" src="assets/banners/banner-characters.jpg" alt="Character List">'
     + '<div class="wall">';
   CHARACTERS.forEach(function(c){
     html += '<figure class="frame-card"><a href="#/ch/'+c.id+'">'
@@ -296,9 +294,7 @@ function renderPrompts(){
   var list = CHARACTERS.filter(function(c){
     return tags.every(function(t){ return c.tags.indexOf(t) >= 0; }) && matchCharacter(c, q);
   });
-  var html = '<h3>Prompts</h3>'
-    + '<p class="sub">Search by name or keyword. Select multiple tags to show only the characters that have all of them.<br>'
-    + '<span class="sub-en">Multiple tags are combined with AND.</span></p>'
+  var html = '<img class="page-banner" src="assets/banners/banner-prompts.jpg" alt="Prompts">'
     + '<div class="search-row"><input type="search" id="promptSearch" placeholder="Search by name, reading, or keyword" value="'+esc(q)+'" aria-label="Search prompts">'
     + (q || tags.length ? '<button class="ctl" id="clearFilters">Clear filters</button>' : '')
     + '</div>'
@@ -409,9 +405,7 @@ function renderProfile(){
 
 function renderDistributed(){
   var el = $('#view-distributed');
-  var html = '<h3>Distributed on X</h3>'
-    + '<p class="sub">Prompts I have distributed on X (Twitter). Free to use.<br>'
-    + '<span class="sub-en">Full prompt + copy button on each card.</span></p><div class="dist-grid">';
+  var html = '<img class="page-banner" src="assets/banners/banner-distributed.jpg" alt="Distributed on X"><div class="dist-grid">';
   DISTRIBUTED.forEach(function(d, di){
     html += '<article class="dist-card"><h5>'+esc(d.emoji)+' '+esc(d.title)+'</h5>'
       + (d.subtitle ? '<p class="sub2">'+esc(d.subtitle)+'</p>' : '')
