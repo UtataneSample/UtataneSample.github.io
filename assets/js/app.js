@@ -222,7 +222,7 @@ function homePlate(i){
 function renderHome(){
   var el = $('#view-home');
   homeState.index = Math.floor(Math.random() * CHARACTERS.length);
-  var html = '<p class="home-welcome">This is my specimen room.<br>May you find one to your liking.</p>'
+  var html = '<img class="page-banner" src="assets/banners/banner-home.jpg" alt="This is my specimen room. May you find one to your liking.">'
     + '<div class="slider-wrap"><button class="slider-btn prev" id="homePrev" aria-label="前の標本">‹</button>'
     + '<div class="slider-vp" id="sliderVp"><div class="slider-track">';
   CHARACTERS.forEach(function(c, i){
