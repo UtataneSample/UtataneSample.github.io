@@ -393,10 +393,10 @@ function renderProfile(){
   var p = SITE.profile;
   var html = '<p class="sub"><span class="sub-en">The keeper of this room.</span></p>'
     + '<div class="profile-panels"><div class="panel"><h4>'+esc(p.heading)+'</h4>'
-    + p.lines.map(function(l){ return '<p>'+esc(l)+'</p>'; }).join('')
+    + p.lines.map(function(l){ return '<p>'+esc(l).replace(/\n/g,'<br>')+'</p>'; }).join('')
     + '</div><div class="panel"><h4>'+esc(p.favouritesHeading)+'</h4><ul class="fav-list">'
     + p.favourites.map(function(f){
-        return '<li><b>⟡ '+esc(f.name)+'</b><br><span class="note">'+esc(f.note)+'</span></li>';
+        return '<li><b>⟡ '+esc(f.name)+'</b><br><span class="note">'+esc(f.note).replace(/\n/g,'<br>')+'</span></li>';
       }).join('')
     + '</ul><p style="text-align:center;margin-top:.8rem">'+esc(p.favouritesTail)+'</p></div></div>'
     + '<div class="ext-links">'
