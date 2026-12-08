@@ -206,7 +206,7 @@ function renderWall(){
     + '<div class="wall">';
   CHARACTERS.forEach(function(c){
     html += '<figure class="frame-card"><a href="#/ch/'+c.id+'">'
-      + '<img src="assets/characters/'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy">'
+      + '<img src="'+(c.specimen ? 'assets/specimens/'+esc(c.specimen) : 'assets/characters/'+esc(c.image))+'" alt="'+esc(c.name)+'" loading="lazy">'
       + '<figcaption><div class="nm">'+esc(c.name)+'</div>'
       + '<div class="rd">'+esc(c.reading||'')+(c.romaji ? ' · '+esc(c.romaji) : '')+'</div>'
       + '<div class="tg">'+tagChipsHTML(c,false)+'</div></figcaption></a></figure>';
