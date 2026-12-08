@@ -25,7 +25,7 @@ button{font-family:inherit; cursor:pointer}
 /* ---------- shared bits ---------- */
 .emblem{width:56px; height:56px; margin:0 auto}
 .emblem img{width:100%; height:100%; object-fit:contain}
-.divider{display:block; width:min(280px,72%); margin:1.4rem auto; opacity:.9}
+.divider{display:block; width:min(280px,72%); margin:.7rem auto; opacity:.9}
 .divider-crest{display:block; width:min(240px,64%); margin:1.2rem auto}
 .ribbon-mark{width:34px; margin:.4rem auto}
 .ribbon-mark img{width:100%}
@@ -244,6 +244,7 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .dist-card .prompt-body{margin-top:.6rem}
 
 /* footer / close */
-.room-foot{text-align:center; padding:1.2rem 1rem 2.4rem; color:var(--ink-soft); font-size:.84rem}
+.room-foot{text-align:center; padding:.3rem 1rem 2.4rem; color:var(--ink-soft); font-size:.84rem}
 .room-foot .leave{margin-top:1rem}
+.room-foot .divider{margin-top:.1rem}
 .room-foot a{color:var(--ink-faint)}
