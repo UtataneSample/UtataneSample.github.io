@@ -238,7 +238,7 @@ function renderCharacter(id){
     + (c.age ? '<div class="spec-row"><span class="spec-k">年齢 / AGE</span><span class="spec-v">'+esc(c.age)+'</span></div>' : '')
     + (c.height ? '<div class="spec-row"><span class="spec-k">身長 / HEIGHT</span><span class="spec-v">'+esc(c.height)+'</span></div>' : '')
     + '</div>'
-    + '<p class="intro">'+esc(c.intro)+'</p>'
+    + '<p class="intro">'+esc(c.intro).replace(/\n/g,'<br>')+'</p>'
     + '<div class="actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">'
     + '<a class="btn gold" href="#/prompts?ch='+c.id+'">View Prompt</a>'
     + '<button class="btn" data-copy-variant="0">Copy Prompt — With Outfit</button>'
