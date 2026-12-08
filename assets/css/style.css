@@ -146,6 +146,12 @@ nav.main a{
   padding:.3rem .7rem; border-radius:999px;
 }
 nav.main a.active{color:var(--gold-deep); box-shadow:inset 0 0 0 1px var(--gold-deep)}
+nav.main button{
+  font:inherit; background:none; border:0; cursor:pointer;
+  font-size:.88rem; letter-spacing:.08em; color:var(--ink-faint);
+  padding:.3rem .7rem; border-radius:999px;
+}
+nav.main button:hover{color:var(--ink)}
 nav.main a:hover{color:var(--ink)}
 main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .view{display:none}

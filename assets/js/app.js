@@ -245,6 +245,7 @@ function renderCharacter(id){
     + '<a class="btn gold" href="#/prompts?ch='+c.id+'">View Prompt</a>'
     + '<button class="btn" data-copy-variant="0">Copy Prompt — With Outfit</button>'
     + (c.variants.length>1 ? '<button class="btn" data-copy-variant="1">Copy Prompt — '+esc(c.variants[1].label)+'</button>' : '')
+    + '<button class="btn" id="chShareBtn">Share</button>'
     + '</div>'
     + '<div class="prompt-tabs" role="tablist">'
     + c.variants.map(function(v,vi){
@@ -264,6 +265,8 @@ function renderCharacter(id){
       showVariant(c, parseInt(b.getAttribute('data-variant'),10));
     });
   });
+  var csb = $('#chShareBtn');
+  if(csb) csb.addEventListener('click', function(){ sharePage(this); });
   $$('#view-ch [data-copy-variant]').forEach(function(b){
     b.addEventListener('click', function(){
       var v = c.variants[parseInt(b.getAttribute('data-copy-variant'),10)];
@@ -447,6 +450,15 @@ function renderDistributed(){
   });
 }
 
+function sharePage(btn){
+  var url = location.href;
+  if(navigator.share){
+    navigator.share({ title: document.title, url: url }).catch(function(){});
+  } else if(btn){
+    copyText(url, btn);
+  }
+}
+
 /* ---------- routing ---------- */
 function setActiveNav(view){
   $$('nav.main a[data-view]').forEach(function(a){
@@ -492,6 +504,7 @@ function boot(){
     if(s === 'off') setSound(false); else setSound(true);
   }catch(e){ setSound(true); }
   $('#soundToggle').addEventListener('click', function(){ setSound(!soundOn); });
+  $('#shareBtn').addEventListener('click', function(){ sharePage(this); });
   $('#doorBtn').addEventListener('pointerdown', knock);
   $('#doorBtn').addEventListener('click', function(e){ if(e.detail === 0) knock(e); });
   $('#skipEntry').addEventListener('click', skipEntry);
@@ -510,11 +523,13 @@ function boot(){
       if(!SITE) return;
       renderWall();
       try{
-        if(sessionStorage.getItem('utatane-entered') === '1'){
+        var deepLink = /^#\/(ch\/\d+|prompts|profile|distributed)/.test(location.hash || '');
+        if(deepLink || sessionStorage.getItem('utatane-entered') === '1'){
           var entry = $('#entry'), room = $('#room');
           entry.style.display = 'none';
           room.classList.add('show');
           opened = true;
+          try{ sessionStorage.setItem('utatane-entered','1'); }catch(e){}
           route();
         }
       }catch(e){}
