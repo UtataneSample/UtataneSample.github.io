@@ -293,7 +293,7 @@ function renderPrompts(){
   var list = CHARACTERS.filter(function(c){
     return tags.every(function(t){ return c.tags.indexOf(t) >= 0; }) && matchCharacter(c, q);
   });
-  var html = '<h3>プロンプト ／ PROMPTS</h3>'
+  var html = '<h3>Prompts</h3>'
     + '<p class="sub">Search by name or keyword. Select multiple tags to show only the characters that have all of them.<br>'
     + '<span class="sub-en">Multiple tags are combined with AND.</span></p>'
     + '<div class="search-row"><input type="search" id="promptSearch" placeholder="Search by name, reading, or keyword" value="'+esc(q)+'" aria-label="Search prompts">'
@@ -387,7 +387,7 @@ function bindCopyButtons(root){
 function renderProfile(){
   var el = $('#view-profile');
   var p = SITE.profile;
-  var html = '<h3>プロフィール ／ PROFILE</h3>'
+  var html = '<h3>Profile</h3>'
     + '<p class="sub"><span class="sub-en">The keeper of this room.</span></p>'
     + '<div class="profile-panels"><div class="panel"><h4>'+esc(p.heading)+'</h4>'
     + p.lines.map(function(l){ return '<p>'+esc(l)+'</p>'; }).join('')
@@ -406,7 +406,7 @@ function renderProfile(){
 
 function renderDistributed(){
   var el = $('#view-distributed');
-  var html = '<h3>Xで配布中 ／ DISTRIBUTED ON X</h3>'
+  var html = '<h3>Distributed on X</h3>'
     + '<p class="sub">Prompts I have distributed on X (Twitter). Free to use.<br>'
     + '<span class="sub-en">Full prompt + copy button on each card.</span></p><div class="dist-grid">';
   DISTRIBUTED.forEach(function(d, di){
