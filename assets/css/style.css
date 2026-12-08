@@ -169,7 +169,11 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .frame-card img{width:100%; aspect-ratio:1152/1744; object-fit:cover; background:var(--paper-2)}
 .frame-card .nm{font-size:1rem; margin:.5rem 0 0; letter-spacing:.06em}
 .frame-card .rd{font-size:.74rem; color:var(--ink-soft); letter-spacing:.1em}
-.frame-card .tg{margin-top:.25rem}
+.rd-line{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.6; min-height:1.6em; font-size:.74rem; color:var(--ink-soft); letter-spacing:.1em}
+.ch-info .rd-line{font-size:.88rem}
+.prompt-card .rd-line{font-size:.78rem}
+.frame-card figcaption{display:flex; flex-direction:column; flex:1}
+.frame-card .tg{margin-top:auto; padding-top:.25rem}
 .wall-links{display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:1.4rem 0}
 
 /* character detail */

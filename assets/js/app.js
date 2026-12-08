@@ -197,12 +197,7 @@ function tagChipsHTML(c, link){
   }).join('');
 }
 function variantLabel(v){ return v.label; }
-function readingLine(c){
-  var parts = [];
-  if(c.reading && c.reading !== c.name) parts.push(c.reading);
-  if(c.romaji) parts.push(c.romaji);
-  return parts.join(' · ');
-}
+function readingSlot(c){ return (c.reading && c.reading !== c.name) ? c.reading : ''; }
 
 function renderWall(){
   var el = $('#view-wall');
@@ -214,7 +209,8 @@ function renderWall(){
     html += '<figure class="frame-card"><a href="#/ch/'+c.id+'">'
       + '<img src="'+(c.specimen ? 'assets/specimens/'+esc(c.specimen) : 'assets/characters/'+esc(c.image))+'" alt="'+esc(c.name)+'" loading="lazy">'
       + '<figcaption><div class="nm">'+esc(c.name)+'</div>'
-      + '<div class="rd">'+esc(readingLine(c))+'</div>'
+      + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
+      + '<div class="rd-line">'+esc(c.romaji||'')+'</div>'
       + '<div class="tg">'+tagChipsHTML(c,false)+'</div></figcaption></a></figure>';
   });
   html += '</div>'
@@ -236,7 +232,8 @@ function renderCharacter(id){
     + '<img src="assets/characters/'+esc(c.image)+'" alt="'+esc(c.name)+'">'
     + '<figcaption>'+esc(c.name)+(c.reading && c.reading !== c.name ? ' ／ '+esc(c.reading) : '')+'</figcaption></figure>'
     + '<div class="ch-info"><h4>'+esc(c.name)+'</h4>'
-    + '<div class="rd">'+esc(readingLine(c))+'</div>'
+    + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
+    + '<div class="rd-line">'+esc(c.romaji||'')+'</div>'
     + '<div class="tg">'+tagChipsHTML(c,true)+'</div>'
     + '<dl class="spec">'
     + '<dt>種族 / SPECIES</dt><dd>'+esc(c.kind||'—')+'</dd>'
@@ -320,7 +317,8 @@ function renderPrompts(){
     html += '<article class="prompt-card" data-ch="'+c.id+'">'
       + '<a href="#/ch/'+c.id+'"><img src="assets/characters/'+esc(c.image)+'" alt="'+esc(c.name)+'" loading="lazy"></a>'
       + '<div><h5>'+esc(c.name)+'</h5>'
-      + '<div class="rd">'+esc(readingLine(c))+'</div>'
+      + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
+    + '<div class="rd-line">'+esc(c.romaji||'')+'</div>'
       + '<div class="tg">'+tagChipsHTML(c,true)+'</div>'
       + '<div class="actions"><a class="btn" href="#/ch/'+c.id+'">Profile →</a>'
       + '<button class="btn" data-toggle="'+c.id+'">'+(open ? 'Hide Prompt' : 'Show Prompt')+'</button></div>'
