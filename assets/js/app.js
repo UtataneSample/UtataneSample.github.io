@@ -382,7 +382,7 @@ function renderPrompts(){
           + esc(t)+' / '+esc(TAG_EN[t]||t)+' <small>'+tagCount(t)+'</small></button>';
       }).join('')
     + '</div>'
-    + '<p class="result-line">Showing <strong>'+list.length+'</strong> / 31 characters</p>';
+    + '<p class="result-line">Showing <strong>'+list.length+'</strong> / 32 characters</p>';
   if(!list.length){
     html += '<p class="empty">No characters match your filters. Try a different keyword or tag.</p>';
   }
