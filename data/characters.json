@@ -911,5 +911,28 @@
    }
   ],
   "specimen": "56.jpg"
+ },
+ {
+  "id": 62,
+  "name": "可惜夜",
+  "reading": "あたらよ",
+  "romaji": "Atarayo",
+  "tags": [
+   "人間"
+  ],
+  "age": "23歳",
+  "height": "180cm",
+  "kind": "人間",
+  "intro": "誰かと過ごす夜を愛する青年。\n穏やかで聞き上手、少し寂しがりで、楽しい時間が終わるのが少し寂しい。",
+  "image": "62.jpg",
+  "negative": null,
+  "variants": [
+   {
+    "key": "outfit",
+    "label": "服装あり",
+    "text": "full body character sheet illustration, standing pose, head to shoes fully visible, plain pale lavender-gray background, one character, solo, 1boy, beautiful androgynous 23-year-old adult man, tall slender graceful physique, 180cm, calm slightly melancholic atmosphere, head tilted very slightly, both hands relaxed at his sides with fingers visible,\n\nshort asymmetrical layered haircut with soft volume on top, all hair ending above the shoulders, hair parted in the middle at the front hairline, long front hair sweeping diagonally to both sides with forehead partially visible, (the front hair on the viewer's left slightly longer than the other side, one slim lock descending diagonally across the outer corner of the eye, its tapered pale lavender tip ending at collarbone level:1.2), (hair on the viewer's right cut short above the ear, exposing the whole ear:1.2), deep midnight navy roots gradually transitioning into indigo blue and muted violet purple at the tips, pale lavender color in the front lock tip, subtle pale lavender highlights where light catches the hair,\n\ngentle half-lidded eyes looking toward viewer through lowered lashes, (both irises containing antique gold and moonlit silver together, antique gold inner ring around each pupil blending into a wide moonlit silver outer ring:1.3), soft closed-mouth melancholic smile, pale natural skin,\n\ncontemporary high-fashion black mode fashion, (boxy cropped tailored black blazer worn open over a plain black high-neck shirt, wide straight body hanging loosely from dropped shoulders, both front edges the same length, straight horizontal hem ending at the waist, dry matte wool suiting with subdued sheen:1.2), (deep indigo-to-violet gradient jacket lining, visible only as a narrow strip along the open front edges and inside the cuffs:1.2), (long straight wide tailored sleeves keeping the same width from upper arm to wrist, falling in a clean straight line:1.3), (wide flat open sleeve cuffs ending at the wrist bone, each cuff opening clearly wider than the wrist, smooth ungathered fabric around the wrists:1.3), wide-leg black tailored trousers with elegant flowing drape, hems pooling slightly over the shoes, black leather shoes,\n\nmultiple small plain silver earrings and ear piercings concentrated on the exposed ear on the viewer's right, (one clearly visible antique gold six-pointed starburst pendant earring hanging below the exposed earlobe on the viewer's right, on a short fine gold chain, six long slender sharp rays radiating from a tiny center, like a glint of starlight:1.4), three elegant silver rings worn asymmetrically across his fingers,\n\nnight-inspired palette of midnight navy, indigo, muted violet, black, antique gold and silver, understated luxury, modern fashion editorial aesthetic, soft cinematic lighting, crisp refined lineart, clean polished Japanese otome game illustration"
+   }
+  ],
+  "specimen": "62.jpg"
  }
 ]
