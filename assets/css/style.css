@@ -20,7 +20,7 @@ body{
 img{max-width:100%; display:block}
 a{color:var(--ink)}
 button{font-family:inherit; cursor:pointer}
-::selection{background:var(--gold-1); color:#fff}
+::selection{background:var(--gold-1); color:var(--ink)}
 
 /* ---------- shared bits ---------- */
 .emblem{width:56px; height:56px; margin:0 auto}
@@ -38,9 +38,9 @@ button{font-family:inherit; cursor:pointer}
   color:var(--ink); border-radius:999px; padding:.45rem 1.05rem; font-size:.86rem;
   letter-spacing:.06em; text-decoration:none; transition:background .2s,color .2s;
 }
-.btn:hover{background:var(--gold-1); border-color:var(--gold-1); color:#fff}
+.btn:hover{background:var(--gold-1); border-color:var(--gold-1); color:var(--ink)}
 .btn.gold{background:var(--gold-deep); border-color:var(--gold-deep); color:#fff}
-.btn.gold:hover{background:var(--gold-1); border-color:var(--gold-1)}
+.btn.gold:hover{background:var(--gold-1); border-color:var(--gold-1); color:var(--ink)}
 .ctl{
   border:1px solid var(--line); background:var(--paper-3); color:var(--ink);
   border-radius:999px; padding:.32rem .85rem; font-size:.82rem; letter-spacing:.04em;
