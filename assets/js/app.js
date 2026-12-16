@@ -8,8 +8,8 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySe
 
 /* ---------- data ---------- */
 var CHARACTERS = [], SITE = null, DISTRIBUTED = [], LORA = [], STORIES = [];
-var TAG_EN = {'人間':'Human','神様':'God','猫獣人':'Cat Beastman','犬獣人':'Dog Beastman','狐獣人':'Fox Beastman','虎獣人':'Tiger Beastman','蛸獣人':'Octopus Beastman','zetaプロットキャラ':'Zeta Plot Characters'};
-var ALL_TAGS = ['人間','神様','猫獣人','犬獣人','狐獣人','虎獣人','蛸獣人','zetaプロットキャラ'];
+var TAG_EN = {'人間':'Human','神様':'God','猫獣人':'Cat Beastman','犬獣人':'Dog Beastman','狐獣人':'Fox Beastman','虎獣人':'Tiger Beastman','蛸獣人':'Octopus Beastman','X企画':'X Projects','zetaプロットキャラ':'Zeta Plot Characters'};
+var ALL_TAGS = ['人間','神様','猫獣人','犬獣人','狐獣人','虎獣人','蛸獣人','X企画','zetaプロットキャラ'];
 
 function loadJSON(path){
   return fetch(path).then(function(r){
