@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オタク偏愛標本診断 — Utatane Specimen Room</title>
+<meta name="description" content="全28問・二択。あなたの“好き”を16タイプの標本に分類します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utatanesample.github.io/diagnosis/">
+<meta property="og:title" content="オタク偏愛標本診断 — Utatane Specimen Room">
+<meta property="og:description" content="全28問・二択。あなたの“好き”を16タイプの標本に分類します。">
+<meta property="og:image" content="https://utatanesample.github.io/diagnosis/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="オタク偏愛標本診断">
+<meta name="twitter:description" content="全28問・二択。あなたの“好き”を16タイプの標本に分類します。">
+<meta name="twitter:image" content="https://utatanesample.github.io/diagnosis/assets/og.png">
+<link rel="icon" type="image/png" href="assets/minichara-gstr.png">
+<style>
+:root{--bg:#fdf8ec;--paper:#fffdf7;--ink:#332c22;--muted:#7a6f5d;--gold:#c5a263;--gold-deep:#8a6d3b;--pink:#e8b7c8;--line:#e4d7bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#fffaf0,var(--bg) 55%,#f3ead6);color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+a{color:inherit}.nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:18px 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--muted)}.nav a.active{color:var(--gold-deep);border-bottom:1px solid var(--gold)}
+main{max-width:920px;margin:0 auto;padding:24px 18px 72px}
+.hero{text-align:center;padding:34px 18px 28px;border:1px solid var(--gold);outline:4px double var(--line);outline-offset:-10px;background:color-mix(in srgb,var(--paper) 88%,transparent)}
+.eyebrow{letter-spacing:.28em;font-size:12px;color:var(--gold-deep);text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,64px);margin:12px 0 6px;font-weight:500;letter-spacing:.08em}
+.en{font-style:italic;color:var(--muted);line-height:1.8}.jp{line-height:1.9}
+.ribbon{width:120px;height:1px;background:var(--gold);margin:22px auto;position:relative}.ribbon img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;background:var(--paper);padding:0 6px}
+.btn{display:inline-block;border:1px solid var(--gold-deep);background:var(--gold-deep);color:#fff;padding:13px 28px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--gold-deep)}
+.card{margin-top:28px;background:var(--paper);border:1px solid var(--line);padding:26px;box-shadow:0 18px 50px rgba(138,109,59,.12)}
+.bar{height:6px;background:#efe4cb;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width.25s}
+.qno{color:var(--gold-deep);letter-spacing:.2em;font-size:12px;margin-top:18px}.q{font-size:clamp(21px,4vw,30px);line-height:1.55;margin:10px 0 20px}
+.choices{display:grid;gap:12px}.choice{text-align:left;font:inherit;font-size:17px;line-height:1.6;padding:17px 18px;background:#fff;border:1px solid var(--line);cursor:pointer}.choice:hover{border-color:var(--gold);background:#fffaf0}
+.small{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.result{text-align:center}.code{font-size:15px;letter-spacing:.28em;line-height:1.6;color:var(--gold-deep);margin-top:8px}.title{font-size:clamp(24px,5vw,38px);margin:8px 0}.name{color:var(--muted);letter-spacing:.08em}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}.badge{border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-size:13px}
+.axis{text-align:left;margin:14px 0}.axishead{display:flex;justify-content:space-between;font-size:14px}.track{height:7px;background:#efe4cb;border-radius:99px;overflow:hidden;margin-top:6px}.track div{height:100%;background:var(--gold)}
+.sec{text-align:left;border-top:1px solid var(--line);padding:16px 0}.sec h3{color:var(--gold-deep);letter-spacing:.18em;font-size:13px;margin:0 0 8px}.sec p{line-height:1.9;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.type{border:1px solid var(--line);background:#fff;padding:16px;text-align:center;cursor:pointer;font:inherit}.type:hover{border-color:var(--gold)}.type b{font-size:17px;line-height:1.5;display:block}.type span{font-size:13px;color:var(--muted);line-height:1.6;display:block;margin-top:6px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.rec{border:1px solid var(--line);padding:18px;background:#fff}.rec b{font-size:19px}.rec p{color:var(--muted);line-height:1.8;font-size:14px}
+.note{font-size:12px;color:var(--muted);line-height:1.8;text-align:center;margin-top:22px}
+.hidden{display:none}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+@media(max-width:640px){.quad{grid-template-columns:1fr}}
+.qbox{border:1px solid var(--line);padding:16px}
+.qbox h3{margin:0 0 4px;font-size:17px;letter-spacing:.12em}
+.qbox p{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.7}
+.qbox .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:0}
+.qbox.save{background:#fffdf7}.qbox.fall{background:#241d22;color:#f3e9dc;border-color:#4a3542}
+.qbox.fall p{color:#cbb8c4}.qbox.fall .type{background:#2e242c;color:#f3e9dc;border-color:#5a4252}
+.qbox.fall .type span{color:#cbb8c4}
+.type .wing{display:block;font-size:11px;letter-spacing:.18em;margin-bottom:6px}
+.row .btn{white-space:nowrap;text-align:center}
+
+.nw{white-space:nowrap}
+h1,h2,.title,.q{text-wrap:balance}
+.jp,.sec p,.choice,.type b,.note{text-wrap:pretty;line-break:strict}
+@media(max-width:640px){
+ main{padding:16px 12px 56px}
+ .hero{padding:26px 14px 22px}
+ h1{font-size:42px;line-height:1.25}
+ .en{font-size:15px}
+ .jp{font-size:15px;line-height:1.9;letter-spacing:.03em}
+ .card{padding:20px 16px}
+ .q{font-size:20px;line-height:1.65}
+ .choice{font-size:15px;line-height:1.75;padding:15px 14px}
+ .title{font-size:24px;line-height:1.5}
+ .name{font-size:14px;line-height:1.7}
+ .sec p{font-size:14.5px;line-height:1.95;letter-spacing:.03em}
+ .btn{padding:12px 14px;font-size:15px}
+ .qbox{padding:12px}
+ .qbox .grid{gap:8px}
+ .type{padding:10px 4px}
+ .type b{font-size:min(13px,3.4vw);line-height:1.6;white-space:nowrap}
+ .type span{font-size:11px;overflow-wrap:break-word}
+ .axishead{font-size:13px;gap:8px}
+}
+
+.choices,.choice,.quad,.qbox,.grid,.type{min-width:0}
+.choice{width:100%}
+.type{overflow:hidden}
+.type span{overflow-wrap:anywhere}
+html,body{overflow-x:hidden}main{width:100%}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="active" href="./">Diagnosis</a><a href="https://utatanesample.github.io/">Utatane Specimen Room</a></nav>
+<main>
+<section class="hero">
+<div class="eyebrow">Utatane Specimen Room</div>
+<h1><span style="white-space:nowrap">オタク偏愛</span><br><span style="white-space:nowrap">標本診断</span></h1>
+<div class="en">Tell me how you love,<br>and I shall label your specimen.</div>
+<div class="ribbon"><img src="assets/emblem-ribbon-crown.png" alt=""></div>
+<p class="jp">全28問・二択。<br>深く考えず、刺さる方を選んでください。<br>あなたの“好き”を<br>16タイプの標本に分類します。</p>
+<img src="assets/hero-4-generated.jpg" alt="象限の代表4人のミニキャラ" style="width:min(760px,100%);display:block;margin:0 auto 18px">
+<button class="btn" id="start">診断をはじめる</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="qno" id="qno"></div>
+<div class="q" id="q"></div>
+<div class="choices" id="choices"></div>
+<div class="row"><button class="small" id="back">← 戻る</button><button class="small" id="reset">最初から</button></div>
+</section>
+
+<section class="card result hidden" id="result"></section>
+
+<section class="card">
+<div class="eyebrow">Sixteen Specimens</div>
+<h2>16タイプ分布図</h2>
+<p class="jp">タイプをタップすると<br>結果カードの見本を表示します。</p>
+<div class="quad" id="types"></div>
+</section>
+
+<p class="note">本診断は娯楽を目的とした<br>架空の偏愛診断であり、<br>医学的・心理学的な診断ではありません。</p>
+</main>
+<script>
+const AXES=[
+{codes:['G','K'],kanji:['崩','壊'],labels:['完璧崩壊','既壊偏愛'],desc:['完璧な存在が、特定の相手にだけ\n理性や余裕を崩す瞬間が癖に刺さる。','最初から壊れている存在の、空っぽさや危うさそのものが癖に刺さる。'],mini:['銀髪寄り・赤らんだ頬・理性が崩れる表情','黒髪寄り・空っぽな垂れ目・既に壊れた表情'],med:['理性の崩れる瞬間を見せてもらうこと','弱さを隠さず見せてもらうこと'],tab:['完璧な仮面だけを見せ続けられること','傷を軽く扱われること']},
+{codes:['D','S'],kanji:['独','布'],labels:['独占','布教'],desc:['推しの特別な顔は、自分だけが知っていたい。','推しの魅力は、全世界に知らしめてこそ完成する。'],mini:['アイテムを抱え込む独占の姿勢','アイテムを外へ見せる布教の姿勢'],med:['自分だけの特別扱い','推しの魅力を一緒に語る時間'],tab:['誰にでも同じ甘さを見せること','推しの魅力を否定されること']},
+{codes:['T','O'],kanji:['触','観'],labels:['接触','観測'],desc:['物語の中に入り、触れて、生活まで共有したい。','少し離れた場所から、関係性や日常を記録して眺めたい。'],mini:['両手はアイテムで塞ぎ、近い距離にいる','半歩引いて覗く観測の距離にいる'],med:['触れられる距離にいること','関係性が深まる場面を目撃すること'],tab:['距離を置き続けられること','関係性を曖昧なまま終わらせること']},
+{codes:['R','F'],kanji:['救','堕'],labels:['救済','共堕'],desc:['最後は救われて、幸せな日常を手に入れてほしい。','救いよりも、堕ちるところまで堕ちる美しさに惹かれる。'],mini:['白・象牙・金の衣装と小さな天使の白い羽','黒・ワインレッド・銀の衣装と小さな悪魔の蝙蝠羽'],med:['幸せな日常の積み重ね','離れられない濃密さ'],tab:['幸せを奪われる展開','綺麗に救われて終わる展開']}
+];
+const QS=[
+[0,'一番刺さるのは？','完璧な人が、あなたにだけ弱さを見せる','最初からどこか壊れている人'],[0,'好きな表情は？','理性が崩れていく顔','空っぽな目で笑う顔'],[0,'執着の出方は？','禁欲的で余裕のある人が、執着を剥き出しにする','最初から依存と執着が剥き出し'],[0,'惹かれる過去は？','幸せを失って崩れた過去','物心ついた頃から地獄だった過去'],[0,'刺さる記号は？','緩めたネクタイと震える手','包帯と傷痕'],[0,'言われたい台詞は？','「お前だけだ」','「もう、どうでもいい」'],[0,'見たい変化は？','出会いによって変わり、崩れていく','変わらないまま壊れていく'],
+[1,'推しが人気になったら？','嬉しい。でも独り占めしたい','全世界に布教したい'],[1,'他者と笑う推しを見たら？','嫉妬する。自分だけを見てほしい','その笑顔を世界に見せたい'],[1,'ときめくのは？','自分だけが知る弱さ','魅力を全員に知ってもらうこと'],[1,'祭壇を作るなら？','秘密の宝物庫','布教用の公開祭壇'],[1,'好きな妄想は？','二人だけの閉じた世界','みんなで愛でる世界'],[1,'欲しい言葉は？','自分だけへの特別な言葉','大舞台での宣言'],[1,'推しをどうしたい？','囲い込んで守りたい','世界へ羽ばたかせたい'],
+[2,'推しとの距離は？','触れたい。匂いや体温まで知りたい','遠くから眺めるのが美しい'],[2,'物語の中の自分は？','登場人物になりたい','壁になって観測したい'],[2,'推しの日常は？','一緒に暮らして共有したい','記録して見守りたい'],[2,'甘え方は？','自分にだけ甘えてほしい','特定の相手にだけ甘える姿を見たい'],[2,'妄想するなら？','袖を掴まれる','二人の距離が縮まる瞬間を目撃する'],[2,'立ち位置は？','救う・堕とす当事者になりたい','救済や破滅を見届ける証人になりたい'],[2,'推しの寝顔は？','隣で見たい','記録として眺めたい'],
+[3,'推しの結末は？','救われて幸せになってほしい','堕ちるところまで堕ちてほしい'],[3,'推しの傷は？','癒したい','傷ごと愛したい。深いほど美しい'],[3,'選ぶなら？','穏やかで幸せな日常','破滅的でも濃密な愛'],[3,'言われたい台詞は？','「もう大丈夫だよ」','「一緒に堕ちよう」'],[3,'推しが泣いたら？','抱きしめて止めたい','もっと泣く顔が見たい'],[3,'関係の行き先は？','更生して普通の幸せを掴む','依存し合って離れられなくなる'],[3,'最後の場面は？','朝日の中で笑う結末','月明かりの中で沈んでいく結末']
+];
+const ORDER=[[0,0],[9,1],[16,0],[23,0],[7,0],[14,1],[26,0],[2,0],[19,0],[11,1],[4,0],[21,0],[13,0],[17,1],[1,0],[25,0],[8,1],[20,0],[5,0],[12,0],[24,1],[15,0],[3,0],[10,1],[27,0],[6,0],[18,1],[22,0]];
+const TYPES={
+'崩独触救':['ひび割れた王冠の鍵番','完璧な推しの弱さを、自分だけが預かって救いたい。','Keeper of the Cracked Crown'],'崩独触堕':['月夜の逃避行の共犯者','完璧が崩れるなら、世界から隠して一緒に堕ちたい。','Accomplice on a Moonlit Escape'],'崩独観救':['額縁越しの主治医','崩れていく完璧を、誰にも渡さず見守って救いたい。','Physician Beyond the Frame'],'崩独観堕':['崩壊日記の記録者','完璧が壊れる全過程を、自分だけの標本として保存したい。','Archivist of the Ruin Diary'],
+'崩布触救':['高嶺の花の布教者','完璧な推しが崩れる美しさを、全世界に知らしめて救いたい。','Evangelist of the Untouchable Flower'],'崩布触堕':['堕落の伝道師','完璧が堕ちる瞬間の色気を、全員に浴びせたい。','Missionary of Corruption'],'崩布観救':['ひび割れと修復の証人','完璧な推しが崩れて、救われていく過程を、世界に届けたい。','Witness to Breaking and Mending'],'崩布観堕':['終末の預言者','完璧が壊れていく美しさを、記録して世界に残したい。','Prophet of the Coming End'],
+'壊独触救':['包帯だらけの飼育員','最初から壊れている推しを、自分の手で少しずつ救いたい。','Caretaker Wrapped in Bandages'],'壊独触堕':['深淵の同居人','壊れた推しと二人きり、傷ごと愛して一緒に沈みたい。','Cohabitant of the Abyss'],'壊独観救':['静かな療養所の見守り人','壊れた推しが少しずつ回復する様子を、静かに見守りたい。','Watcher of the Quiet Sanatorium'],'壊独観堕':['痕の収集家','壊れた推しの傷と空っぽな目を、誰にも見せず集めたい。','Collector of Scars'],
+'壊布触救':['救世主の伴走者','壊れた推しが救われる物語を、自分も参加して世界に広めたい。','Companion to the Wounded Savior'],'壊布触堕':['共依存の伴侶','壊れた推しと堕ちる愛の濃さを、全員に知らしめたい。','Partner in Codependence'],'壊布観救':['回復譚の語り部','壊れた推しが救われていく物語を、観測して世界に届けたい。','Storyteller of Healing Tales'],'壊布観堕':['破滅標本のキュレーター','壊れたまま沈んでいく美しさを、標本として世界に展示したい。','Curator of Ruined Specimens']
+};
+let answers=Array(28).fill(null),pos=0;
+const $=id=>document.getElementById(id);
+const SEG=('Segmenter' in Intl)?new Intl.Segmenter('ja',{granularity:'word'}):null;
+const KEEP=['幸せな日常を手に入れてほしい','特定の相手にだけ','自分だけが知っていたい','全世界に知らしめてこそ','生活まで共有したい','堕ちるところまで堕ちる美しさ','空っぽさや危うさそのものが癖に刺さる','関係性や日常を記録して眺めたい','推しの特別な顔は','推しの魅力は'];
+function wrapJP(t){
+ if(t.includes('\n'))return t.split('\n').map(x=>wrapJP(x)).join('<br>');
+ for(const ph of KEEP){if(t.includes(ph)&&t!==ph){const i=t.indexOf(ph);return wrapJP(t.slice(0,i))+'<span class="nw">'+ph+'</span>'+wrapJP(t.slice(i+ph.length));}}
+ if(!SEG)return t;
+ // 文節単位で改行できるよう、助詞・句読点は直前の語にくっつけた小さな塊にする。
+ // 大きな塊にすると行末が空きすぎ、逆に素のままだと「剥き出／し」のように語中で切れる。
+ const units=[];
+ for(const seg of SEG.segment(t)){
+   const w=seg.segment;
+   if(units.length && w==='人' && units[units.length-1].endsWith('たい')){units[units.length-1]+=w;continue;}
+   if(units.length && /^(は|が|を|に|へ|と|で|も|や|の|な|て|か|から|まで|より|だけ|ほど|くらい|ぐらい|たい|ない|ます|する|れる|られる|せる|させる|、。・…！？」』）)$/.test(w)){units[units.length-1]+=w;continue;}
+   units.push(w);
+ }
+ return units.map(u=>'<span class="nw">'+u+'</span>').join('');
+}
+function conc(n){return n===7?'純血':n===6?'濃厚':n===5?'優勢':'境界'}
+function showQuiz(){
+$('quiz').classList.remove('hidden');$('result').classList.add('hidden');
+const [qi,rev]=ORDER[pos],q=QS[qi],opts=rev?[[q[3],1],[q[2],0]]:[[q[2],0],[q[3],1]];
+$('fill').style.width=(answers.filter(x=>x!==null).length/28*100)+'%';
+$('qno').textContent='QUESTION '+String(pos+1).padStart(2,'0')+' / 28';
+$('q').textContent=q[1];
+$('choices').innerHTML=opts.map((o,i)=>`<button class="choice" data-v="${o[1]}">${i+1}　${wrapJP(o[0])}</button>`).join('');
+document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{answers[qi]=Number(b.dataset.v);if(answers.every(x=>x!==null))showResult();else{pos=Math.min(pos+1,27);showQuiz();}});
+$('quiz').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function calc(){
+const counts=[0,0,0,0],totals=[0,0,0,0];
+QS.forEach((q,i)=>{totals[q[0]]++;if(answers[i]===0)counts[q[0]]++;});
+const poles=counts.map((c,i)=>c>totals[i]/2?0:1);
+return{counts,totals,poles};
+}
+function tags(){
+const t=[];
+if(answers[4]===0||answers[18]===0)t.push('縋り標本');
+if(answers[4]===1||answers[22]===1)t.push('傷痕標本');
+if(answers[8]===0)t.push('独占標本');
+if(answers[14]===0)t.push('生活標本');
+if(answers[25]===1)t.push('泣き顔標本');
+if(answers[2]===1||answers[26]===1)t.push('依存標本');
+return[...new Set(t)].slice(0,3);
+}
+
+async function makeResultImage(kanji,code,name,t,tagList,poles,counts,totals){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d');
+ x.fillStyle='#fdf8ec';x.fillRect(0,0,W,H);
+ x.strokeStyle='#c5a263';x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);
+ x.strokeStyle='#e4d7bd';x.lineWidth=2;x.strokeRect(56,56,W-112,H-112);
+ x.textAlign='center';x.fillStyle='#8a6d3b';
+ x.font='600 30px Georgia,serif';x.fillText('UTATANE SPECIMEN ROOM',W/2,118);
+ x.fillStyle='#332c22';x.font='700 44px "Hiragino Mincho ProN","Yu Mincho",serif';
+ x.fillText('オタク偏愛標本診断',W/2,178);
+ try{const img=new Image();img.src='assets/minichara-'+code.toLowerCase()+'.png';await img.decode();const h=430,w=h*img.width/img.height;x.drawImage(img,W/2-w/2,195,w,h);}catch(e){}
+ let y=685;
+ x.fillStyle='#332c22';x.font='700 58px "Hiragino Mincho ProN","Yu Mincho",serif';
+ x.fillText('「'+t[0]+'」',W/2,y);y+=50;
+ x.fillStyle='#7a6f5d';x.font='italic 34px Georgia,serif';x.fillText(t[2],W/2,y);y+=46;
+ x.font='700 36px "Hiragino Mincho ProN","Yu Mincho",serif';x.fillStyle='#8a6d3b';
+ x.fillText(kanji+'／'+code+'　'+name,W/2,y);y+=54;
+ x.fillStyle='#332c22';x.font='700 34px "Hiragino Mincho ProN","Yu Mincho",serif';
+ const words=t[1];let line='';
+ for(const ch of words){if(x.measureText(line+ch).width>860){x.fillText(line,W/2,y);y+=44;line=ch;}else line+=ch;}
+ if(line){x.fillText(line,W/2,y);y+=50;}
+ x.font='700 30px "Hiragino Mincho ProN","Yu Mincho",serif';x.fillStyle='#8a6d3b';
+ x.fillText('「'+LINES[kanji]+'」',W/2,y);y+=52;
+ if(tagList.length){x.font='700 30px "Hiragino Mincho ProN","Yu Mincho",serif';x.fillStyle='#8a6d3b';x.fillText(tagList.join('・'),W/2,y);y+=50;}
+ AXES.forEach((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];
+   x.textAlign='left';x.fillStyle='#332c22';x.font='700 28px "Hiragino Mincho ProN","Yu Mincho",serif';
+   x.fillText(a.labels[p]+' '+n+'–'+(7-n)+'・'+conc(n),130,y);
+   x.textAlign='right';x.fillText(Math.round(n/7*100)+'%',950,y);
+   x.fillStyle='#efe4cb';x.fillRect(130,y+14,820,12);
+   x.fillStyle='#c5a263';x.fillRect(130,y+14,820*n/7,12);y+=54;});
+ x.textAlign='center';x.fillStyle='#7a6f5d';x.font='600 28px Georgia,serif';
+ x.fillText('#偏愛標本診断',W/2,H-65);
+ return c;
+}
+
+function renderResult(poles,counts,totals,tagList){
+const kanji=poles.map((p,i)=>AXES[i].kanji[p]).join('');
+const code=poles.map((p,i)=>AXES[i].codes[p]).join('');
+const name=(poles[1]===0?'独占':'布教')+'・'+(poles[0]===0?'完璧崩壊':'既壊偏愛')+(poles[2]===0?'接触':'観測')+(poles[3]===0?'救済':'共堕')+'型';
+const t=TYPES[kanji];
+history.replaceState(null,'','#diagnosis/'+code+'-'+counts.join(''));
+$('result').innerHTML=`
+<div class="eyebrow">Your Specimen Label</div><img src="assets/minichara-${code.toLowerCase()}.png" alt="${t[0]}のミニキャラ" style="height:min(380px,70vw);display:block;margin:14px auto">
+<div class="title">「${wrapJP(t[0])}」</div><div class="en">${t[2]}</div><div class="code">${kanji}／${code}</div>
+<div class="name">${name}</div>
+<p class="jp"><b>${wrapJP(t[1])}</b></p>
+${tagList.length?`<div class="badges">${tagList.map(x=>`<span class="badge">${x}</span>`).join('')}</div>`:''}
+${AXES.map((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];return `<div class="axis"><div class="axishead"><span>${a.labels[p]} ${n}–${7-n}・${conc(n)}</span><span>${Math.round(n/7*100)}%</span></div><div class="track"><div style="width:${n/7*100}%"></div></div></div>`}).join('')}
+<div class="sec"><h3>隠れた性質</h3>${poles.map((p,i)=>`<p style="margin:0 0 10px">${wrapJP(AXES[i].desc[p])}</p>`).join('')}</div>
+<div class="sec"><h3>特効薬</h3><p>・${wrapJP(AXES[0].med[poles[0]])}<br>・${wrapJP(AXES[1].med[poles[1]])}<br>・${wrapJP(AXES[2].med[poles[2]])}</p></div>
+<div class="sec"><h3>禁忌</h3><p>・${wrapJP(AXES[0].tab[poles[0]])}<br>・${wrapJP(AXES[1].tab[poles[1]])}<br>・${wrapJP(AXES[3].tab[poles[3]])}</p></div>
+<div class="sec"><h3>一言セリフ</h3><p style="font-size:1.05em">「${LINES[kanji].split('。……').map((part,i,arr)=>wrapJP(arr.length>1&&i===0?part+'。':i>0?'……'+part:part)).join('<br>')}」</p></div>
+<div class="ribbon" style="margin:28px auto 24px"><img src="assets/emblem-ribbon-crown.png" alt=""></div>
+<div class="row" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:560px;margin:0 auto">
+<a class="btn" id="tweet" target="_blank" rel="noopener noreferrer">Xでポストする</a>
+ <button class="btn" id="saveimg">結果画像を保存</button>
+ <button class="btn ghost" id="copyimg">画像をコピー</button>
+ <button class="btn ghost" id="copy">結果をコピー</button>
+<button class="btn ghost" id="again" style="grid-column:1/-1">もう一度診断する</button>
+</div>`;
+$('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+const shareUrl=(location.protocol.startsWith('http')?location.origin+location.pathname+'#diagnosis/'+code+'-'+counts.join(''):'');
+const tweetText=`オタク偏愛標本診断\n「${t[0]}」${t[2]}\n${kanji}／${code}　${name}${tagList.length?'\n'+tagList.join('・'):''}\n「${LINES[kanji]}」\n#偏愛標本診断${shareUrl?'\n'+shareUrl:''}`;
+$('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(tweetText);
+$('saveimg').onclick=async e=>{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const a=document.createElement('a');a.download='henai-'+code+'.png';a.href=c.toDataURL('image/png');a.click();e.target.textContent='保存した';};
+$('copyimg').onclick=async e=>{try{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);e.target.textContent='画像をコピーした';}catch(_){e.target.textContent='コピー不可。保存を使って';}};
+$('again').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
+$('copy').onclick=async e=>{const text=`オタク偏愛標本診断「${t[0]}」${name}${tagList.length?'｜'+tagList.join('・'):''}`;try{await navigator.clipboard.writeText(text);e.target.textContent='コピーした';}catch(_){e.target.textContent=text;}};
+$('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showResult(){const r=calc();renderResult(r.poles,r.counts,r.totals,tags());}
+$('start').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
+$('back').onclick=()=>{pos=Math.max(0,pos-1);showQuiz();};
+$('reset').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
+const LETTERS=[['G','K'],['D','S'],['T','O'],['R','F']];const codeOf=k=>[...k].map((ch,i)=>LETTERS[i][AXES[i].kanji.indexOf(ch)]).join('');
+const LINES={
+'崩独触救':'鍵はもう預かったよ。……あとは、君を逃がさないだけ',
+'崩独触堕':'堕ちるなら、二人で。……それが一番、綺麗じゃない？',
+'崩独観救':'触れなくていいよ。……君を見届けるのが、僕の役目',
+'崩独観堕':'君を最後まで見たのは、僕だけ。……それで十分',
+'崩布触救':'ねえ、見て。君がどれだけ綺麗か、世界に教えてあげる',
+'崩布触堕':'ああ、やっと堕ちたね。……さあ、皆にもその姿を見せようか',
+'崩布観救':'見届けてあげる。……この物語を、世界に広めるために',
+'崩布観堕':'あーあ、壊れていくね。……綺麗だから、記録しておこうか',
+'壊独触救':'ほら、ご飯だよ。……僕がいるから、君は何も心配しないで',
+'壊独触堕':'治らなくていいよ。……君は、ここにずっと居てね',
+'壊独観救':'焦らなくていいよ。……君が笑う日まで、ここで待ってる',
+'壊独観堕':'ねえ、その傷綺麗だね。……僕だけに見せて',
+'壊布触救':'大丈夫、僕が隣にいる。……傷ごと愛されるって、証明しよう',
+'壊布触堕':'君と離れられないんだ。……でもそれが、僕らの愛',
+'壊布観救':'ねえ、その先を聞かせて。……君が救われる物語を、僕が語るから',
+'壊布観堕':'展示しよう。……君のこの美しさは、後世に残すべきだ'};
+const QUADS=[
+['崩 × 救','完璧な推しのひび割れに惹かれ、救いたい人','save',k=>k[0]==='崩'&&k[3]==='救'],
+['崩 × 堕','完璧な推しのひび割れに惹かれ、\n堕ちていく姿を見届けたい人','fall',k=>k[0]==='崩'&&k[3]==='堕'],
+['壊 × 救','すでに傷ついた推しを、そっと支えたい人','save',k=>k[0]==='壊'&&k[3]==='救'],
+['壊 × 堕','壊れたままの推しと、共に沈みたい人','fall',k=>k[0]==='壊'&&k[3]==='堕']];
+$('types').innerHTML=QUADS.map(([title,desc,cls,f])=>`<div class="qbox ${cls}"><h3>${title}</h3><p>${wrapJP(desc)}</p><div class="grid">${Object.entries(TYPES).filter(([k])=>f(k)).map(([k,v])=>`<button class="type" data-k="${k}"><img src="assets/minichara-${codeOf(k).toLowerCase()}.png" alt="${v[0]}のミニキャラ" loading="lazy" style="height:170px;max-width:100%;object-fit:contain;display:block;margin:0 auto 8px"><b>${v[0].length>=11?v[0].replace(/の([^の]*)$/,'の<br>$1'):v[0]}</b><span>${v[2]}</span><span>${k}</span></button>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
+const k=b.dataset.k,poles=[...k].map((ch,i)=>AXES[i].kanji.indexOf(ch));
+renderResult(poles,poles.map(p=>p===0?6:1),[7,7,7,7],[]);
+});
+
+(function(){const m=location.hash.match(/^#diagnosis\/([GK][DS][TO][RF])(?:-([0-7]{4}))?$/);if(!m)return;const poles=[...m[1]].map((ch,i)=>AXES[i].codes.indexOf(ch));const counts=m[2]?[...m[2]].map(Number):poles.map(p=>p===0?6:1);renderResult(poles,counts,[7,7,7,7],[]);})();
+</script>
+</body>
+</html>
