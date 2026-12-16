@@ -319,6 +319,7 @@ function renderCharacter(id){
     + '<div class="spec-row"><span class="spec-k">種族 / SPECIES</span><span class="spec-v">'+esc(c.kind||'—')+'</span></div>'
     + (c.age ? '<div class="spec-row"><span class="spec-k">年齢 / AGE</span><span class="spec-v">'+esc(c.age)+'</span></div>' : '')
     + (c.height ? '<div class="spec-row"><span class="spec-k">身長 / HEIGHT</span><span class="spec-v">'+esc(c.height)+'</span></div>' : '')
+    + (c.project ? '<div class="spec-row"><span class="spec-k">企画 / PROJECT</span><span class="spec-v">'+esc(c.project)+'</span></div>' : '')
     + '</div>'
     + '<p class="intro">'+esc(c.intro).replace(/\n/g,'<br>')+'</p>'
     + '<div class="actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">'
@@ -364,7 +365,7 @@ function showVariant(c, vi){
 function matchCharacter(c, q){
   if(!q) return true;
   q = q.toLowerCase();
-  var hay = [c.name, c.reading, c.romaji, c.kind, c.intro]
+  var hay = [c.name, c.reading, c.romaji, c.kind, c.project||'', c.intro]
     .concat(c.tags, (TAG_EN ? c.tags.map(function(t){ return TAG_EN[t]||''; }) : []))
     .concat(c.variants.map(function(v){ return v.text; }))
     .concat([c.negative||'']).join('\n').toLowerCase();

@@ -90,6 +90,10 @@
  "updates": [
   {
    "date": "2026.12.16",
+   "text": "Project names added to their plates."
+  },
+  {
+   "date": "2026.12.16",
    "text": "LoRA and Stories rooms opened."
   },
   {
@@ -103,14 +107,6 @@
   {
    "date": "2026.12.08",
    "text": "All introductions renewed."
-  },
-  {
-   "date": "2026.12.08",
-   "text": "Specimens and portraits placed."
-  },
-  {
-   "date": "2026.12.08",
-   "text": "Site opened."
   }
  ]
 }
