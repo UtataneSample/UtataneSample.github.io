@@ -237,11 +237,11 @@ function renderHome(){
     + '<div class="home-count" id="homeCount"></div>'
     + '<div class="home-progress"><i id="homeBar"></i></div></div>'
     + '<div class="home-guides">'
+    + '<a class="home-guide" href="#/profile"><img src="assets/home-guides/guide-profile.jpg" alt="Profile"></a>'
     + '<a class="home-guide" href="#/characters"><img src="assets/home-guides/guide-characters.jpg" alt="Character List"></a>'
     + '<a class="home-guide" href="#/prompts"><img src="assets/home-guides/guide-prompts.jpg" alt="Prompts"></a>'
     + '<a class="home-guide" href="#/lora"><img src="assets/banners/banner-lora.jpg" alt="LoRA — kept under glass."></a>'
     + '<a class="home-guide" href="#/stories"><img src="assets/banners/banner-stories.jpg" alt="Stories — doors, left slightly open."></a>'
-    + '<a class="home-guide" href="#/profile"><img src="assets/home-guides/guide-profile.jpg" alt="Profile"></a>'
     + '<a class="home-guide" href="#/distributed"><img src="assets/home-guides/guide-distributed.jpg" alt="Distributed on X"></a>'
     + '</div>';
   if(SITE && SITE.updates && SITE.updates.length){
