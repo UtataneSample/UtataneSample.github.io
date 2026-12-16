@@ -7,7 +7,7 @@ var $ = function(s, r){ return (r||document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
 /* ---------- data ---------- */
-var CHARACTERS = [], SITE = null, DISTRIBUTED = [];
+var CHARACTERS = [], SITE = null, DISTRIBUTED = [], LORA = [], STORIES = [];
 var TAG_EN = {'人間':'Human','猫獣人':'Cat Beastman','犬獣人':'Dog Beastman','狐獣人':'Fox Beastman','虎獣人':'Tiger Beastman','蛸獣人':'Octopus Beastman','zetaプロットキャラ':'Zeta Plot Characters'};
 var ALL_TAGS = ['人間','猫獣人','犬獣人','狐獣人','虎獣人','蛸獣人','zetaプロットキャラ'];
 
@@ -239,6 +239,8 @@ function renderHome(){
     + '<div class="home-guides">'
     + '<a class="home-guide" href="#/characters"><img src="assets/home-guides/guide-characters.jpg" alt="Character List"></a>'
     + '<a class="home-guide" href="#/prompts"><img src="assets/home-guides/guide-prompts.jpg" alt="Prompts"></a>'
+    + '<a class="home-guide" href="#/lora"><img src="assets/banners/banner-lora.jpg" alt="LoRA — kept under glass."></a>'
+    + '<a class="home-guide" href="#/stories"><img src="assets/banners/banner-stories.jpg" alt="Stories — doors, left slightly open."></a>'
     + '<a class="home-guide" href="#/profile"><img src="assets/home-guides/guide-profile.jpg" alt="Profile"></a>'
     + '<a class="home-guide" href="#/distributed"><img src="assets/home-guides/guide-distributed.jpg" alt="Distributed on X"></a>'
     + '</div>';
@@ -293,6 +295,8 @@ function renderWall(){
     + '<div class="wall-links">'
     + '<a class="btn" href="#/profile">Profile</a>'
     + '<a class="btn" href="#/prompts">View All Prompts</a>'
+    + '<a class="btn" href="#/lora">LoRA</a>'
+    + '<a class="btn" href="#/stories">Stories</a>'
     + '<a class="btn" href="#/distributed">Distributed on X</a>'
     + '</div>';
   el.innerHTML = html;
@@ -518,6 +522,60 @@ function renderDistributed(){
   });
 }
 
+
+function renderLora(){
+  var el = $('#view-lora');
+  var html = '<img class="page-banner" src="assets/banners/banner-lora.jpg" alt="LoRA — kept under glass.">'
+    + '<p class="collection-intro">配布中の画風LoRA、7本。<br>トリガーと運用式は、そのまま写して使えます。</p>'
+    + '<div class="lora-grid">';
+  LORA.forEach(function(l, i){
+    html += '<article class="lora-card">'
+      + '<a class="lora-cover" href="'+esc(l.url)+'" target="_blank" rel="noopener" aria-label="'+esc(l.name)+'をPixAIで開く">'
+      + '<img src="assets/lora/'+esc(l.image)+'" alt="'+esc(l.name)+'のカバー画像" loading="lazy"></a>'
+      + '<div class="lora-body"><div class="lora-no">No. '+String(i+1).padStart(2,'0')+'</div>'
+      + '<h4>'+esc(l.name)+'</h4>'
+      + '<p class="lora-catch">'+esc(l.catch)+'</p>'
+      + '<p class="lora-trigger">'+esc(l.trigger)+'</p>'
+      + '<p class="lora-meta">'+esc(l.baseModel)+' · Strength '+esc(l.strength)+'</p>'
+      + (l.note ? '<p class="lora-note">'+esc(l.note)+'</p>' : '')
+      + '<div class="collection-actions"><button class="btn" data-lora-copy="'+i+'">Copy Formula</button>'
+      + '<a class="btn gold" href="'+esc(l.url)+'" target="_blank" rel="noopener">PixAI ↗</a></div>'
+      + '</div></article>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+  $$('#view-lora [data-lora-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = LORA[parseInt(b.getAttribute('data-lora-copy'),10)];
+      copyText(l.formula, b);
+    });
+  });
+}
+
+function renderStories(){
+  var el = $('#view-stories');
+  var html = '<img class="page-banner" src="assets/banners/banner-stories.jpg" alt="Stories — doors, left slightly open.">'
+    + '<p class="collection-intro">zetaで公開中のプロット、2本。<br>扉の向こうで、男たちが待っています。</p>'
+    + '<div class="story-grid">';
+  STORIES.forEach(function(st){
+    html += '<article class="story-card">'
+      + '<a class="story-cover" href="'+esc(st.url)+'" target="_blank" rel="noopener" aria-label="'+esc(st.title)+'をzetaで開く">'
+      + '<img src="assets/characters/'+esc(st.image)+'" alt="'+esc(st.character)+'" loading="lazy">'
+      + '<span class="story-cover-shade"></span>'
+      + '<span class="story-cover-text"><span class="story-romaji">'+esc(st.characterRomaji)+'</span>'
+      + '<span class="story-character">'+esc(st.character)+'</span>'
+      + '<span class="story-subcopy">'+esc(st.subcopy).replace(/\n/g,'<br>')+'</span></span></a>'
+      + '<div class="story-body"><h4>'+esc(st.title)+'</h4>'
+      + '<p class="story-intro">'+esc(st.intro)+'</p>'
+      + '<p class="story-role"><span>Your role</span>'+esc(st.role)+'</p>'
+      + '<div class="story-tags">'+(st.tags||[]).map(function(t){ return '<span class="tagchip">'+esc(t)+'</span>'; }).join('')+'</div>'
+      + '<a class="btn gold" href="'+esc(st.url)+'" target="_blank" rel="noopener">Read on zeta ↗</a>'
+      + '</div></article>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
 /* ---------- routing ---------- */
 function setActiveNav(view){
   $$('nav.main a[data-view]').forEach(function(a){
@@ -545,6 +603,10 @@ function route(){
     if(ch) promptsState.openCard = parseInt(ch,10);
     renderPrompts();
     showView('prompts');
+  } else if(h.indexOf('#/lora') === 0){
+    renderLora(); showView('lora');
+  } else if(h.indexOf('#/stories') === 0){
+    renderStories(); showView('stories');
   } else if(h.indexOf('#/distributed') === 0){
     renderDistributed(); showView('distributed');
   } else if(h.indexOf('#/characters') === 0){
@@ -576,7 +638,9 @@ function boot(){
   });
   loadJSON('data/characters.json').then(function(d){ CHARACTERS = d; return loadJSON('data/site.json'); })
     .then(function(d){ SITE = d; return loadJSON('data/distributed.json'); })
-    .then(function(d){ DISTRIBUTED = d; })
+    .then(function(d){ DISTRIBUTED = d; return loadJSON('data/lora.json'); })
+    .then(function(d){ LORA = d; return loadJSON('data/stories.json'); })
+    .then(function(d){ STORIES = d; })
     .catch(function(err){
       var el = $('#view-wall');
       if(el) el.innerHTML = '<p class="empty">データを読み込めませんでした。時間をおいて再度お試しください。</p>';
@@ -585,7 +649,7 @@ function boot(){
       if(!SITE) return;
       renderWall();
       try{
-        var deepLink = /^#\/(ch\/\d+|prompts|profile|distributed|characters|home)/.test(location.hash || '');
+        var deepLink = /^#\/(ch\/\d+|prompts|lora|stories|profile|distributed|characters|home)/.test(location.hash || '');
         if(deepLink || sessionStorage.getItem('utatane-entered') === '1'){
           var entry = $('#entry'), room = $('#room');
           entry.style.display = 'none';

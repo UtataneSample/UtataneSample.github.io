@@ -288,3 +288,50 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .home-guide{display:block; margin:0 0 1.2rem}
 .home-guide:last-child{margin-bottom:0}
 .home-guide img{display:block; width:100vw; max-width:none; margin-left:calc(50% - 50vw)}
+
+/* LoRA / Stories collections */
+.collection-intro{text-align:center;color:var(--ink-soft);font-size:.94rem;line-height:1.9;margin:.2rem auto 1.5rem}
+.collection-actions{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;margin-top:auto}
+.lora-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .9rem;align-items:stretch}
+@media (min-width:720px){.lora-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 1.1rem}}
+@media (min-width:980px){.lora-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lora-card{display:flex;flex-direction:column;background:#fffdf4;border:1px solid var(--gold-2);outline:1px solid var(--line);outline-offset:3px;padding:.45rem;box-shadow:0 10px 22px rgba(58,48,32,.12)}
+.lora-cover{display:block;background:var(--paper-2);overflow:hidden}
+.lora-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .45s ease}
+.lora-cover:hover img{transform:scale(1.025)}
+.lora-body{display:flex;flex:1;flex-direction:column;text-align:center;padding:.75rem .25rem .35rem}
+.lora-no{font-family:var(--serif);font-size:.72rem;letter-spacing:.28em;color:var(--gold-deep)}
+.lora-body h4{font-size:1.45rem;line-height:1.35;margin:.25rem 0 .35rem;font-weight:500}
+.lora-catch{font-size:.88rem;line-height:1.7;margin:0;min-height:3em}
+.lora-trigger{font-family:var(--serif);font-size:.86rem;letter-spacing:.03em;color:var(--ink-soft);margin:.45rem 0 0;overflow-wrap:anywhere}
+.lora-meta{font-family:var(--serif);font-size:.8rem;letter-spacing:.06em;color:var(--gold-deep);margin:.2rem 0 0}
+.lora-note{font-size:.76rem;line-height:1.65;color:var(--ink-soft);margin:.45rem 0 0}
+.lora-card .collection-actions{padding-top:.8rem}
+.lora-card .btn{padding:.38rem .75rem;font-size:.8rem}
+
+.story-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;max-width:920px;margin:0 auto}
+@media (min-width:760px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}}
+.story-card{display:flex;flex-direction:column;background:#fffdf4;border:1px solid var(--gold-2);outline:1px solid var(--line);outline-offset:3px;padding:.5rem;box-shadow:0 12px 26px rgba(58,48,32,.13)}
+.story-cover{position:relative;display:block;overflow:hidden;background:#e9e4df;color:#fff8ec;text-decoration:none}
+.story-cover img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;transition:transform .5s ease}
+.story-cover:hover img{transform:scale(1.02)}
+.story-cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,36,28,0) 48%,rgba(42,36,28,.18) 66%,rgba(42,36,28,.82) 100%)}
+.story-cover-text{position:absolute;left:1.15rem;right:1.15rem;bottom:1.05rem;display:flex;flex-direction:column;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.story-romaji{font-family:var(--serif);font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:#ecd49a}
+.story-character{font-size:2rem;letter-spacing:.16em;line-height:1.35;margin:.1rem 0}
+.story-subcopy{font-size:.94rem;line-height:1.75}
+.story-body{display:flex;flex:1;flex-direction:column;padding:1rem .65rem .55rem}
+.story-body h4{font-size:1.28rem;line-height:1.55;margin:0 0 .55rem;font-weight:600}
+.story-intro{color:var(--ink-soft);font-size:.93rem;line-height:1.9;margin:0}
+.story-role{font-size:.88rem;margin:.85rem 0 0}
+.story-role span{display:block;font-family:var(--serif);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.1rem}
+.story-tags{display:flex;flex-wrap:wrap;gap:.15rem;margin:.8rem 0 1rem}
+.story-body .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:430px){
+  .lora-grid{gap:1rem .75rem}
+  .lora-card{padding:.35rem}
+  .lora-body h4{font-size:1.25rem}
+  .lora-catch{font-size:.82rem}
+  .lora-card .btn{padding:.34rem .58rem;font-size:.74rem}
+  .story-character{font-size:1.75rem}
+}
