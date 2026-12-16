@@ -555,7 +555,6 @@ function renderLora(){
 function renderStories(){
   var el = $('#view-stories');
   var html = '<img class="page-banner" src="assets/banners/banner-stories.jpg" alt="Stories — doors, left slightly open.">'
-    + '<p class="collection-intro">zetaで公開中のプロット、2本。<br>扉の向こうで、男たちが待っています。</p>'
     + '<div class="story-grid">';
   STORIES.forEach(function(st){
     html += '<article class="story-card">'
