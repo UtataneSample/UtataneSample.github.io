@@ -315,11 +315,12 @@ function renderCharacter(id){
     + '<div class="rd-line">'+esc(readingSlot(c))+'</div>'
     + '<div class="rd-line">'+esc(c.romaji||'')+'</div>'
     + '<div class="tg">'+tagChipsHTML(c,true)+'</div>'
-    + '<div class="spec">'
+    + '<div class="spec plate">'
+    + '<div class="plate-no">No. '+String(c.id).padStart(3,'0')+'</div>'
     + '<div class="spec-row"><span class="spec-k">種族 / SPECIES</span><span class="spec-v">'+esc(c.kind||'—')+'</span></div>'
-    + (c.age ? '<div class="spec-row"><span class="spec-k">年齢 / AGE</span><span class="spec-v">'+esc(c.age)+'</span></div>' : '')
-    + (c.height ? '<div class="spec-row"><span class="spec-k">身長 / HEIGHT</span><span class="spec-v">'+esc(c.height)+'</span></div>' : '')
-    + (c.project ? '<div class="spec-row"><span class="spec-k">企画 / PROJECT</span><span class="spec-v">'+esc(c.project)+'</span></div>' : '')
+    + '<div class="spec-row"><span class="spec-k">年齢 / AGE</span><span class="spec-v">'+esc(c.age||'—')+'</span></div>'
+    + '<div class="spec-row"><span class="spec-k">身長 / HEIGHT</span><span class="spec-v">'+esc(c.height||'—')+'</span></div>'
+    + '<div class="spec-row"><span class="spec-k">企画 / PROJECT</span><span class="spec-v">'+esc(c.project||'—')+'</span></div>'
     + '</div>'
     + '<p class="intro">'+esc(c.intro).replace(/\n/g,'<br>')+'</p>'
     + '<div class="actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0">'

@@ -191,7 +191,9 @@ main{max-width:1060px; margin:0 auto; padding:0 1rem 3rem}
 .ch-portrait figcaption{text-align:center; font-size:.8rem; color:var(--ink-soft); padding-top:.4rem}
 .ch-info h4{font-size:1.5rem; margin:.1rem 0; letter-spacing:.05em; text-align:center}
 .ch-info .rd{color:var(--ink-soft); font-size:.88rem; letter-spacing:.1em}
-.spec{margin:.9rem 0; font-size:.92rem; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.6rem 0; text-align:center}
+.spec{margin:.9rem auto; font-size:.92rem; text-align:center}
+.spec.plate{max-width:420px; background:#fffdf4; border:1px solid var(--gold-2); outline:1px solid var(--line); outline-offset:3px; padding:.8rem 1rem .9rem; box-shadow:0 6px 16px rgba(58,48,32,.08)}
+.plate-no{font-family:var(--serif); letter-spacing:.34em; text-indent:.34em; font-size:.78rem; color:var(--gold-deep); border-bottom:1px solid var(--line); padding-bottom:.45rem; margin-bottom:.55rem}
 .spec-row{margin:.15rem 0}
 .spec-k{color:var(--ink-soft); font-size:.8rem; letter-spacing:.14em; margin-right:.9rem}
 .intro{white-space:pre-wrap}
