@@ -281,7 +281,7 @@ const QUADS=[
 ['崩 × 堕','完璧な推しのひび割れに惹かれ、\n堕ちていく姿を見届けたい人','fall',k=>k[0]==='崩'&&k[3]==='堕'],
 ['壊 × 救','すでに傷ついた推しを、そっと支えたい人','save',k=>k[0]==='壊'&&k[3]==='救'],
 ['壊 × 堕','壊れたままの推しと、共に沈みたい人','fall',k=>k[0]==='壊'&&k[3]==='堕']];
-$('types').innerHTML=QUADS.map(([title,desc,cls,f])=>`<div class="qbox ${cls}"><h3>${title}</h3><p>${wrapJP(desc)}</p><div class="grid">${Object.entries(TYPES).filter(([k])=>f(k)).map(([k,v])=>`<button class="type" data-k="${k}"><img src="assets/minichara-${codeOf(k).toLowerCase()}.png" alt="${v[0]}のミニキャラ" loading="lazy" style="height:170px;max-width:100%;object-fit:contain;display:block;margin:0 auto 8px"><b>${v[0].length>=11?v[0].replace(/の([^の]*)$/,'の<br>$1'):v[0]}</b><span>${v[2]}</span><span>${k}</span></button>`).join('')}</div></div>`).join('');
+$('types').innerHTML=QUADS.map(([title,desc,cls,f])=>`<div class="qbox ${cls}"><h3>${title}</h3><p>${wrapJP(desc)}</p><div class="grid">${Object.entries(TYPES).filter(([k])=>f(k)).map(([k,v])=>`<button class="type" data-k="${k}"><img src="assets/minichara-${codeOf(k).toLowerCase()}${k.endsWith('堕')?'-edged':''}.png" alt="${v[0]}のミニキャラ" loading="lazy" style="height:170px;max-width:100%;object-fit:contain;display:block;margin:0 auto 8px"><b>${v[0].length>=11?v[0].replace(/の([^の]*)$/,'の<br>$1'):v[0]}</b><span>${v[2]}</span><span>${k}</span></button>`).join('')}</div></div>`).join('');
 document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
 const k=b.dataset.k,poles=[...k].map((ch,i)=>AXES[i].kanji.indexOf(ch));
 renderResult(poles,poles.map(p=>p===0?6:1),[7,7,7,7],[]);
