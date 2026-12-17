@@ -275,7 +275,7 @@ $('toTop').onclick=goTop;
 $('copy').onclick=async e=>{const text=`オタク偏愛標本診断「${t[0]}」${name}${tagList.length?'｜'+tagList.join('・'):''}`;try{await navigator.clipboard.writeText(text);e.target.textContent='コピーした';}catch(_){e.target.textContent=text;}};
 window.scrollTo({top:0});
 }
-function showResult(){const r=calc();renderResult(r.poles,r.counts,r.totals,tags());}
+function showResult(){const r=calc();renderResult(r.poles,r.counts,r.totals,tags());try{const kanji=r.poles.map((p,i)=>AXES[i].kanji[p]).join('');const code=r.poles.map((p,i)=>AXES[i].codes[p]).join('');if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'diagnosis-result-'+code,title:'診断結果 '+kanji+' '+TYPES[kanji][0],event:true});}catch(_){}}
 function goTop(){document.body.classList.remove('focus');$('quiz').classList.add('hidden');$('result').classList.add('hidden');history.replaceState(null,'',location.pathname);window.scrollTo({top:0});}
 $('quizTop').onclick=goTop;
 $('start').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
@@ -312,5 +312,6 @@ renderResult(poles,poles.map(p=>p===0?6:1),[7,7,7,7],[]);
 
 (function(){const m=location.hash.match(/^#diagnosis\/([GK][DS][TO][RF])(?:-([0-7]{4}))?$/);if(!m)return;const poles=[...m[1]].map((ch,i)=>AXES[i].codes.indexOf(ch));const counts=m[2]?[...m[2]].map(Number):poles.map(p=>p===0?6:1);renderResult(poles,counts,[7,7,7,7],[]);})();
 </script>
+<script data-goatcounter="https://utatanesample.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
