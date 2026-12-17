@@ -265,7 +265,10 @@ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');documen
 const shareUrl=(location.protocol.startsWith('http')?location.origin+location.pathname+'#diagnosis/'+code+'-'+counts.join(''):'');
 const tweetText=`オタク偏愛標本診断\n「${t[0]}」${t[2]}\n${kanji}／${code}　${name}${tagList.length?'\n'+tagList.join('・'):''}\n「${LINES[kanji]}」\n#偏愛標本診断${shareUrl?'\n'+shareUrl:''}`;
 $('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(tweetText);
-$('saveimg').onclick=async e=>{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const a=document.createElement('a');a.download='henai-'+code+'.png';a.href=c.toDataURL('image/png');a.click();e.target.textContent='保存した';};
+$('saveimg').onclick=async e=>{e.target.textContent='作成中…';try{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const url=c.toDataURL('image/png');
+const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(51,44,34,.88);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px';
+ov.innerHTML='<img src="'+url+'" style="max-width:92vw;max-height:76svh;border:2px solid #c5a263"><p style="color:#fdf8ec;font-size:14px;margin:0;text-align:center;line-height:1.8">画像を長押しして<br>「写真に保存」を選んでください</p><button style="background:#fdf8ec;color:#332c22;border:none;border-radius:999px;padding:10px 28px;font:inherit;cursor:pointer">閉じる</button>';
+ov.querySelector('button').onclick=()=>ov.remove();ov.onclick=ev=>{if(ev.target===ov)ov.remove();};document.body.appendChild(ov);e.target.textContent='結果画像を保存';}catch(_){e.target.textContent='作成に失敗した';}};
 $('copyimg').onclick=async e=>{try{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);e.target.textContent='画像をコピーした';}catch(_){e.target.textContent='コピー不可。保存を使って';}};
 $('again').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
 $('toTop').onclick=goTop;
