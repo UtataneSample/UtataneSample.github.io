@@ -38,7 +38,7 @@ h1{font-size:clamp(34px,7vw,64px);margin:12px 0 6px;font-weight:500;letter-spaci
 .axis{text-align:left;margin:14px 0}.axishead{display:flex;justify-content:space-between;font-size:14px}.track{height:7px;background:#efe4cb;border-radius:99px;overflow:hidden;margin-top:6px}.track div{height:100%;background:var(--gold)}
 .sec{text-align:left;border-top:1px solid var(--line);padding:16px 0}.sec h3{color:var(--gold-deep);letter-spacing:.18em;font-size:13px;margin:0 0 8px}.sec p{line-height:1.9;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
-.type{border:1px solid var(--line);background:#fff;padding:16px;text-align:center;cursor:pointer;font:inherit}.type:hover{border-color:var(--gold)}.type b{font-size:17px;line-height:1.5;display:block}.type span{font-size:13px;color:var(--muted);line-height:1.6;display:block;margin-top:6px}
+.type{border:1px solid var(--line);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;padding:16px;text-align:center;cursor:pointer;font:inherit}.type:hover{border-color:var(--gold)}.type b{font-size:17px;line-height:1.5;display:block}.type span{font-size:13px;color:var(--muted);line-height:1.6;display:block;margin-top:6px}
 .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.rec{border:1px solid var(--line);padding:18px;background:#fff}.rec b{font-size:19px}.rec p{color:var(--muted);line-height:1.8;font-size:14px}
 .note{font-size:12px;color:var(--muted);line-height:1.8;text-align:center;margin-top:22px}
 .hidden{display:none}
@@ -83,12 +83,16 @@ h1,h2,.title,.q{text-wrap:balance}
 .type{overflow:hidden}
 .type span{overflow-wrap:anywhere}
 html,body{overflow-x:hidden}main{width:100%}
+button{color:inherit;-webkit-appearance:none;appearance:none}a{color:inherit}
+body.focus #hero,body.focus #typesCard,body.focus #footNote{display:none}
+body.focus main{padding-top:18px}
+#quiz{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center}
+#quiz.hidden{display:none}
 </style>
 </head>
 <body>
-<nav class="nav"><a class="active" href="./">Diagnosis</a><a href="https://utatanesample.github.io/">Utatane Specimen Room</a></nav>
 <main>
-<section class="hero">
+<section class="hero" id="hero">
 <div class="eyebrow">Utatane Specimen Room</div>
 <h1><span style="white-space:nowrap">オタク偏愛</span><br><span style="white-space:nowrap">標本診断</span></h1>
 <div class="en">Tell me how you love,<br>and I shall label your specimen.</div>
@@ -108,14 +112,14 @@ html,body{overflow-x:hidden}main{width:100%}
 
 <section class="card result hidden" id="result"></section>
 
-<section class="card">
+<section class="card" id="typesCard">
 <div class="eyebrow">Sixteen Specimens</div>
 <h2>16タイプ分布図</h2>
 <p class="jp">タイプをタップすると<br>結果カードの見本を表示します。</p>
 <div class="quad" id="types"></div>
 </section>
 
-<p class="note">本診断は娯楽を目的とした<br>架空の偏愛診断であり、<br>医学的・心理学的な診断ではありません。</p>
+<p class="note" id="footNote">本診断は娯楽を目的とした<br>架空の偏愛診断であり、<br>医学的・心理学的な診断ではありません。</p>
 </main>
 <script>
 const AXES=[
@@ -158,14 +162,14 @@ function wrapJP(t){
 }
 function conc(n){return n===7?'純血':n===6?'濃厚':n===5?'優勢':'境界'}
 function showQuiz(){
-$('quiz').classList.remove('hidden');$('result').classList.add('hidden');
+$('quiz').classList.remove('hidden');$('result').classList.add('hidden');document.body.classList.add('focus');
 const [qi,rev]=ORDER[pos],q=QS[qi],opts=rev?[[q[3],1],[q[2],0]]:[[q[2],0],[q[3],1]];
 $('fill').style.width=(answers.filter(x=>x!==null).length/28*100)+'%';
 $('qno').textContent='QUESTION '+String(pos+1).padStart(2,'0')+' / 28';
 $('q').textContent=q[1];
 $('choices').innerHTML=opts.map((o,i)=>`<button class="choice" data-v="${o[1]}">${i+1}　${wrapJP(o[0])}</button>`).join('');
 document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{answers[qi]=Number(b.dataset.v);if(answers.every(x=>x!==null))showResult();else{pos=Math.min(pos+1,27);showQuiz();}});
-$('quiz').scrollIntoView({behavior:'smooth',block:'center'});
+window.scrollTo({top:0});
 }
 function calc(){
 const counts=[0,0,0,0],totals=[0,0,0,0];
@@ -244,7 +248,7 @@ ${AXES.map((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];return
  <button class="btn ghost" id="copy">結果をコピー</button>
 <button class="btn ghost" id="again" style="grid-column:1/-1">もう一度診断する</button>
 </div>`;
-$('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+$('quiz').classList.add('hidden');$('result').classList.remove('hidden');document.body.classList.add('focus');
 const shareUrl=(location.protocol.startsWith('http')?location.origin+location.pathname+'#diagnosis/'+code+'-'+counts.join(''):'');
 const tweetText=`オタク偏愛標本診断\n「${t[0]}」${t[2]}\n${kanji}／${code}　${name}${tagList.length?'\n'+tagList.join('・'):''}\n「${LINES[kanji]}」\n#偏愛標本診断${shareUrl?'\n'+shareUrl:''}`;
 $('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(tweetText);
@@ -252,7 +256,7 @@ $('saveimg').onclick=async e=>{const c=await makeResultImage(kanji,code,name,t,t
 $('copyimg').onclick=async e=>{try{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);e.target.textContent='画像をコピーした';}catch(_){e.target.textContent='コピー不可。保存を使って';}};
 $('again').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
 $('copy').onclick=async e=>{const text=`オタク偏愛標本診断「${t[0]}」${name}${tagList.length?'｜'+tagList.join('・'):''}`;try{await navigator.clipboard.writeText(text);e.target.textContent='コピーした';}catch(_){e.target.textContent=text;}};
-$('result').scrollIntoView({behavior:'smooth',block:'start'});
+window.scrollTo({top:0});
 }
 function showResult(){const r=calc();renderResult(r.poles,r.counts,r.totals,tags());}
 $('start').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};

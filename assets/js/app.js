@@ -243,8 +243,8 @@ function renderHome(){
     + '<a class="home-guide" href="#/lora"><img src="assets/banners/banner-lora.jpg" alt="LoRA — kept under glass."></a>'
     + '<a class="home-guide" href="#/stories"><img src="assets/banners/banner-stories.jpg" alt="Stories — doors, left slightly open."></a>'
     + '<a class="home-guide" href="#/distributed"><img src="assets/home-guides/guide-distributed.jpg" alt="Distributed on X"></a>'
-    + '</div>'
-    + '<div class="ext-links"><a class="btn gold" href="diagnosis/">オタク偏愛標本診断</a></div>';
+    + '<a class="home-guide" href="diagnosis/"><img src="assets/banners/banner-diagnosis.jpg" alt="The Archive of Obsession — オタク偏愛標本診断"></a>'
+    + '</div>';
   if(SITE && SITE.updates && SITE.updates.length){
     html += '<div class="updates"><h3 class="updates-h">Update History</h3>'
       + SITE.updates.slice(0, 5).map(function(u){
