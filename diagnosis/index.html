@@ -95,6 +95,8 @@ body.focus main{padding-top:18px}
 .deco-star{color:var(--gold-deep);font-size:14px}
 .quiz-eyebrow{text-align:center;letter-spacing:.32em;text-indent:.32em;font-size:11px;color:var(--gold-deep);text-transform:uppercase;margin-bottom:18px;font-family:Georgia,serif}
 #quiz{outline:1px solid var(--line);outline-offset:-10px}
+.line-quote{font-size:clamp(13px,4.6vw,19px);line-height:1.9}
+.line-quote .lq{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -249,16 +251,16 @@ ${AXES.map((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];return
 <div class="sec"><h3>隠れた性質</h3>${poles.map((p,i)=>`<p style="margin:0 0 10px">${wrapJP(AXES[i].desc[p])}</p>`).join('')}</div>
 <div class="sec"><h3>特効薬</h3><p>・${wrapJP(AXES[0].med[poles[0]])}<br>・${wrapJP(AXES[1].med[poles[1]])}<br>・${wrapJP(AXES[2].med[poles[2]])}</p></div>
 <div class="sec"><h3>禁忌</h3><p>・${wrapJP(AXES[0].tab[poles[0]])}<br>・${wrapJP(AXES[1].tab[poles[1]])}<br>・${wrapJP(AXES[3].tab[poles[3]])}</p></div>
-<div class="sec"><h3>一言セリフ</h3><p style="font-size:1.05em">「${LINES[kanji].split('。……').map((part,i,arr)=>wrapJP(arr.length>1&&i===0?part+'。':i>0?'……'+part:part)).join('<br>')}」</p></div>
+<div class="sec"><h3>一言セリフ</h3><p class="line-quote">「${LINES[kanji].split('。……').map((part,i,arr)=>'<span class="lq">'+(arr.length>1&&i===0?part+'。':i>0?'……'+part:part)+'</span>').join('<br>')}」</p></div>
 <div class="ribbon" style="margin:28px auto 24px"><img src="assets/emblem-ribbon-crown.png" alt=""></div>
 <div class="row" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:560px;margin:0 auto">
 <a class="btn" id="tweet" target="_blank" rel="noopener noreferrer">Xでポストする</a>
  <button class="btn" id="saveimg">結果画像を保存</button>
  <button class="btn ghost" id="copyimg">画像をコピー</button>
  <button class="btn ghost" id="copy">結果をコピー</button>
-<button class="btn ghost" id="again">もう一度診断する</button>
-<button class="btn ghost" id="toTop">最初のページに戻る</button>
-</div>`;
+<button class="btn ghost" id="again" style="grid-column:1/-1">もう一度診断する</button>
+</div>
+<div style="text-align:center;margin-top:18px"><button id="toTop" style="background:none;border:none;color:var(--muted);font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;text-decoration:underline;text-underline-offset:4px">最初のページに戻る</button></div>`;
 $('quiz').classList.add('hidden');$('result').classList.remove('hidden');document.body.classList.add('focus');
 const shareUrl=(location.protocol.startsWith('http')?location.origin+location.pathname+'#diagnosis/'+code+'-'+counts.join(''):'');
 const tweetText=`オタク偏愛標本診断\n「${t[0]}」${t[2]}\n${kanji}／${code}　${name}${tagList.length?'\n'+tagList.join('・'):''}\n「${LINES[kanji]}」\n#偏愛標本診断${shareUrl?'\n'+shareUrl:''}`;
