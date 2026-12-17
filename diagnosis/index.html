@@ -146,10 +146,10 @@ const QS=[
 ];
 const ORDER=[[0,0],[9,1],[16,0],[23,0],[7,0],[14,1],[26,0],[2,0],[19,0],[11,1],[4,0],[21,0],[13,0],[17,1],[1,0],[25,0],[8,1],[20,0],[5,0],[12,0],[24,1],[15,0],[3,0],[10,1],[27,0],[6,0],[18,1],[22,0]];
 const TYPES={
-'崩独触救':['ひび割れた王冠の鍵番','完璧な推しの弱さを、自分だけが預かって救いたい。','Keeper of the Cracked Crown'],'崩独触堕':['月夜の逃避行の共犯者','完璧が崩れるなら、世界から隠して一緒に堕ちたい。','Accomplice on a Moonlit Escape'],'崩独観救':['額縁越しの主治医','崩れていく完璧を、誰にも渡さず見守って救いたい。','Physician Beyond the Frame'],'崩独観堕':['崩壊日記の記録者','完璧が壊れる全過程を、自分だけの標本として保存したい。','Archivist of the Ruin Diary'],
-'崩布触救':['高嶺の花の布教者','完璧な推しが崩れる美しさを、全世界に知らしめて救いたい。','Evangelist of the Untouchable Flower'],'崩布触堕':['堕落の伝道師','完璧が堕ちる瞬間の色気を、全員に浴びせたい。','Missionary of Corruption'],'崩布観救':['ひび割れと修復の証人','完璧な推しが崩れて、救われていく過程を、世界に届けたい。','Witness to Breaking and Mending'],'崩布観堕':['終末の預言者','完璧が壊れていく美しさを、記録して世界に残したい。','Prophet of the Coming End'],
-'壊独触救':['包帯だらけの飼育員','最初から壊れている推しを、自分の手で少しずつ救いたい。','Caretaker Wrapped in Bandages'],'壊独触堕':['深淵の同居人','壊れた推しと二人きり、傷ごと愛して一緒に沈みたい。','Cohabitant of the Abyss'],'壊独観救':['静かな療養所の見守り人','壊れた推しが少しずつ回復する様子を、静かに見守りたい。','Watcher of the Quiet Sanatorium'],'壊独観堕':['痕の収集家','壊れた推しの傷と空っぽな目を、誰にも見せず集めたい。','Collector of Scars'],
-'壊布触救':['救世主の伴走者','壊れた推しが救われる物語を、自分も参加して世界に広めたい。','Companion to the Wounded Savior'],'壊布触堕':['共依存の伴侶','壊れた推しと堕ちる愛の濃さを、全員に知らしめたい。','Partner in Codependence'],'壊布観救':['回復譚の語り部','壊れた推しが救われていく物語を、観測して世界に届けたい。','Storyteller of Healing Tales'],'壊布観堕':['破滅標本のキュレーター','壊れたまま沈んでいく美しさを、標本として世界に展示したい。','Curator of Ruined Specimens']
+'崩独触救':['ひび割れた王冠の鍵番','完璧な推しの弱さを、\n自分だけが預かって救いたい。','Keeper of the Cracked Crown'],'崩独触堕':['月夜の逃避行の共犯者','完璧が崩れるなら、\n世界から隠して一緒に堕ちたい。','Accomplice on a Moonlit Escape'],'崩独観救':['額縁越しの主治医','崩れていく完璧を、\n誰にも渡さず見守って救いたい。','Physician Beyond the Frame'],'崩独観堕':['崩壊日記の記録者','完璧が壊れる全過程を、\n自分だけの標本として保存したい。','Archivist of the Ruin Diary'],
+'崩布触救':['高嶺の花の布教者','完璧な推しが崩れる美しさを、\n全世界に知らしめて救いたい。','Evangelist of the Untouchable Flower'],'崩布触堕':['堕落の伝道師','完璧が堕ちる瞬間の色気を、\n全員に浴びせたい。','Missionary of Corruption'],'崩布観救':['ひび割れと修復の証人','完璧な推しが崩れて、\n救われていく過程を、世界に届けたい。','Witness to Breaking and Mending'],'崩布観堕':['終末の預言者','完璧が壊れていく美しさを、\n記録して世界に残したい。','Prophet of the Coming End'],
+'壊独触救':['包帯だらけの飼育員','最初から壊れている推しを、\n自分の手で少しずつ救いたい。','Caretaker Wrapped in Bandages'],'壊独触堕':['深淵の同居人','壊れた推しと二人きり、\n傷ごと愛して一緒に沈みたい。','Cohabitant of the Abyss'],'壊独観救':['静かな療養所の見守り人','壊れた推しが少しずつ回復する様子を、\n静かに見守りたい。','Watcher of the Quiet Sanatorium'],'壊独観堕':['痕の収集家','壊れた推しの傷と空っぽな目を、\n誰にも見せず集めたい。','Collector of Scars'],
+'壊布触救':['救世主の伴走者','壊れた推しが救われる物語を、\n自分も参加して世界に広めたい。','Companion to the Wounded Savior'],'壊布触堕':['共依存の伴侶','壊れた推しと堕ちる愛の濃さを、\n全員に知らしめたい。','Partner in Codependence'],'壊布観救':['回復譚の語り部','壊れた推しが救われていく物語を、\n観測して世界に届けたい。','Storyteller of Healing Tales'],'壊布観堕':['破滅標本のキュレーター','壊れたまま沈んでいく美しさを、\n標本として世界に展示したい。','Curator of Ruined Specimens']
 };
 let answers=Array(28).fill(null),pos=0;
 const $=id=>document.getElementById(id);
@@ -216,7 +216,7 @@ async function makeResultImage(kanji,code,name,t,tagList,poles,counts,totals){
  x.font='700 36px "Hiragino Mincho ProN","Yu Mincho",serif';x.fillStyle='#8a6d3b';
  x.fillText(kanji+'／'+code+'　'+name,W/2,y);y+=54;
  x.fillStyle='#332c22';x.font='700 34px "Hiragino Mincho ProN","Yu Mincho",serif';
- const words=t[1];let line='';
+ const words=t[1].replace(/\n/g,'');let line='';
  for(const ch of words){if(x.measureText(line+ch).width>860){x.fillText(line,W/2,y);y+=44;line=ch;}else line+=ch;}
  if(line){x.fillText(line,W/2,y);y+=50;}
  x.font='700 30px "Hiragino Mincho ProN","Yu Mincho",serif';x.fillStyle='#8a6d3b';
@@ -243,7 +243,7 @@ $('result').innerHTML=`
 <div class="eyebrow">Your Specimen Label</div><img src="assets/minichara-${code.toLowerCase()}.png" alt="${t[0]}のミニキャラ" style="height:min(380px,70vw);display:block;margin:14px auto">
 <div class="title">「${wrapJP(t[0])}」</div><div class="en">${t[2]}</div><div class="code">${kanji}／${code}</div>
 <div class="name">${name}</div>
-<p class="jp"><b>${wrapJP(t[1])}</b></p>
+<p class="jp"><b>${t[1].split('\n').map(wrapJP).join('<br>')}</b></p>
 ${tagList.length?`<div class="badges">${tagList.map(x=>`<span class="badge">${x}</span>`).join('')}</div>`:''}
 ${AXES.map((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];return `<div class="axis"><div class="axishead"><span>${a.labels[p]} ${n}–${7-n}・${conc(n)}</span><span>${Math.round(n/7*100)}%</span></div><div class="track"><div style="width:${n/7*100}%"></div></div></div>`}).join('')}
 <div class="sec"><h3>隠れた性質</h3>${poles.map((p,i)=>`<p style="margin:0 0 10px">${wrapJP(AXES[i].desc[p])}</p>`).join('')}</div>
