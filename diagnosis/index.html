@@ -88,6 +88,13 @@ body.focus #hero,body.focus #typesCard,body.focus #footNote{display:none}
 body.focus main{padding-top:18px}
 #quiz{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center}
 #quiz.hidden{display:none}
+.quiz-deco{display:flex;align-items:center;gap:14px;justify-content:center;margin:6px 0 14px}
+.quiz-deco img{width:44px;height:auto}
+.quiz-deco .deco-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.quiz-deco.bottom{margin:22px 0 4px}
+.deco-star{color:var(--gold-deep);font-size:14px}
+.quiz-eyebrow{text-align:center;letter-spacing:.32em;text-indent:.32em;font-size:11px;color:var(--gold-deep);text-transform:uppercase;margin-bottom:18px;font-family:Georgia,serif}
+#quiz{outline:1px solid var(--line);outline-offset:-10px}
 </style>
 </head>
 <body>
@@ -103,11 +110,14 @@ body.focus main{padding-top:18px}
 </section>
 
 <section class="card hidden" id="quiz">
+<div class="quiz-deco top"><span class="deco-line"></span><img src="assets/emblem-ribbon-crown.png" alt=""><span class="deco-line"></span></div>
+<div class="quiz-eyebrow">The Archive of Obsession</div>
 <div class="bar"><div class="fill" id="fill"></div></div>
 <div class="qno" id="qno"></div>
 <div class="q" id="q"></div>
 <div class="choices" id="choices"></div>
-<div class="row"><button class="small" id="back">← 戻る</button><button class="small" id="reset">最初から</button></div>
+<div class="row"><button class="small" id="back">← 戻る</button><button class="small" id="reset">最初から</button><button class="small" id="quizTop">トップに戻る</button></div>
+<div class="quiz-deco bottom"><span class="deco-line"></span><span class="deco-star">✦</span><span class="deco-line"></span></div>
 </section>
 
 <section class="card result hidden" id="result"></section>
@@ -246,7 +256,8 @@ ${AXES.map((a,i)=>{const p=poles[i],n=p===0?counts[i]:totals[i]-counts[i];return
  <button class="btn" id="saveimg">結果画像を保存</button>
  <button class="btn ghost" id="copyimg">画像をコピー</button>
  <button class="btn ghost" id="copy">結果をコピー</button>
-<button class="btn ghost" id="again" style="grid-column:1/-1">もう一度診断する</button>
+<button class="btn ghost" id="again">もう一度診断する</button>
+<button class="btn ghost" id="toTop">最初のページに戻る</button>
 </div>`;
 $('quiz').classList.add('hidden');$('result').classList.remove('hidden');document.body.classList.add('focus');
 const shareUrl=(location.protocol.startsWith('http')?location.origin+location.pathname+'#diagnosis/'+code+'-'+counts.join(''):'');
@@ -255,10 +266,13 @@ $('tweet').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(twee
 $('saveimg').onclick=async e=>{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const a=document.createElement('a');a.download='henai-'+code+'.png';a.href=c.toDataURL('image/png');a.click();e.target.textContent='保存した';};
 $('copyimg').onclick=async e=>{try{const c=await makeResultImage(kanji,code,name,t,tagList,poles,counts,totals);const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);e.target.textContent='画像をコピーした';}catch(_){e.target.textContent='コピー不可。保存を使って';}};
 $('again').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
+$('toTop').onclick=goTop;
 $('copy').onclick=async e=>{const text=`オタク偏愛標本診断「${t[0]}」${name}${tagList.length?'｜'+tagList.join('・'):''}`;try{await navigator.clipboard.writeText(text);e.target.textContent='コピーした';}catch(_){e.target.textContent=text;}};
 window.scrollTo({top:0});
 }
 function showResult(){const r=calc();renderResult(r.poles,r.counts,r.totals,tags());}
+function goTop(){document.body.classList.remove('focus');$('quiz').classList.add('hidden');$('result').classList.add('hidden');history.replaceState(null,'',location.pathname);window.scrollTo({top:0});}
+$('quizTop').onclick=goTop;
 $('start').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
 $('back').onclick=()=>{pos=Math.max(0,pos-1);showQuiz();};
 $('reset').onclick=()=>{answers=Array(28).fill(null);pos=0;showQuiz();};
