@@ -74,11 +74,11 @@
  },
  {
   "baseModel": "Tsubaki.3",
-  "catch": "90年代の扉絵に、令和の目を少しだけ。",
+  "catch": "90年代少女漫画の扉絵に、令和の風味を少しだけ。",
   "formula": "shoujocopic_style, (copic marker coloring:1.3)",
   "image": "shoujocopic.jpg",
   "name": "💐💓",
-  "note": "他のLoRAと混ぜる場合は0.7から。黒背景に白薔薇の額縁で扉絵になる。",
+  "note": "他のLoRAと混ぜる場合は0.7から。",
   "strength": "1.0",
   "trigger": "shoujocopic_style",
   "url": "https://s.pix.ai/NgL72rJ"
