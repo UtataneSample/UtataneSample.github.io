@@ -946,5 +946,77 @@
    }
   ],
   "specimen": "62.jpg"
+ },
+ {
+  "id": 66,
+  "name": "一色 侘助",
+  "reading": "いっしき・わびすけ",
+  "romaji": "Isshiki Wabisuke",
+  "tags": [
+   "人間"
+  ],
+  "age": "24歳",
+  "height": "153cm",
+  "kind": "人間",
+  "project": null,
+  "intro": "愛されて当然だと思っているお嬢様。\n明るい彼女が書くのは、ドロドロ愛憎劇ばかり。\n代表作『緋牡丹』。",
+  "image": "66.jpg",
+  "negative": null,
+  "specimen": "66.jpg",
+  "variants": [
+   {
+    "key": "outfit",
+    "label": "服装あり",
+    "text": "full body portrait of one adult woman only, 24 years old, 153cm, petite and elegant, standing alone against a plain cream background, small oval face, narrow chin, soft cheeks, bisque-doll beauty, large round cat-like eyes with slightly upturned outer corners, deep rose-red irises, long lashes, small nose, rose-pink lips, fair translucent skin, confident self-assured smile, cream-blonde long hair in low twin-tails tied below the ears, soft spiral curls at the ends, sheer bangs, loose face-framing strands, rose-red ribbons at the hair ties, modern Taisho-romance coquette outfit, cream kimono with small red wabisuke camellia flowers scattered sparsely on the hem and sleeves, dusty-pink obi sash, wide charcoal corset over the obi, large rose-red ribbon at the waist, lace petticoat peeking from the hem, lace cuffs, black heeled lace-up boots, one hand lightly touching the waist ribbon, chin slightly raised, looking at the viewer, soft even lighting, no other people, no text"
+   }
+  ]
+ },
+ {
+  "id": 67,
+  "name": "二階堂 紬",
+  "reading": "にかいどう・つむぎ",
+  "romaji": "Nikaido Tsumugi",
+  "tags": [
+   "人間"
+  ],
+  "age": "29歳",
+  "height": "188cm",
+  "kind": "人間",
+  "project": null,
+  "intro": "師匠の悲恋物を真似る1番弟子。\n彼女の隣が居心地よくて、踏み込めない。\n代表作『散華』。",
+  "image": "67.jpg",
+  "negative": null,
+  "specimen": "67.jpg",
+  "variants": [
+   {
+    "key": "outfit",
+    "label": "服装あり",
+    "text": "full body portrait of one adult man only, 29 years old, 188cm, tall and slender with broad shoulders and a narrow waist, standing alone against a plain cream background, androgynous refined beautiful face, gentle slightly drooping horizontal eyes, deep dark-rose irises, long lashes, calm knowing smile with a hint of mischief, smoky-taupe medium hair just above the shoulders, loose half-up style tied at the back, asymmetric long bangs, loose strands around the temples and ears, small oval champagne-gold glasses, modern Taisho-romance student outfit, ivory stand-collar blouse, smoky-taupe kimono with fine woven stripes and almost no pattern, charcoal-black tailored harness with two vertical straps that do not cross on the chest, the straps ending at a plain waist sash, no suspender clips, small champagne-gold metal fittings, short charcoal haori jacket ending at the hips, draped over the shoulders without putting arms through the sleeves, deep-rose lining visible inside the haori, (charcoal-gray hakama:1.4), traditional Japanese hakama worn over the kimono, tied high at the waist with a hakama himo cord bow at the front, very wide pleated legs falling straight and loose to the ankles like a long divided skirt, the wide fabric hiding the shape of the legs completely, no belt, no pockets, no slim trousers, black lace-up boots visible below the hakama hem, arms relaxed at his sides, looking at the viewer, soft even lighting, no other people, no text"
+   }
+  ]
+ },
+ {
+  "id": 68,
+  "name": "神々 誉",
+  "reading": "みわ・ほまれ",
+  "romaji": "Miwa Homare",
+  "tags": [
+   "人間"
+  ],
+  "age": "26歳",
+  "height": "173cm",
+  "kind": "人間",
+  "project": null,
+  "intro": "17歳でデビューした天才小説家。\nなんでも売れるが、悲恋物が一番評価される。\n代表作『落花流水』。",
+  "image": "68.jpg",
+  "negative": null,
+  "specimen": "68.jpg",
+  "variants": [
+   {
+    "key": "outfit",
+    "label": "服装あり",
+    "text": "full body portrait of one adult man only, 26 years old, 173cm, standing alone against a plain cream background, cheerful unreadable genius novelist, golden irises, bright amused expression, dark chestnut wolf-cut hair with a reddish tint, long nape, messy layers, irregular bangs, black stand-collar shirt, plain mustard-yellow kimono with no large pattern, black haori jacket draped carelessly over the shoulders without putting arms through the sleeves, burgundy lining visible inside the haori, dark-brown obi sash and hakama trousers, black leather shoes, holding a fountain pen and a clipped manuscript, one ear cuff on one ear, careless relaxed posture, grinning at the viewer, soft even lighting, no other people, no text"
+   }
+  ]
  }
 ]
