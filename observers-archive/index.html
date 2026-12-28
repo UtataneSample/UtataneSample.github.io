@@ -1270,6 +1270,13 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
 @media (max-width:600px){
   .letter-body p{font-size:13.5px;line-height:2.05;letter-spacing:.01em}
 }
+
+/* song player */
+.song-player{display:flex;align-items:center;gap:14px;margin-top:22px}
+.song-toggle{flex:0 0 auto;width:48px;height:48px;border:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.song-toggle:hover{border-color:var(--muted)}
+.song-bar{flex:1;min-width:0;accent-color:var(--ink);height:2px;cursor:pointer}
+.song-time{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body class="entry-open">
@@ -2246,8 +2253,14 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
         <p class="rel-no" aria-hidden="true">02</p>
         <h3>君という変数<span class="label" style="display:block;margin-top:8px">Image Song / イメージソング</span></h3>
         <p>観測者が個人として重ねている<span class="nb">イメージソングの</span><span class="nb">記録。</span><span class="nb">選曲理由は、</span><span class="nb">後日ここへ。</span></p>
+        <div class="song-player">
+          <button class="song-toggle" id="song-toggle" type="button" aria-label="再生">▶</button>
+          <input class="song-bar" id="song-bar" type="range" min="0" max="1000" value="0" aria-label="再生位置">
+          <span class="song-time" id="song-time">0:00 / 0:00</span>
+          <audio id="song-audio" src="assets/kimi-toiu-hensu.mp3" preload="metadata"></audio>
+        </div>
         <div class="grooves" aria-hidden="true"></div>
-        <p class="note">音源・歌詞の転載は行わない。</p>
+        
       </article>
       <article class="rel reveal">
         <p class="rel-no" aria-hidden="true">03</p>
@@ -3298,6 +3311,30 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
     menuTargets.forEach(function(el){ menuIO.observe(el); });
   }
 })();
+
+  /* ---------- song player ---------- */
+  (function(){
+    var audio=document.getElementById("song-audio");
+    var toggle=document.getElementById("song-toggle");
+    var bar=document.getElementById("song-bar");
+    var time=document.getElementById("song-time");
+    if(!audio||!toggle||!bar||!time) return;
+    function fmt(s){if(!isFinite(s))return "0:00";s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+    function render(){time.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration);
+      if(audio.duration) bar.value=Math.round(audio.currentTime/audio.duration*1000);}
+    toggle.addEventListener("click",function(){
+      if(audio.paused){audio.play();toggle.textContent="❚❚";toggle.setAttribute("aria-label","一時停止");}
+      else{audio.pause();toggle.textContent="▶";toggle.setAttribute("aria-label","再生");}
+    });
+    audio.addEventListener("timeupdate",render);
+    audio.addEventListener("loadedmetadata",render);
+    audio.addEventListener("ended",function(){toggle.textContent="▶";toggle.setAttribute("aria-label","再生");});
+    bar.addEventListener("input",function(){
+      if(audio.duration) audio.currentTime=bar.value/1000*audio.duration;
+      render();
+    });
+    render();
+  })();
 </script>
 </body>
 </html>
