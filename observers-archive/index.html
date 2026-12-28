@@ -3114,7 +3114,9 @@ body.is-birthday .birthday-fog{display:block}
     ambientTimer=setTimeout(ambientStep,6500+Math.random()*3500);
   }
   var bgm=new Audio("assets/bgm.mp3"); bgm.loop=true; bgm.volume=0.5; bgm.preload="none";
+  window.__observerSoundOn=false;
   function setSound(on){
+    window.__observerSoundOn=!!on;
     if(on){
       soundOn=true;
       bgm.play().catch(function(){});
@@ -3712,7 +3714,8 @@ body.is-birthday .birthday-fog{display:block}
 (function(){
   var se=new Audio("assets/se-decision.mp3"); se.preload="auto"; se.volume=0.6;
   document.addEventListener("click",function(e){
-    if(e.target.closest("button,a,summary")){ try{se.currentTime=0;se.play();}catch(_){} }
+    if(!window.__observerSoundOn) return;
+    if(e.target.closest("button,a,summary")){ try{se.currentTime=0;var p=se.play();if(p&&p.catch)p.catch(function(){});}catch(_){} }
   });
 })();
 </script>
