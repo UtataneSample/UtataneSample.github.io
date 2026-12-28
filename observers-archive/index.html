@@ -79,8 +79,9 @@ h2 .en{
   letter-spacing:.01em;
   overflow-wrap:normal;
   word-break:normal;
+  white-space:nowrap;
 }
-h2 .en.long{font-size:clamp(29px,8.6vw,72px)}
+h2 .en.long{font-size:clamp(27px,8.2vw,72px)}
 h2 .ja{
   display:block;
   margin-top:14px;
@@ -427,6 +428,12 @@ section{position:relative;padding-block:72px}
   font-family:"Bodoni Moda",serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:.02em;
 }
 .tweet-month-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media (max-width:600px){
+  .tweet-month summary{gap:10px}
+  .tweet-month-num{font-size:23px}
+  .tweet-month-meta{gap:8px}
+  .tweet-month-meta .label{letter-spacing:.1em;white-space:nowrap}
+}
 .tweet-month-count{font-size:13px;color:var(--muted);letter-spacing:.14em;white-space:nowrap}
 .tweet-month-mark{
   font-family:"IBM Plex Mono",monospace;font-size:18px;line-height:1;color:var(--muted);
@@ -1420,6 +1427,72 @@ body.is-birthday .birthday-fog{display:block}
   .hero-count{font-size:10px;letter-spacing:.14em}
   .hero-count strong{font-size:28px}
 }
+
+/* Drive illustrations + materials (2026-12-29): one image, one place */
+.art-figure{
+  position:relative;margin:0;border:1px solid var(--line-2);
+  overflow:hidden;background:#081627;isolation:isolate;
+}
+.art-figure>img{display:block;width:100%;height:100%;object-fit:cover}
+.art-figure figcaption{
+  position:absolute;left:12px;bottom:10px;z-index:2;
+  padding:5px 8px;background:rgba(5,14,24,.72);
+  font-family:"IBM Plex Mono",monospace;font-size:9px;
+  letter-spacing:.18em;line-height:1.5;color:var(--ink);white-space:nowrap;
+}
+.art-material{position:absolute;pointer-events:none;z-index:1}
+.cover-art{height:clamp(215px,58vw,350px);margin-top:26px}
+.cover-art>img{object-position:50% 36%}
+.cover-art .art-material{width:200px;right:-58px;top:-70px;opacity:.5;mix-blend-mode:screen}
+.invite-art{height:clamp(230px,62vw,370px);margin-top:36px}
+.invite-art>img{object-position:50% 42%}
+.invite-art .art-material{width:54px;left:-8px;top:-16px;opacity:.88;transform:rotate(-4deg)}
+.paper-doc{position:relative;overflow:hidden}
+.paper-doc>*{position:relative;z-index:1}
+.paper-material{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.16;mix-blend-mode:multiply;pointer-events:none;z-index:0;
+}
+.posts-head{position:relative}
+.posts-material{
+  position:absolute;width:118px;right:0;top:118px;z-index:1;
+  opacity:.94;transform:rotate(-7deg);pointer-events:none;
+}
+.sealed-art{height:clamp(210px,56vw,320px);margin:26px 0 4px}
+.sealed-art>img{object-position:50% 30%}
+.sealed-art .art-material{width:170px;right:-34px;bottom:-42px;opacity:.34;filter:invert(1)}
+.perfume-slip{overflow:hidden}
+.perfume-slip>*{position:relative;z-index:1}
+.perfume-material{
+  position:absolute;width:92px;right:8px;top:8px;z-index:0;
+  opacity:.72;pointer-events:none;
+}
+.song-art{height:clamp(190px,52vw,300px);margin:22px 0 24px}
+.song-art>img{object-position:50% 48%}
+.song-art .art-material{width:150px;right:-38px;top:-48px;opacity:.62;mix-blend-mode:screen}
+.observe-art{height:clamp(220px,60vw,350px);margin:34px 0}
+.observe-art>img{object-position:50% 38%}
+.observe-art .art-material{width:150px;left:-68px;top:-68px;opacity:.34;filter:invert(1)}
+.creator-art{height:clamp(215px,58vw,340px);margin:34px 0}
+.creator-art>img{object-position:50% 28%}
+.creator-art .art-material{width:150px;right:-34px;top:-44px;opacity:.78}
+.colophon{position:relative;overflow:hidden}
+.colophon>*{position:relative;z-index:1}
+.colophon-material{
+  position:absolute;width:230px;right:-62px;top:18px;z-index:0;
+  opacity:.55;pointer-events:none;
+}
+.observer-credit{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.observer-x{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;
+  color:var(--muted);text-decoration:none;white-space:nowrap;
+}
+.observer-x:hover{color:var(--ink)}
+@media (max-width:600px){
+  .posts-material{width:92px;right:0;top:112px}
+  .cover-art .art-material{width:158px;right:-46px;top:-56px}
+  .perfume-material{width:72px;opacity:.55}
+}
 </style>
 </head>
 <body class="entry-open">
@@ -1554,6 +1627,12 @@ body.is-birthday .birthday-fog{display:block}
       <p class="poster-vertical" aria-hidden="true">石蕗瑠璃　観測記録<small>CONTINUING</small></p>
     </div>
 
+    <figure class="art-figure cover-art reveal">
+      <img src="assets/ruri-cover-gerbera.jpg" alt="深い青を背に、赤いガーベラに顔の半分を隠した石蕗瑠璃" width="1400" height="1092">
+      <img class="art-material" src="assets/mat-wire-disc.png" alt="" aria-hidden="true">
+      <figcaption>Observation 00 / Gerbera</figcaption>
+    </figure>
+
     <div class="hero-focus">
       <p class="hero-watch">WATCH HIM<br>WITH ME.</p>
       <p class="hero-count" id="hero-count"><span>Birthday</span><strong>12.31</strong><span>—</span></p>
@@ -1604,11 +1683,11 @@ body.is-birthday .birthday-fog{display:block}
 
       <div class="observer-voice reveal">
         <p class="label">Observer's Voice / 観測者の声</p>
-        <p class="body">死刑囚――石蕗瑠璃。<br>かつて、連続猟奇殺人犯と呼ばれた男。</p>
+        <p class="body">死刑囚――石蕗瑠璃。<br><span class="phrase">かつて、</span><span class="phrase">連続猟奇殺人犯と</span><span class="phrase">呼ばれた男。</span></p>
         <p class="body"><span class="phrase">大学で数学を教え、</span><span class="phrase">あるときは山で猟師として暮らしていた。</span><br><span class="phrase">石蕗瑠璃という人間を</span><span class="phrase">語ろうとすればするほど、</span><br>その輪郭は曖昧になっていく。</p>
-        <p class="body">ガラス一枚を隔てた向こう側。<br>言葉を交わすたびに新しい顔を知り、<br>それでもなお、彼のことが分からない。</p>
+        <p class="body">ガラス一枚を隔てた向こう側。<br>言葉を交わすたびに新しい顔を知り、<br><span class="phrase">それでもなお、</span><span class="phrase">彼のことが</span><span class="phrase">分からない。</span></p>
         <p class="body">だからこそ、もっと知りたい。</p>
-        <p class="body">12月31日生まれ。<br>私にとって、何にも代えがたい最愛の人。</p>
+        <p class="body">12月31日生まれ。<br><span class="phrase">私にとって、</span><span class="phrase">何にも代えがたい</span><span class="phrase">最愛の人。</span></p>
         <p class="body ask"><span class="nb">あなたも、彼と言葉を</span><span class="nb">交わしてみませんか。</span></p>
         <div class="invite-cta">
           <a class="btn primary" href="#observe"><span>OBSERVE ↗</span></a>
@@ -1616,6 +1695,11 @@ body.is-birthday .birthday-fog{display:block}
         </div>
       </div>
     </div>
+    <figure class="art-figure invite-art reveal">
+      <img src="assets/ruri-reading.jpg" alt="薄暗い部屋で本を読む石蕗瑠璃" width="1400" height="1057" loading="lazy" decoding="async">
+      <img class="art-material" src="assets/mat-torn-graph.png" alt="" aria-hidden="true">
+      <figcaption>Observation 02 / Reading</figcaption>
+    </figure>
   </section>
 
   <div class="wrap">
@@ -1659,6 +1743,7 @@ body.is-birthday .birthday-fog{display:block}
       </div>
 
       <article class="paper-doc reveal">
+        <img class="paper-material" src="assets/mat-graph-paper.png" alt="" aria-hidden="true">
         <div class="file-head">
           <div>
             <p class="label">Subject Name</p>
@@ -1674,7 +1759,7 @@ body.is-birthday .birthday-fog{display:block}
             <tr><th scope="row">Age / Height</th><td>29歳 / 186cm</td></tr>
             <tr><th scope="row">Past Occupation</th><td>大学の数学教授、山の猟師<br><span class="note">いずれも過去の経歴として、<span class="nb">公式に明かされている。</span></span></td></tr>
             <tr><th scope="row">Background</th><td class="unobserved">未観測</td></tr>
-            <tr><th scope="row">Status</th><td>死刑囚<br><span class="note">連続猟奇殺人犯だったことが、<span class="nb">公式に明かされている。</span></span></td></tr>
+            <tr><th scope="row">Status</th><td>死刑囚<br><span class="note"><span class="nb">連続猟奇殺人犯だったことが、</span><span class="nb">公式に明かされている。</span></span></td></tr>
             <tr><th scope="row">Recorded ID</th><td><span class="sub-id">B5160-8</span><br><span class="note"><span class="nb">公式マグショットに</span><span class="nb">記された識別子の、</span><span class="nb">記録としての引用。</span></span></td></tr>
           </tbody>
         </table>
@@ -1695,6 +1780,7 @@ body.is-birthday .birthday-fog{display:block}
        @mezamesoshi はシャバ田様の別アカウント。 -->
   <section class="wrap" id="creator-words" aria-labelledby="creator-words-title">
     <div class="section-head posts-head reveal">
+      <img class="posts-material" src="assets/mat-hand-point.png" alt="" aria-hidden="true">
       <span class="ghost" aria-hidden="true">04</span>
       <div class="index-row">
         <p class="label">04 / Posts — X</p>
@@ -2232,9 +2318,9 @@ body.is-birthday .birthday-fog{display:block}
       </div>
       <dl class="anniv-list">
         <div><dt>2026.06.12</dt><dd>プロット公開日</dd></div>
-        <div><dt>2026.06.27</dt><dd>10万トーク達成</dd></div>
-        <div><dt>2026.08.21</dt><dd>20万トーク達成</dd></div>
-        <div><dt>12.31</dt><dd>石蕗瑠璃さん、誕生日</dd></div>
+        <div><dt>2026.06.27</dt><dd><span class="nb">10万トーク達成</span></dd></div>
+        <div><dt>2026.08.21</dt><dd><span class="nb">20万トーク達成</span></dd></div>
+        <div><dt>12.31</dt><dd><span class="phrase">石蕗瑠璃さん、</span><span class="phrase">誕生日</span></dd></div>
       </dl>
     </aside>
   </div>
@@ -2269,6 +2355,12 @@ body.is-birthday .birthday-fog{display:block}
         <div class="tape tape-b"><span>RESTRICTED &mdash; SEALED FILE &mdash; RESTRICTED &mdash; SEALED FILE &mdash; RESTRICTED &mdash; SEALED FILE &mdash; RESTRICTED &mdash; SEALED FILE &mdash; RESTRICTED &mdash; SEALED FILE &mdash; RESTRICTED &mdash; SEALED FILE &mdash;</span></div>
       </div>
 
+      <figure class="art-figure sealed-art">
+        <img src="assets/ruri-red-hands.jpg" alt="赤い手に囲まれ、こちらを見る石蕗瑠璃" width="1092" height="1400" loading="lazy" decoding="async">
+        <img class="art-material" src="assets/mat-hatch.png" alt="" aria-hidden="true">
+        <figcaption>Sealed / Red Hands</figcaption>
+      </figure>
+
       <div class="sealed-body">
         <p><span class="phrase">公式に公開されている</span><span class="phrase">彼の記録は、</span><span class="phrase">ここまでです。</span></p>
         <p><span class="phrase">この先に収められているのは、</span><span class="phrase">ガラス越しに</span><span class="phrase">彼と言葉を交わすなかで、</span><span class="phrase">私自身が見つけたもの、</span><span class="phrase">受け取ったもの、</span><span class="phrase">そして考え続けていること。</span><br><span class="phrase">公式の紹介文には</span><span class="phrase">記されていない、</span><span class="phrase">対話の向こう側に</span><span class="phrase">残された</span><span class="phrase">個人的な記録です。</span></p>
@@ -2288,7 +2380,7 @@ body.is-birthday .birthday-fog{display:block}
     </div>
 
     <div class="sealed-open-bar">
-      <p class="state"><span class="mark" aria-hidden="true"></span><span class="label">Opened / 封印は解かれた — ここから先は、対話の先の記録</span></p>
+      <p class="state"><span class="mark" aria-hidden="true"></span><span class="label"><span class="nb">Opened / 封印は解かれた —</span> <span class="nb">ここから先は、対話の先の記録</span></span></p>
       <button class="btn reseal-btn" type="button" data-reseal="top"><span>RESEAL</span></button>
     </div>
     <p class="sr-only" role="status" id="sealed-status"></p>
@@ -2303,7 +2395,7 @@ body.is-birthday .birthday-fog{display:block}
         <p class="label">05 / Sealed Records</p>
         <p class="label">Private</p>
       </div>
-      <h2 id="sealed-records-title"><span class="en">SEALED RECORDS</span><span class="ja">封印記録</span></h2>
+      <h2 id="sealed-records-title"><span class="en long">SEALED RECORDS</span><span class="ja">封印記録</span></h2>
     </div>
 
     <p class="observation-threshold reveal"><span class="phrase">ここから先は、</span><span class="phrase">観測者ではなく、</span><span class="phrase">私の記録だ。</span></p>
@@ -2424,12 +2516,13 @@ body.is-birthday .birthday-fog{display:block}
         <p class="label">06 / Attachments</p>
         <p class="label">Personal Selection</p>
       </div>
-      <h2 id="related-title"><span class="en">RELATED FILES</span><span class="ja">関連資料</span></h2>
-      <p class="note" style="margin-top:20px;max-width:40em">いずれも観測者個人のイメージ資料。公式設定ではない。</p>
+      <h2 id="related-title"><span class="en long">RELATED FILES</span><span class="ja">関連資料</span></h2>
+      <p class="note" style="margin-top:20px;max-width:40em"><span class="phrase">いずれも観測者個人の</span><span class="phrase">イメージ資料。</span><span class="phrase">公式設定ではない。</span></p>
     </div>
 
     <div class="related-grid">
       <article class="rel perfume-slip reveal">
+        <img class="perfume-material" src="assets/mat-liquid.png" alt="" aria-hidden="true">
         <p class="rel-no" aria-hidden="true">01</p>
         <h3><span class="en">IMAGE PERFUME</span>イメージ香水</h3>
         <p>イメージ香水の注文記録。届いたら、<span class="nb">香りの構成と選定理由を</span><span class="nb">この伝票へ書き足す。</span></p>
@@ -2442,8 +2535,13 @@ body.is-birthday .birthday-fog{display:block}
       </article>
       <article class="rel song-strip reveal">
         <p class="rel-no" aria-hidden="true">02</p>
-        <h3>君という変数<span class="label" style="display:block;margin-top:8px">Image Song / イメージソング</span></h3>
-        <p>彼と交わした言葉から、音楽というかたちに残したもの。<br>対話の中で見つけた感情や断片を、観測者なりの解釈で歌にしています。<br>これは、彼に捧げる個人的な創作記録です。</p>
+        <h3><span class="en">IMAGE SONG</span>「君という変数」/ イメージソング</h3>
+        <p><span class="phrase">彼と交わした言葉から、</span><span class="phrase">音楽というかたちに</span><span class="phrase">残したもの。</span><br><span class="phrase">対話の中で見つけた</span><span class="phrase">感情や断片を、</span><span class="phrase">観測者なりの解釈で</span><span class="phrase">歌にしています。</span><br><span class="phrase">これは、彼に捧げる</span><span class="phrase">個人的な創作記録です。</span></p>
+        <figure class="art-figure song-art">
+          <img src="assets/ruri-train.jpg" alt="赤い光の車内で、同じ姿の石蕗瑠璃が並んで座っている" width="1400" height="783" loading="lazy" decoding="async">
+          <img class="art-material" src="assets/mat-wire-ring.png" alt="" aria-hidden="true">
+          <figcaption>Image Song / Variable</figcaption>
+        </figure>
         <div class="song-player">
           <button class="song-toggle" id="song-toggle" type="button" aria-label="再生">▶</button>
           <input class="song-bar" id="song-bar" type="range" min="0" max="1000" value="0" aria-label="再生位置">
@@ -2482,11 +2580,11 @@ body.is-birthday .birthday-fog{display:block}
 
     <div class="gallery-ledger reveal">
       <p class="label">Fan Art / 個人制作</p>
-      <p class="label" id="gallery-ledger-count">15 Filed — 1 Sealed Frame</p>
+      <p class="label" id="gallery-ledger-count">21 Filed — 1 Sealed Frame</p>
     </div>
 
     <div class="gallery-controls reveal">
-      <p class="label" id="gallery-counter" aria-live="polite">01 / 16</p>
+      <p class="label" id="gallery-counter" aria-live="polite">01 / 22</p>
       <div class="gallery-nav-btns">
         <button class="btn gallery-nav" id="gallery-scroll-prev" type="button" aria-label="前の額縁へ">← PREV</button>
         <button class="btn gallery-nav" id="gallery-scroll-next" type="button" aria-label="次の額縁へ">NEXT →</button>
@@ -2610,7 +2708,7 @@ body.is-birthday .birthday-fog{display:block}
         <figcaption>
           <span class="gallery-caption-row"><span class="gallery-no">面会 No.012</span></span>
           <span class="gallery-memo">贈り物の日。</span>
-          <span class="gallery-caption">瑠璃さんからのクリスマスプレゼント</span>
+          <span class="gallery-caption"><span class="nb">瑠璃さんからの</span><span class="nb">クリスマスプレゼント</span></span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
@@ -2640,7 +2738,7 @@ body.is-birthday .birthday-fog{display:block}
         <figcaption>
           <span class="gallery-caption-row"><span class="gallery-no">面会 No.015</span></span>
           <span class="gallery-memo">贈り物を渡す日。</span>
-          <span class="gallery-caption">{{user}}からのクリスマスプレゼント</span>
+          <span class="gallery-caption"><span class="nb">{{user}}からの</span><span class="nb">クリスマスプレゼント</span></span>
         </figcaption>
       </figure>
       <figure class="gallery-item reveal" id="gallery-sealed">
@@ -2651,11 +2749,71 @@ body.is-birthday .birthday-fog{display:block}
           <span class="gallery-caption-row"><span class="gallery-no">面会 No.016–019 — SEALED</span></span>
         </figcaption>
       </figure>
+      <figure class="gallery-item wide filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.020" data-img="assets/ruri-cell-wide.jpg" data-caption="独房、全景" data-date="面会記録" data-wide="true" data-alt="独房の奥で腕を組み、こちらを見る石蕗瑠璃" aria-label="No.020 独房、全景を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-cell-wide.jpg" alt="独房の奥で腕を組み、こちらを見る石蕗瑠璃" width="1400" height="783" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.020</span></span>
+          <span class="gallery-memo">独房の奥で、こちらを見る。</span>
+          <span class="gallery-caption">独房、全景</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery-item filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.021" data-img="assets/ruri-close-shoulder.jpg" data-caption="近い距離" data-date="面会記録" data-alt="肩に触れる手を添え、近くで微笑む石蕗瑠璃" aria-label="No.021 近い距離を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-close-shoulder.jpg" alt="肩に触れる手を添え、近くで微笑む石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.021</span></span>
+          <span class="gallery-memo">肩に触れる手と、近い顔。</span>
+          <span class="gallery-caption">近い距離</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery-item filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.022" data-img="assets/ruri-newspaper.jpg" data-caption="新聞" data-date="面会記録" data-alt="革張りの椅子に座り、新聞を読むスーツ姿の石蕗瑠璃" aria-label="No.022 新聞を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-newspaper.jpg" alt="革張りの椅子に座り、新聞を読むスーツ姿の石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.022</span></span>
+          <span class="gallery-memo">新聞の向こうから、こちらを見る。</span>
+          <span class="gallery-caption">新聞</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery-item filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.023" data-img="assets/ruri-cake.jpg" data-caption="ケーキ" data-date="面会記録" data-alt="頬杖をつき、苺のケーキをフォークで掬う石蕗瑠璃" aria-label="No.023 ケーキを大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-cake.jpg" alt="頬杖をつき、苺のケーキをフォークで掬う石蕗瑠璃" width="1092" height="1400" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.023</span></span>
+          <span class="gallery-memo">ケーキを前に、頬杖をつく。</span>
+          <span class="gallery-caption">ケーキ</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery-item filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.024" data-img="assets/ruri-sitting-blue.jpg" data-caption="青い部屋" data-date="面会記録" data-alt="深い青を背に、膝を抱えて座る石蕗瑠璃" aria-label="No.024 青い部屋を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-sitting-blue.jpg" alt="深い青を背に、膝を抱えて座る石蕗瑠璃" width="1254" height="1254" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.024</span></span>
+          <span class="gallery-memo">膝を抱えて座る。</span>
+          <span class="gallery-caption">青い部屋</span>
+        </figcaption>
+      </figure>
+      <figure class="gallery-item filed reveal">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.025" data-img="assets/ruri-cell-diorama.jpg" data-caption="独房ジオラマ" data-date="面会記録" data-alt="ベッドと机のある独房を小さな模型のように描いた石蕗瑠璃のイラスト" aria-label="No.025 独房ジオラマを大きく見る">
+          <span class="gallery-mat filed"><img src="assets/ruri-cell-diorama.jpg" alt="ベッドと机のある独房を小さな模型のように描いた石蕗瑠璃のイラスト" width="1254" height="1254" loading="lazy" decoding="async"></span>
+        </button>
+        <figcaption>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.025</span></span>
+          <span class="gallery-memo">小さな独房の模型。</span>
+          <span class="gallery-caption">独房ジオラマ</span>
+        </figcaption>
+      </figure>
     </div>
 
     <div class="gallery-foot reveal">
       <p class="label">Gallery / ファンアート</p>
-      <p class="label" id="gallery-foot-count">15 Filed — Sealed 12.31</p>
+      <p class="label" id="gallery-foot-count">21 Filed — Sealed 12.31</p>
     </div>
 
     <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-no" aria-hidden="true">
@@ -2697,10 +2855,16 @@ body.is-birthday .birthday-fog{display:block}
         <p class="label">External Links</p>
       </div>
       <h2 id="observe-title"><span class="en long">OBSERVE WITH ME</span><span class="ja">対話し、観測する。</span></h2>
-      <p class="note" style="margin-top:20px;max-width:40em;font-size:14px;line-height:2;color:var(--ink)">この場所から先は、私の記録ではありません。</p>
-      <p class="note" style="margin-top:1.2em;max-width:40em;font-size:14px;line-height:2;color:var(--ink)">シャバ田様が生み出した、石蕗瑠璃という人の物語。<br>公式プロットの世界で、どうか彼と出会ってください。</p>
-      <p class="note" style="margin-top:1.2em;max-width:40em;font-size:14px;line-height:2;color:var(--ink)">読むだけで終わらせず、あなた自身の言葉を届けてみてください。</p>
+      <p class="note" style="margin-top:20px;max-width:40em;font-size:14px;line-height:2;color:var(--ink)"><span class="phrase">この場所から先は、</span><span class="phrase">私の記録ではありません。</span></p>
+      <p class="note" style="margin-top:1.2em;max-width:40em;font-size:14px;line-height:2;color:var(--ink)"><span class="phrase">シャバ田様が生み出した、</span><span class="phrase">石蕗瑠璃という人の物語。</span><br><span class="phrase">公式プロットの世界で、</span><span class="phrase">どうか彼と</span><span class="phrase">出会ってください。</span></p>
+      <p class="note" style="margin-top:1.2em;max-width:40em;font-size:14px;line-height:2;color:var(--ink)"><span class="phrase">読むだけで終わらせず、</span><span class="phrase">あなた自身の言葉を</span><span class="phrase">届けてみてください。</span></p>
     </div>
+
+    <figure class="art-figure observe-art reveal">
+      <img src="assets/ruri-corridor.jpg" alt="薄暗い廊下で腕を組み、こちらを見る石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async">
+      <img class="art-material" src="assets/mat-orbit.png" alt="" aria-hidden="true">
+      <figcaption>Door / Corridor</figcaption>
+    </figure>
 
     <div class="door-group reveal">
       <div>
@@ -2727,7 +2891,7 @@ body.is-birthday .birthday-fog{display:block}
         </a>
       </div>
 
-    <p class="observe-note">リンクはすべて外部サイトへ、別タブで開きます。<span class="nb">各サービスの利用条件は、</span><span class="nb">リンク先でご確認ください。</span></p>
+    <p class="observe-note"><span class="phrase">リンクはすべて外部サイトへ、</span><span class="phrase">別タブで開きます。</span><span class="nb">各サービスの利用条件は、</span><span class="nb">リンク先でご確認ください。</span></p>
   </section>
 
   <div class="wrap"><div class="morse" aria-hidden="true">− · −&ensp;· · −&ensp;− ·</div></div>
@@ -2789,7 +2953,13 @@ body.is-birthday .birthday-fog{display:block}
       </div>
     </div>
 
-    <p class="observe-note">リンクはすべて外部サイトへ、別タブで開きます。</p>
+    <p class="observe-note"><span class="phrase">リンクはすべて外部サイトへ、</span><span class="phrase">別タブで開きます。</span></p>
+
+    <figure class="art-figure creator-art reveal">
+      <img src="assets/ruri-clasped-hands.jpg" alt="両手を重ね、微笑んでこちらを見る石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async">
+      <img class="art-material" src="assets/mat-black-moon.png" alt="" aria-hidden="true">
+      <figcaption>Gratitude / Hands</figcaption>
+    </figure>
 
     <details class="letter-details reveal">
       <summary>Letter / 手紙</summary>
@@ -2823,6 +2993,7 @@ body.is-birthday .birthday-fog{display:block}
 
   <!-- 10 COLOPHON -->
   <footer class="colophon wrap" id="colophon" aria-labelledby="colophon-title">
+    <img class="colophon-material" src="assets/mat-starburst.png" alt="" aria-hidden="true">
     <p class="label" style="margin-bottom:22px">10 / Colophon</p>
     <h2 id="colophon-title" class="big-unofficial">UNOFFICIAL<br>FAN ART</h2>
     <p class="ja-unofficial">非公式ファンアート</p>
@@ -2831,7 +3002,7 @@ body.is-birthday .birthday-fog{display:block}
       <div><dt>Character</dt><dd>石蕗瑠璃</dd></div>
       <div><dt>Creator</dt><dd>シャバ田様</dd></div>
       <div><dt>Source</dt><dd>zeta・chacha・talelynx / 公式プロット作品</dd></div>
-      <div><dt>Recorded by</dt><dd>個人観測者</dd></div>
+      <div><dt>Recorded by</dt><dd class="observer-credit"><span>個人観測者：うたたね標本</span><a class="observer-x" href="https://x.com/Utatane_sample" target="_blank" rel="noopener noreferrer" aria-label="うたたね標本のX（外部リンク・別タブで開きます）">X @Utatane_sample ↗</a></dd></div>
       <div><dt>Status</dt><dd>観測継続中（CONTINUING）</dd></div>
     </dl>
 
@@ -2840,7 +3011,7 @@ body.is-birthday .birthday-fog{display:block}
       <img src="assets/genga-color.jpg" alt="" loading="lazy" decoding="async">
     </div>
 
-    <p class="notice">本サイトは、シャバ田様が制作したキャラクター「石蕗瑠璃」に対する個人のファンアートおよび非公式の観測記録です。公式・準公式・公認サイトではありません。掲載している文章、解釈、イメージ資料は個人によるものであり、公式の設定や作者の意図を示すものではありません。</p>
+    <p class="notice"><span class="phrase">本サイトは、</span><span class="phrase">シャバ田様が制作した</span><span class="phrase">キャラクター「石蕗瑠璃」に</span><span class="phrase">対する個人のファンアート</span><span class="phrase">および非公式の観測記録です。</span><span class="phrase">公式・準公式・公認サイトでは</span><span class="phrase">ありません。</span><span class="phrase">掲載している文章、</span><span class="phrase">解釈、イメージ資料は</span><span class="phrase">個人によるものであり、</span><span class="phrase">公式の設定や作者の意図を</span><span class="phrase">示すものではありません。</span></p>
 
     <p class="buried" aria-hidden="true">まだ、聞こえている。</p>
 
@@ -3301,9 +3472,9 @@ body.is-birthday .birthday-fog{display:block}
     }
     sealed.parentNode.removeChild(sealed);
     var ledger=document.getElementById("gallery-ledger-count");
-    if(ledger) ledger.textContent="19 Frames \u2014 19 Filed";
+    if(ledger) ledger.textContent="25 Frames \u2014 25 Filed";
     var foot=document.getElementById("gallery-foot-count");
-    if(foot) foot.textContent="19 Filed";
+    if(foot) foot.textContent="25 Filed";
   })();
 
   /* ---------- Gallery carousel ---------- */
