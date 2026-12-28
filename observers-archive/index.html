@@ -1310,8 +1310,8 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
     </div>
 
     <div class="entry-choices" id="entry-choices">
-      <button class="btn primary" id="enter-sound" type="button" aria-pressed="false"><span class="jp">音を聴く</span><span>SOUND ON</span></button>
-      <button class="btn" id="enter-silent" type="button" aria-pressed="false"><span class="jp">音なしで入る</span><span>SOUND OFF</span></button>
+      <button class="btn primary" id="enter-sound" type="button" aria-pressed="false"><span>SOUND ON</span></button>
+      <button class="btn" id="enter-silent" type="button" aria-pressed="false"><span>SOUND OFF</span></button>
     </div>
     <p class="note entry-hint" id="entry-hint">音は、選んだあとにだけ流れます。切り替えは下のバーで。</p>
   </div>
@@ -1419,7 +1419,7 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
           <span class="stamp">Unofficial Fan Art / 非公式ファンアート</span>
         </div>
         <div class="poster-actions">
-          <a class="btn primary" href="#observe"><span class="jp">一緒に観測する</span><span>OBSERVE ↗</span></a>
+          <a class="btn primary" href="#observe"><span>OBSERVE ↗</span></a>
         </div>
       </div>
       <p class="label scroll-cue">Scroll — 記録は下へ続く</p>
@@ -1467,8 +1467,8 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
         <p class="body">12月31日生まれ。<br>私にとって、何にも代えがたい最愛の人。</p>
         <p class="body ask"><span class="nb">あなたも、彼と言葉を</span><span class="nb">交わしてみませんか。</span></p>
         <div class="invite-cta">
-          <a class="btn primary" href="#observe"><span class="jp">一緒に観測する</span><span>OBSERVE ↗</span></a>
-          <a class="btn" href="#file"><span class="jp">まず、彼を知る</span><span>FILE No.1231</span></a>
+          <a class="btn primary" href="#observe"><span>OBSERVE ↗</span></a>
+          <a class="btn" href="#file"><span>FILE No.1231</span></a>
         </div>
       </div>
     </div>
@@ -2148,14 +2148,14 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
       </div>
 
       <div class="sealed-actions">
-        <button class="btn sealed-open" id="sealed-open" type="button" aria-expanded="false" aria-controls="sealed-content"><span class="jp">それでも開く</span><span>OPEN THE SEAL</span></button>
-        <a class="btn" href="#observe"><span class="jp">まだ開かない</span><span>公式プロットへ ↗</span></a>
+        <button class="btn sealed-open" id="sealed-open" type="button" aria-expanded="false" aria-controls="sealed-content"><span>OPEN THE SEAL</span></button>
+        <a class="btn" href="#observe"><span>公式プロットへ ↗</span></a>
       </div>
     </div>
 
     <div class="sealed-open-bar">
       <p class="state"><span class="mark" aria-hidden="true"></span><span class="label">Opened / 封印は解かれた — ここから先は、対話の先の記録</span></p>
-      <button class="btn reseal-btn" type="button" data-reseal="top"><span class="jp">封印を閉じ直す</span><span>RESEAL</span></button>
+      <button class="btn reseal-btn" type="button" data-reseal="top"><span>RESEAL</span></button>
     </div>
     <p class="sr-only" role="status" id="sealed-status"></p>
   </section>
@@ -2200,7 +2200,7 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
       </div>
       <div class="replay-lines" id="replay-lines" aria-live="polite"></div>
       <div class="replay-controls">
-        <button class="btn primary replay-next" id="replay-next" type="button"><span class="jp">次の一文</span><span>NEXT</span></button>
+        <button class="btn primary replay-next" id="replay-next" type="button"><span>NEXT</span></button>
         <button class="btn" id="replay-skip" type="button">SKIP / すべて表示</button>
         <button class="btn" id="replay-restart" type="button">RESTART / 最初から</button>
         <button class="btn" id="replay-close" type="button">INDEX / 一覧に戻る</button>
@@ -2211,7 +2211,7 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
   <!-- 深い観測メモ等、公式開示の先に踏み込む記録はこの中へ追加する -->
 
   <div class="wrap sealed-reseal-end">
-    <button class="btn reseal-btn" type="button" data-reseal="end"><span class="jp">封印を閉じ直す</span><span>RESEAL</span></button>
+    <button class="btn reseal-btn" type="button" data-reseal="end"><span>RESEAL</span></button>
   </div>
   </div><!-- /#sealed-content -->
   </div><!-- /.sealed-zone -->
@@ -2798,7 +2798,7 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
     }else{
       bootState="awaiting";
       entry.classList.add("awaiting");
-      entryHint.textContent="観測の準備ができました。音を選んで入ってください。";
+      entryHint.textContent="";
       soundChoiceBtn.focus({preventScroll:true});
     }
   }
