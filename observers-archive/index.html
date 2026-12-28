@@ -1326,6 +1326,20 @@ img[loading="lazy"].loaded{opacity:1}
 
 .waveform{display:flex;align-items:center;gap:2px;height:56px;margin-top:22px}
 .waveform span{flex:1;background:var(--line-2);min-height:4px}
+
+/* hero focus + birthday fog */
+.hero-focus{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:end;margin-top:28px}
+.hero-watch{font-family:"Bodoni Moda",serif;font-weight:900;font-size:clamp(28px,7vw,54px);line-height:1.05;letter-spacing:.02em;white-space:nowrap}
+.hero-count{margin-top:12px;font-size:14px;letter-spacing:.08em;color:var(--muted)}
+.hero-count strong{font-family:"Bodoni Moda",serif;font-size:26px;color:var(--ink);padding-inline:3px}
+.hero-figure{margin:0;border:1px solid var(--line-2);overflow:hidden}
+.hero-figure img{display:block;width:100%;height:210px;object-fit:cover;object-position:top center}
+.gallery-memo{display:block;margin-top:6px;font-size:13px;line-height:1.8;color:var(--muted);letter-spacing:.04em}
+.birthday-fog{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(216,220,224,.16),rgba(216,220,224,.04) 55%,transparent);backdrop-filter:blur(1.5px)}
+.birthday-fog span{position:absolute;top:18%;left:50%;transform:translateX(-50%) rotate(-4deg);font-family:"Bodoni Moda",serif;font-style:italic;font-weight:700;font-size:clamp(30px,8vw,64px);letter-spacing:.06em;color:rgba(240,244,248,.92);text-shadow:0 0 18px rgba(216,220,224,.65);white-space:nowrap}
+body.is-birthday .birthday-fog{display:block}
+.poster{position:relative}
+@media (max-width:600px){.hero-focus{grid-template-columns:minmax(0,1fr) 96px;gap:12px}.hero-figure img{height:150px}.hero-watch{font-size:22px}.hero-count{font-size:13px;white-space:nowrap}.hero-count strong{font-size:20px}}
 </style>
 </head>
 <body class="entry-open">
@@ -1373,7 +1387,7 @@ img[loading="lazy"].loaded{opacity:1}
   </div>
 
   <div class="boot-bottom">
-    <p class="label"><span class="boot-deco" aria-hidden="true">◆◇◆</span>&nbsp;&nbsp;Unofficial Fan Art</p>
+    <p class="label"><span class="boot-deco" aria-hidden="true">◆◇◆</span>&nbsp;&nbsp;File No.1231</p>
     <button id="skip-entry" class="label" type="button">Skip Sequence →</button>
   </div>
 </div>
@@ -1428,6 +1442,7 @@ img[loading="lazy"].loaded{opacity:1}
       <li><a href="#invitation" data-menu-link><span class="no">02</span><span><span class="en">INVITATION</span></span></a></li>
       <li><a href="#file" data-menu-link><span class="no">03</span><span><span class="en">FILE No.1231</span></span></a></li>
       <li><a href="#creator-words" data-menu-link><span class="no">04</span><span><span class="en">OFFICIAL POSTS</span></span></a></li>
+      <li><a href="#conversation" data-menu-link><span class="no">05</span><span><span class="en">███ SEALED</span></span></a></li>
       <li><a href="#related" data-menu-link><span class="no">06</span><span><span class="en">RELATED FILES</span></span></a></li>
       <li><a href="#gallery" data-menu-link><span class="no">07</span><span><span class="en">GALLERY</span></span></a></li>
       <li><a href="#observe" data-menu-link><span class="no">08</span><span><span class="en">OBSERVE WITH ME</span></span></a></li>
@@ -1437,7 +1452,6 @@ img[loading="lazy"].loaded{opacity:1}
   </nav>
   <div class="menu-drawer-foot">
     <p class="label">File No.1231</p>
-    <p class="label">Unofficial Fan Art</p>
   </div>
 </aside>
 
@@ -1467,15 +1481,23 @@ img[loading="lazy"].loaded{opacity:1}
       <p class="poster-vertical" aria-hidden="true">石蕗瑠璃　観測記録<small>CONTINUING</small></p>
     </div>
 
+    <div class="hero-focus">
+      <div>
+        <p class="hero-watch">WATCH HIM<br>WITH ME.</p>
+        <p class="hero-count" id="hero-count">12月31日までの日数を数えています。</p>
+      </div>
+      <figure class="hero-figure"><img src="assets/img-673ec41a2b.png" alt="石蕗瑠璃。白い拘束衣風の囚人服を着て、腕を組んで立っている"></figure>
+    </div>
+    <div class="birthday-fog" aria-hidden="true"><span>HAPPY BIRTHDAY</span></div>
+
     <div>
       <div class="poster-bottom">
         <div class="poster-meta">
           <span class="who">TSUWABUKI RURI</span>
           <span class="birth">BIRTHDAY — 12.31</span>
-          <span class="stamp">Unofficial Fan Art / 非公式ファンアート</span>
         </div>
         <div class="poster-actions">
-          <a class="btn primary" href="#observe"><span>OBSERVE ↗</span></a>
+          <a class="btn primary" href="#observe"><span>OBSERVE ↗</span></a><a class="btn" href="#gallery"><span>GALLERY</span></a>
         </div>
       </div>
       <p class="label scroll-cue">Scroll — 記録は下へ続く</p>
@@ -1487,13 +1509,14 @@ img[loading="lazy"].loaded{opacity:1}
     <nav class="index-nav" aria-label="メニュー（アーカイブ索引）">
       <div class="first-menu-head">
         <p><span class="menu-word">Menu</span></p>
-        <p class="label">Archive Index — 09 Files</p>
+        <p class="label">Archive Index — 10 Files</p>
       </div>
       <ol>
         <li><a href="#top" data-menu-link><span class="no">01</span><span class="en">TOP</span></a></li>
         <li><a href="#invitation" data-menu-link><span class="no">02</span><span class="en">INVITATION</span></a></li>
         <li><a href="#file" data-menu-link><span class="no">03</span><span class="en">FILE No.1231</span></a></li>
         <li><a href="#creator-words" data-menu-link><span class="no">04</span><span class="en">OFFICIAL POSTS</span></a></li>
+        <li><a href="#conversation" data-menu-link><span class="no">05</span><span class="en">███ SEALED</span></a></li>
         <li><a href="#related" data-menu-link><span class="no">06</span><span class="en">RELATED FILES</span></a></li>
         <li><a href="#gallery" data-menu-link><span class="no">07</span><span class="en">GALLERY</span></a></li>
         <li><a href="#observe" data-menu-link><span class="no">08</span><span class="en">OBSERVE WITH ME</span></a></li>
@@ -1516,7 +1539,7 @@ img[loading="lazy"].loaded{opacity:1}
       <div class="observer-voice reveal">
         <p class="label">Observer's Voice / 観測者の声</p>
         <p class="call">WATCH HIM WITH ME.</p>
-        <p class="body">死刑囚 一 石蕗瑠璃。<br>かつて、連続猟奇殺人犯と呼ばれた男。</p>
+        <p class="body">死刑囚――石蕗瑠璃。<br>かつて、連続猟奇殺人犯と呼ばれた男。</p>
         <p class="body"><span class="phrase">大学で数学を教え、</span><span class="phrase">あるときは山で猟師として暮らしていた。</span><br><span class="phrase">石蕗瑠璃という人間を</span><span class="phrase">語ろうとすればするほど、</span><br>その輪郭は曖昧になっていく。</p>
         <p class="body">ガラス一枚を隔てた向こう側。<br>言葉を交わすたびに新しい顔を知り、<br>それでもなお、彼のことが分からない。</p>
         <p class="body">だからこそ、もっと知りたい。</p>
@@ -1591,25 +1614,6 @@ img[loading="lazy"].loaded{opacity:1}
           </tbody>
         </table>
 
-        <div class="class-grid">
-          <div class="class-col">
-            <h3>CONFIRMED</h3>
-            <ul>
-              <li>氏名：石蕗瑠璃（RURI TSUWABUKI）</li>
-              <li>誕生日：12月31日</li>
-              <li>年齢・身長：29歳 / 186cm</li>
-              <li>現在：死刑囚</li>
-              <li>過去
-                <ul class="sub-list">
-                  <li>大学の数学教授だった</li>
-                  <li>山で猟師をしていた</li>
-                  <li>連続猟奇殺人犯だった</li>
-                </ul>
-              </li>
-              <li><span class="nb">マグショットの記録：</span><span class="mono">B5160-8</span> / <span class="mono">CRIME: MURDERING</span></li>
-            </ul>
-          </div>
-        </div>
         <div class="past-photos">
           <figure><img src="assets/professor.jpg" alt="教授時代" loading="lazy" decoding="async"><figcaption>教授時代</figcaption></figure>
           <figure><img src="assets/hunter.jpg" alt="猟師時代" loading="lazy" decoding="async"><figcaption>猟師時代</figcaption></figure>
@@ -1637,7 +1641,7 @@ img[loading="lazy"].loaded{opacity:1}
 
     <div class="tweet-ledger reveal" id="tweet-ledger">
       <div class="tweet-ledger-head">
-        <p class="label">56件 / 2026.06 — 2026.12</p>
+        <p class="label">56件 / 2026.06 — 2026.12 — 月を開くと、ポストそのものが表示されます</p>
         <button class="tweet-toggle-all" id="tweet-toggle-all" type="button" aria-expanded="false">全ての月を開く<span aria-hidden="true">＋</span></button>
       </div>
       <details class="tweet-month">
@@ -2240,35 +2244,9 @@ img[loading="lazy"].loaded{opacity:1}
 
     <div class="conv-index reveal" id="conv-list">
       <div class="conv-row">
-        <div class="meta">
-          <p class="label">Index / 未登録</p>
-          <p class="label">Episodes: —</p>
-        </div>
-        <h3>エピソードは、まだ登録されていない</h3>
-        <p>要約が用意できた場面から、この索引へ一枚ずつ加えていく。存在しないエピソードは作らない。</p>
-      </div>
-      <div class="conv-row">
-        <div class="meta">
-          <p class="label">Sample / 動作確認用</p>
-          <p class="label">Not an Episode</p>
-        </div>
-        <h3>再演サンプル</h3>
-        <p>一文ずつ進む再演の仕組みを確認するための仮の場面。実際の会話の記録ではない。</p>
-        <button class="btn" id="open-replay" type="button" aria-expanded="false" aria-controls="replay">再演サンプルを開く</button>
-      </div>
-    </div>
-
-    <div class="replay" id="replay" aria-label="再演サンプル">
-      <div class="replay-head">
-        <p class="label">Replay Sample / 再演サンプル</p>
-        <p class="label" id="replay-progress">0 / 3</p>
-      </div>
-      <div class="replay-lines" id="replay-lines" aria-live="polite"></div>
-      <div class="replay-controls">
-        <button class="btn primary replay-next" id="replay-next" type="button"><span>NEXT</span></button>
-        <button class="btn" id="replay-skip" type="button">SKIP / すべて表示</button>
-        <button class="btn" id="replay-restart" type="button">RESTART / 最初から</button>
-        <button class="btn" id="replay-close" type="button">INDEX / 一覧に戻る</button>
+        <div class="meta"><p class="label">Sealed Record</p><p class="label">Summary Only</p></div>
+        <h3>記録は、対話の先に。</h3>
+        <p>場面の要約が用意できたものから、この索引へ一枚ずつ加えていく。</p>
       </div>
     </div>
   </section>
@@ -2323,12 +2301,12 @@ img[loading="lazy"].loaded{opacity:1}
       <article class="rel reveal">
         <p class="rel-no" aria-hidden="true">03</p>
         <h3><span class="en">BIRTHDAY</span>誕生日イラスト</h3>
-        <div class="birthday-frame" role="img" aria-label="誕生日イラストの未収蔵枠。12月31日。">
-          <p class="label">Not Yet Filed / 未収蔵</p>
+        <div class="birthday-frame" role="img" aria-label="誕生日イラストの封印枠。12月31日。">
+          <p class="label">Sealed / 封印</p>
           <p class="big-date" aria-hidden="true">12.31</p>
           <p class="label">Personal Illustration</p>
         </div>
-        <p>個人制作の誕生日イラストを収める額縁。<span class="nb">完成したら、</span><span class="nb">ここへ大きく掲げる。</span></p>
+        <p>個人制作の誕生日イラストを収める額縁。<span class="nb">12月31日に、</span><span class="nb">ここへ大きく掲げる。</span></p>
       </article>
     </div>
   </section>
@@ -2349,11 +2327,11 @@ img[loading="lazy"].loaded{opacity:1}
 
     <div class="gallery-ledger reveal">
       <p class="label">Fan Art / 個人制作</p>
-      <p class="label" id="gallery-ledger-count">16 Frames — 15 Filed</p>
+      <p class="label" id="gallery-ledger-count">15 Filed — 1 Sealed Frame</p>
     </div>
 
     <div class="gallery-controls reveal">
-      <p class="label" id="gallery-counter" aria-live="polite">01 / 17</p>
+      <p class="label" id="gallery-counter" aria-live="polite">01 / 16</p>
       <div class="gallery-nav-btns">
         <button class="btn gallery-nav" id="gallery-scroll-prev" type="button" aria-label="前の額縁へ">← PREV</button>
         <button class="btn gallery-nav" id="gallery-scroll-next" type="button" aria-label="次の額縁へ">NEXT →</button>
@@ -2362,136 +2340,151 @@ img[loading="lazy"].loaded{opacity:1}
 
     <div class="gallery-grid" id="gallery-carousel" tabindex="0" role="region" aria-label="ファンアート横スライド">
       <figure class="gallery-item featured filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.001" data-img="assets/img-4157569442.jpg" data-caption="" data-date="2026.12.28" data-alt="石蕗瑠璃。白い拘束衣風の囚人服を着て、腕を組んで立っている" aria-label="No.001を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.001" data-img="assets/img-4157569442.jpg" data-caption="" data-date="面会記録" data-alt="石蕗瑠璃。白い拘束衣風の囚人服を着て、腕を組んで立っている" aria-label="No.001を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-4157569442.jpg" alt="石蕗瑠璃。白い拘束衣風の囚人服を着て、腕を組んで立っている" width="1170" height="2092"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.001</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.001</span></span>
+          <span class="gallery-memo">腕を組んで、こちらを見ている。</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.002" data-img="assets/img-97dcf0a709.jpg" data-caption="XII / THE HANGED MAN" data-date="2026.12.28" data-alt="面会室で腕を組む石蕗瑠璃を描いたタロットカード。上下に「XII」「THE HANGED MAN」の文字" aria-label="No.002 XII / THE HANGED MANを大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.002" data-img="assets/img-97dcf0a709.jpg" data-caption="XII / THE HANGED MAN" data-date="面会記録" data-alt="面会室で腕を組む石蕗瑠璃を描いたタロットカード。上下に「XII」「THE HANGED MAN」の文字" aria-label="No.002 XII / THE HANGED MANを大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-97dcf0a709.jpg" alt="面会室で腕を組む石蕗瑠璃を描いたタロットカード。上下に「XII」「THE HANGED MAN」の文字" width="1152" height="1744"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.002</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.002</span></span>
+          <span class="gallery-memo">吊るされた男の札。</span>
           <span class="gallery-caption">XII / THE HANGED MAN</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.003" data-img="assets/img-05e55eb7e5.jpg" data-caption="夜の扉" data-date="2026.12.28" data-alt="夜の部屋の扉を開けてこちらを見る、黒いタートルネックの石蕗瑠璃" aria-label="No.003 夜の扉を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.003" data-img="assets/img-05e55eb7e5.jpg" data-caption="夜の扉" data-date="面会記録" data-alt="夜の部屋の扉を開けてこちらを見る、黒いタートルネックの石蕗瑠璃" aria-label="No.003 夜の扉を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-05e55eb7e5.jpg" alt="夜の部屋の扉を開けてこちらを見る、黒いタートルネックの石蕗瑠璃" width="1152" height="1744"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.003</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.003</span></span>
+          <span class="gallery-memo">扉の向こうから、こちらを見る。</span>
           <span class="gallery-caption">夜の扉</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.004" data-img="assets/img-097a131f1f.jpg" data-caption="マグショット" data-date="2026.12.28" data-alt="「POLICE DEPARTMENT RURI TSUWABUKI B5160-8 CRIME: MURDERING」のボードを持つ石蕗瑠璃のマグショット" aria-label="No.004 マグショットを大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.004" data-img="assets/img-097a131f1f.jpg" data-caption="マグショット" data-date="面会記録" data-alt="「POLICE DEPARTMENT RURI TSUWABUKI B5160-8 CRIME: MURDERING」のボードを持つ石蕗瑠璃のマグショット" aria-label="No.004 マグショットを大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-097a131f1f.jpg" alt="「POLICE DEPARTMENT RURI TSUWABUKI B5160-8 CRIME: MURDERING」のボードを持つ石蕗瑠璃のマグショット" width="1170" height="1500"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.004</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.004</span></span>
+          <span class="gallery-memo">識別子のボードを持つ。</span>
           <span class="gallery-caption">マグショット</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.005" data-img="assets/img-397c499c06.jpg" data-caption="面会室" data-date="2026.12.28" data-wide="true" data-alt="面会室で青い椅子に座り、腕を組む白い拘束衣風の囚人服の石蕗瑠璃" aria-label="No.005 面会室を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.005" data-img="assets/img-397c499c06.jpg" data-caption="面会室" data-date="面会記録" data-wide="true" data-alt="面会室で青い椅子に座り、腕を組む白い拘束衣風の囚人服の石蕗瑠璃" aria-label="No.005 面会室を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-397c499c06.jpg" alt="面会室で青い椅子に座り、腕を組む白い拘束衣風の囚人服の石蕗瑠璃" width="1170" height="773"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.005</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.005</span></span>
+          <span class="gallery-memo">青い椅子に座り、腕を組む。</span>
           <span class="gallery-caption">面会室</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.006" data-img="assets/img-11b67beba1.jpg" data-caption="教授時代" data-date="2026.12.28" data-wide="true" data-alt="教室の黒板の前でチョークを持つ、スーツ姿の石蕗瑠璃" aria-label="No.006 教授時代を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.006" data-img="assets/img-11b67beba1.jpg" data-caption="教授時代" data-date="面会記録" data-wide="true" data-alt="教室の黒板の前でチョークを持つ、スーツ姿の石蕗瑠璃" aria-label="No.006 教授時代を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-11b67beba1.jpg" alt="教室の黒板の前でチョークを持つ、スーツ姿の石蕗瑠璃" width="1170" height="773"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.006</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.006</span></span>
+          <span class="gallery-memo">黒板の前でチョークを持つ。</span>
           <span class="gallery-caption">教授時代</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.007" data-img="assets/img-be2d53921f.jpg" data-caption="雪山" data-date="2026.12.28" data-wide="true" data-alt="雪山で猟銃を背負い、振り返ってこちらを見る石蕗瑠璃" aria-label="No.007 雪山を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.007" data-img="assets/img-be2d53921f.jpg" data-caption="雪山" data-date="面会記録" data-wide="true" data-alt="雪山で猟銃を背負い、振り返ってこちらを見る石蕗瑠璃" aria-label="No.007 雪山を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-be2d53921f.jpg" alt="雪山で猟銃を背負い、振り返ってこちらを見る石蕗瑠璃" width="1170" height="773"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.007</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.007</span></span>
+          <span class="gallery-memo">雪山で振り返る。</span>
           <span class="gallery-caption">雪山</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.008" data-img="assets/img-797ff58a1b.jpg" data-caption="夕方の窓" data-date="2026.12.28" data-wide="true" data-alt="夕方の格子窓を背に青い椅子に座る、白い拘束衣風の囚人服の石蕗瑠璃" aria-label="No.008 夕方の窓を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.008" data-img="assets/img-797ff58a1b.jpg" data-caption="夕方の窓" data-date="面会記録" data-wide="true" data-alt="夕方の格子窓を背に青い椅子に座る、白い拘束衣風の囚人服の石蕗瑠璃" aria-label="No.008 夕方の窓を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-797ff58a1b.jpg" alt="夕方の格子窓を背に青い椅子に座る、白い拘束衣風の囚人服の石蕗瑠璃" width="1170" height="654"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.008</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.008</span></span>
+          <span class="gallery-memo">夕方の窓を背に座る。</span>
           <span class="gallery-caption">夕方の窓</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.009" data-img="assets/img-58c4a9afd3.jpg" data-caption="ガラス越し" data-date="2026.12.28" data-wide="true" data-alt="ガラスに手を添え、横顔を見せる石蕗瑠璃" aria-label="No.009 ガラス越しを大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.009" data-img="assets/img-58c4a9afd3.jpg" data-caption="ガラス越し" data-date="面会記録" data-wide="true" data-alt="ガラスに手を添え、横顔を見せる石蕗瑠璃" aria-label="No.009 ガラス越しを大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-58c4a9afd3.jpg" alt="ガラスに手を添え、横顔を見せる石蕗瑠璃" width="1170" height="654"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.009</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.009</span></span>
+          <span class="gallery-memo">ガラスに手を添える横顔。</span>
           <span class="gallery-caption">ガラス越し</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.010" data-img="assets/img-477efbec33.jpg" data-caption="面会室、全景" data-date="2026.12.28" data-wide="true" data-alt="面会室の全景の中で青い椅子に座り、腕を組む石蕗瑠璃" aria-label="No.010 面会室、全景を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.010" data-img="assets/img-477efbec33.jpg" data-caption="面会室、全景" data-date="面会記録" data-wide="true" data-alt="面会室の全景の中で青い椅子に座り、腕を組む石蕗瑠璃" aria-label="No.010 面会室、全景を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-477efbec33.jpg" alt="面会室の全景の中で青い椅子に座り、腕を組む石蕗瑠璃" width="1170" height="654"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.010</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.010</span></span>
+          <span class="gallery-memo">面会室の全景。</span>
           <span class="gallery-caption">面会室、全景</span>
         </figcaption>
       </figure>
       <figure class="gallery-item wide filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.011" data-img="assets/img-f6afa30b1e.jpg" data-caption="両手" data-date="2026.12.28" data-wide="true" data-alt="ガラスに両手を当てて、こちらを見る石蕗瑠璃" aria-label="No.011 両手を大きく見る">
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.011" data-img="assets/img-f6afa30b1e.jpg" data-caption="両手" data-date="面会記録" data-wide="true" data-alt="ガラスに両手を当てて、こちらを見る石蕗瑠璃" aria-label="No.011 両手を大きく見る">
           <span class="gallery-mat filed"><img src="assets/img-f6afa30b1e.jpg" alt="ガラスに両手を当てて、こちらを見る石蕗瑠璃" width="1170" height="654"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.011</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.011</span></span>
+          <span class="gallery-memo">ガラスに両手を当てる。</span>
           <span class="gallery-caption">両手</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.012" data-img="assets/img-25a764f0b7.jpg" data-caption="瑠璃さんからのクリスマスプレゼント" data-date="2026.12.28" data-alt="石蕗瑠璃のファンアート（無題 No.012）" aria-label="No.012 瑠璃さんからのクリスマスプレゼントを大きく見る">
-          <span class="gallery-mat filed"><img src="assets/img-25a764f0b7.jpg" alt="石蕗瑠璃のファンアート（無題 No.012）" width="1248" height="1600" loading="lazy" decoding="async"></span>
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.012" data-img="assets/img-25a764f0b7.jpg" data-caption="瑠璃さんからのクリスマスプレゼント" data-date="面会記録" data-alt="石蕗瑠璃のファンアート「瑠璃さんからのクリスマスプレゼント」" aria-label="No.012 瑠璃さんからのクリスマスプレゼントを大きく見る">
+          <span class="gallery-mat filed"><img src="assets/img-25a764f0b7.jpg" alt="石蕗瑠璃のファンアート「瑠璃さんからのクリスマスプレゼント」" width="1248" height="1600" loading="lazy" decoding="async"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.012</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.012</span></span>
+          <span class="gallery-memo">贈り物の日。</span>
           <span class="gallery-caption">瑠璃さんからのクリスマスプレゼント</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.013" data-img="assets/img-818aee2f81.jpg" data-caption="ホリデーの夜" data-date="2026.12.28" data-alt="石蕗瑠璃のファンアート（無題 No.013）" aria-label="No.013 ホリデーの夜を大きく見る">
-          <span class="gallery-mat filed"><img src="assets/img-818aee2f81.jpg" alt="石蕗瑠璃のファンアート（無題 No.013）" width="1248" height="1600" loading="lazy" decoding="async"></span>
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.013" data-img="assets/img-818aee2f81.jpg" data-caption="ホリデーの夜" data-date="面会記録" data-alt="石蕗瑠璃のファンアート「ホリデーの夜」" aria-label="No.013 ホリデーの夜を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/img-818aee2f81.jpg" alt="石蕗瑠璃のファンアート「ホリデーの夜」" width="1248" height="1600" loading="lazy" decoding="async"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.013</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.013</span></span>
+          <span class="gallery-memo">ホリデーの夜。</span>
           <span class="gallery-caption">ホリデーの夜</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.014" data-img="assets/img-ac5ee2c286.jpg" data-caption="触れる手" data-date="2026.12.28" data-alt="石蕗瑠璃のファンアート（無題 No.014）" aria-label="No.014 触れる手を大きく見る">
-          <span class="gallery-mat filed"><img src="assets/img-ac5ee2c286.jpg" alt="石蕗瑠璃のファンアート（無題 No.014）" width="1232" height="1632" loading="lazy" decoding="async"></span>
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.014" data-img="assets/img-ac5ee2c286.jpg" data-caption="触れる手" data-date="面会記録" data-alt="石蕗瑠璃のファンアート「触れる手」" aria-label="No.014 触れる手を大きく見る">
+          <span class="gallery-mat filed"><img src="assets/img-ac5ee2c286.jpg" alt="石蕗瑠璃のファンアート「触れる手」" width="1232" height="1632" loading="lazy" decoding="async"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.014</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.014</span></span>
+          <span class="gallery-memo">触れる手。</span>
           <span class="gallery-caption">触れる手</span>
         </figcaption>
       </figure>
       <figure class="gallery-item filed reveal">
-        <button class="gallery-frame" type="button" data-gallery-open data-no="No.015" data-img="assets/img-e33207c772.jpg" data-caption="{{user}}からのクリスマスプレゼント" data-date="2026.12.28" data-alt="石蕗瑠璃のファンアート（無題 No.015）" aria-label="No.015 {{user}}からのクリスマスプレゼントを大きく見る">
-          <span class="gallery-mat filed"><img src="assets/img-e33207c772.jpg" alt="石蕗瑠璃のファンアート（無題 No.015）" width="1248" height="1600" loading="lazy" decoding="async"></span>
+        <button class="gallery-frame" type="button" data-gallery-open data-no="No.015" data-img="assets/img-e33207c772.jpg" data-caption="{{user}}からのクリスマスプレゼント" data-date="面会記録" data-alt="石蕗瑠璃のファンアート「{{user}}からのクリスマスプレゼント」" aria-label="No.015 {{user}}からのクリスマスプレゼントを大きく見る">
+          <span class="gallery-mat filed"><img src="assets/img-e33207c772.jpg" alt="石蕗瑠璃のファンアート「{{user}}からのクリスマスプレゼント」" width="1248" height="1600" loading="lazy" decoding="async"></span>
         </button>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.015</span><span class="gallery-date">2026.12.28</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.015</span></span>
+          <span class="gallery-memo">贈り物を渡す日。</span>
           <span class="gallery-caption">{{user}}からのクリスマスプレゼント</span>
         </figcaption>
       </figure>
@@ -2500,14 +2493,14 @@ img[loading="lazy"].loaded{opacity:1}
           <span class="gallery-mat sealed"><span class="gallery-sealed-date" aria-hidden="true">12.31</span></span>
         </div>
         <figcaption>
-          <span class="gallery-caption-row"><span class="gallery-no">No.016–019</span></span>
+          <span class="gallery-caption-row"><span class="gallery-no">面会 No.016–019 — SEALED</span></span>
         </figcaption>
       </figure>
     </div>
 
     <div class="gallery-foot reveal">
       <p class="label">Gallery / ファンアート</p>
-      <p class="label" id="gallery-foot-count">15 Filed</p>
+      <p class="label" id="gallery-foot-count">15 Filed — Sealed 12.31</p>
     </div>
 
     <div class="gallery-lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-no" aria-hidden="true">
@@ -2596,7 +2589,6 @@ img[loading="lazy"].loaded{opacity:1}
       <h2 id="creator-title"><span class="en">THE CREATOR</span><span class="ja">シャバ田お母様</span></h2>
     </div>
 
-@@P@@    </div>
 
     <div class="door-group reveal">
       <div class="door-group-head">
@@ -2743,6 +2735,9 @@ img[loading="lazy"].loaded{opacity:1}
   document.getElementById("fw-count").innerHTML = isBirthday
     ? "本日、観測対象の誕生日。"
     : "12月31日まで、あと<strong>" + daysToBirthday + "</strong>日。";
+  var heroCount=document.getElementById("hero-count");
+  if(heroCount) heroCount.innerHTML = isBirthday ? "本日、観測対象の誕生日。" : "誕生日まで、あと<strong>"+daysToBirthday+"</strong>日。";
+  document.body.classList.toggle("is-birthday",isBirthday);
   var todayLabel = today.y + "." + String(today.m).padStart(2,"0") + "." + String(today.d).padStart(2,"0");
 
   /* ---------- Audio (WebAudio, explicit start only) ---------- */
@@ -2942,6 +2937,7 @@ img[loading="lazy"].loaded{opacity:1}
   var barCount=document.getElementById("bar-count");
   function tickBar(){
     var t=jstToday();
+    document.body.classList.toggle("is-birthday",t.m===12&&t.d===31);
     if(t.m===12 && t.d===31){ barCount.textContent="12.31 — 本日、誕生日"; return; }
     var now=new Date();
     var jstNow=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
@@ -3106,54 +3102,6 @@ img[loading="lazy"].loaded{opacity:1}
     });
   });
 
-  /* ---------- Conversation replay (sample only) ---------- */
-  var sampleLines=[
-    {tag:true,text:"[ REPLAY SAMPLE / 再演サンプル ]"},
-    {tag:false,text:"これは、再演の仕組みを確認するための仮の文です。"},
-    {tag:false,text:"実際のエピソードは、まだ登録されていません。"}
-  ];
-  var replay=document.getElementById("replay");
-  var replayLines=document.getElementById("replay-lines");
-  var replayProgress=document.getElementById("replay-progress");
-  var replayNext=document.getElementById("replay-next");
-  var openReplayBtn=document.getElementById("open-replay");
-  var shown=0;
-  function renderReplay(){
-    replayLines.innerHTML="";
-    for(var i=0;i<shown;i++){
-      var p=document.createElement("p");
-      p.className="replay-line"+(sampleLines[i].tag?" sample-tag":"");
-      p.textContent=sampleLines[i].text;
-      replayLines.appendChild(p);
-    }
-    replayProgress.textContent=shown+" / "+sampleLines.length;
-    replayNext.disabled = shown>=sampleLines.length;
-    replayNext.querySelector(".jp").textContent =
-      shown>=sampleLines.length ? "再演サンプル終了" : (shown===0 ? "再演をはじめる" : "次の一文");
-  }
-  openReplayBtn.addEventListener("click",function(){
-    replay.classList.add("open");
-    openReplayBtn.setAttribute("aria-expanded","true");
-    shown=0; renderReplay(); paperSound();
-    replay.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-    replayNext.focus({preventScroll:true});
-  });
-  replayNext.addEventListener("click",function(){
-    if(shown<sampleLines.length){ shown++; renderReplay(); paperSound(); }
-  });
-  document.getElementById("replay-skip").addEventListener("click",function(){
-    shown=sampleLines.length; renderReplay();
-  });
-  document.getElementById("replay-restart").addEventListener("click",function(){
-    shown=0; renderReplay(); replayNext.focus({preventScroll:true});
-  });
-  document.getElementById("replay-close").addEventListener("click",function(){
-    replay.classList.remove("open");
-    openReplayBtn.setAttribute("aria-expanded","false");
-    document.getElementById("conv-list").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-    openReplayBtn.focus({preventScroll:true});
-  });
-
   /* ---------- Gallery: sealed frame opens 12.31-01.07 (JST) ---------- */
   (function(){
     var unsealed=(today.m===12&&today.d===31)||(today.m===1&&today.d<=7);
@@ -3163,7 +3111,7 @@ img[loading="lazy"].loaded{opacity:1}
     for(var i=3;i>=0;i--){
       var no="No.0"+(16+i);
       var src="assets/gallery-0"+(26+i)+".jpg";
-      var alt="石蕗瑠璃のファンアート（無題 "+no+"）";
+      var alt="石蕗瑠璃のファンアート（誕生日 "+no+"）";
       var fig=document.createElement("figure");
       fig.className="gallery-item filed";
       var btn=document.createElement("button");
@@ -3171,10 +3119,10 @@ img[loading="lazy"].loaded{opacity:1}
       btn.setAttribute("data-gallery-open","");
       btn.setAttribute("data-no",no);
       btn.setAttribute("data-img",src);
-      btn.setAttribute("data-caption","無題");
-      btn.setAttribute("data-date","2026.12.28");
+      btn.setAttribute("data-caption","誕生日");
+      btn.setAttribute("data-date","面会記録");
       btn.setAttribute("data-alt",alt);
-      btn.setAttribute("aria-label",no+" 無題を大きく見る");
+      btn.setAttribute("aria-label",no+" 誕生日を大きく見る");
       var mat=document.createElement("span");
       mat.className="gallery-mat filed";
       var img=document.createElement("img");
@@ -3185,12 +3133,12 @@ img[loading="lazy"].loaded{opacity:1}
       var row=document.createElement("span");
       row.className="gallery-caption-row";
       var noEl=document.createElement("span");
-      noEl.className="gallery-no";noEl.textContent=no;
+      noEl.className="gallery-no";noEl.textContent="面会 "+no;
       var dateEl=document.createElement("span");
-      dateEl.className="gallery-date";dateEl.textContent="2026.12.28";
+      dateEl.className="gallery-date";dateEl.textContent="";
       row.appendChild(noEl);row.appendChild(dateEl);cap.appendChild(row);
       var capText=document.createElement("span");
-      capText.className="gallery-caption";capText.textContent="無題";
+      capText.className="gallery-caption";capText.textContent="誕生日";
       cap.appendChild(capText);fig.appendChild(cap);
       sealed.parentNode.insertBefore(fig,sealed.nextSibling);
     }
