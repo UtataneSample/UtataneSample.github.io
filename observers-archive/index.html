@@ -1291,6 +1291,14 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
 .anniv-list>div:first-child{border-top:none;padding-top:4px}
 .anniv-list dt{font-family:"Bodoni Moda",serif;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
 .anniv-list dd{margin:0;font-size:15px;letter-spacing:.06em}
+
+/* site material photos */
+.past-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.past-photos figure{margin:0}
+.past-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line-2)}
+.past-photos figcaption{margin-top:8px;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.genga-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px 0}
+.genga-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
 </style>
 </head>
 <body class="entry-open">
@@ -1587,6 +1595,10 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
               <li><span class="nb">マグショットの記録：</span><span class="mono">B5160-8</span> / <span class="mono">CRIME: MURDERING</span></li>
             </ul>
           </div>
+        </div>
+        <div class="past-photos">
+          <figure><img src="assets/professor.jpg" alt="教授時代" loading="lazy" decoding="async"><figcaption>教授時代</figcaption></figure>
+          <figure><img src="assets/hunter.jpg" alt="猟師時代" loading="lazy" decoding="async"><figcaption>猟師時代</figcaption></figure>
         </div>
       </article>
     </div>
@@ -2634,6 +2646,11 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
       <div><dt>Recorded by</dt><dd>個人観測者</dd></div>
       <div><dt>Status</dt><dd>観測継続中（CONTINUING）</dd></div>
     </dl>
+
+    <div class="genga-pair">
+      <img src="assets/genga-line.jpg" alt="" loading="lazy" decoding="async">
+      <img src="assets/genga-color.jpg" alt="" loading="lazy" decoding="async">
+    </div>
 
     <p class="notice">本サイトは、シャバ田様が制作したキャラクター「石蕗瑠璃」に対する個人のファンアートおよび非公式の観測記録です。公式・準公式・公認サイトではありません。掲載している文章、解釈、イメージ資料は個人によるものであり、公式の設定や作者の意図を示すものではありません。</p>
 
