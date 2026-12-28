@@ -1257,6 +1257,14 @@ body.menu-open{overflow:hidden}
 .gallery-grid>.gallery-item.featured.filed{width:auto;justify-self:stretch}
 .gallery-grid .gallery-mat.filed{aspect-ratio:4/5;overflow:hidden}
 .gallery-grid .gallery-mat.filed img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+
+/* mobile typography: phrase-friendly breaks, no orphan fragments */
+p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
+.nb{white-space:nowrap}
+@media (max-width:600px){
+  body{font-size:15px}
+  p{letter-spacing:.02em}
+}
 </style>
 </head>
 <body class="entry-open">
@@ -1317,7 +1325,7 @@ body.menu-open{overflow:hidden}
   <div class="win-body">
     <p class="fw-date" id="fw-date">—</p>
     <p class="fw-count" id="fw-count">12月31日までの日数を数えています。</p>
-    <p class="fw-state">今日の観測状態：観測は続いている。記録は整理の途中。</p>
+    <p class="fw-state">今日の観測状態：観測は続いている。<span class="nb">記録は整理の途中。</span></p>
     <p class="fw-slip">彼が何を考えているかは、まだ誰も知らない。</p>
   </div>
 </div>
@@ -1452,7 +1460,7 @@ body.menu-open{overflow:hidden}
         <p class="body">ガラス一枚を隔てた向こう側。<br>言葉を交わすたびに新しい顔を知り、<br>それでもなお、彼のことが分からない。</p>
         <p class="body">だからこそ、もっと知りたい。</p>
         <p class="body">12月31日生まれ。<br>私にとって、何にも代えがたい最愛の人。</p>
-        <p class="body ask">あなたも、彼と言葉を交わしてみませんか。</p>
+        <p class="body ask"><span class="nb">あなたも、彼と言葉を</span><span class="nb">交わしてみませんか。</span></p>
         <div class="invite-cta">
           <a class="btn primary" href="#observe"><span class="jp">一緒に観測する</span><span>OBSERVE ↗</span></a>
           <a class="btn" href="#file"><span class="jp">まず、彼を知る</span><span>FILE No.1231</span></a>
@@ -1471,7 +1479,7 @@ body.menu-open{overflow:hidden}
       <div class="forecast-grid">
         <p class="date" id="forecast-date">—</p>
         <p class="count" id="forecast-count">12月31日までの日数を数えています。</p>
-        <p class="state">今日の観測状態：観測は続いている。記録は整理の途中。</p>
+        <p class="state">今日の観測状態：観測は続いている。<span class="nb">記録は整理の途中。</span></p>
       </div>
     </aside>
 
@@ -1527,10 +1535,10 @@ body.menu-open{overflow:hidden}
           <tbody>
             <tr><th scope="row">Birthday</th><td>12月31日（12.31）</td></tr>
             <tr><th scope="row">Age / Height</th><td>29歳 / 186cm</td></tr>
-            <tr><th scope="row">Past Occupation</th><td>大学の数学教授、山の猟師<br><span class="note">いずれも過去の経歴として、公式に明かされている。</span></td></tr>
+            <tr><th scope="row">Past Occupation</th><td>大学の数学教授、山の猟師<br><span class="note">いずれも過去の経歴として、<span class="nb">公式に明かされている。</span></span></td></tr>
             <tr><th scope="row">Background</th><td class="unobserved">未観測</td></tr>
-            <tr><th scope="row">Status</th><td>死刑囚<br><span class="note">連続猟奇殺人犯だったことが、公式に明かされている。</span></td></tr>
-            <tr><th scope="row">Recorded ID</th><td><span class="sub-id">B5160-8</span><br><span class="note">公式マグショットに記された識別子の、記録としての引用。</span></td></tr>
+            <tr><th scope="row">Status</th><td>死刑囚<br><span class="note">連続猟奇殺人犯だったことが、<span class="nb">公式に明かされている。</span></span></td></tr>
+            <tr><th scope="row">Recorded ID</th><td><span class="sub-id">B5160-8</span><br><span class="note"><span class="nb">公式マグショットに</span><span class="nb">記された識別子の、</span><span class="nb">記録としての引用。</span></span></td></tr>
           </tbody>
         </table>
 
@@ -1549,7 +1557,7 @@ body.menu-open{overflow:hidden}
                   <li>連続猟奇殺人犯だった</li>
                 </ul>
               </li>
-              <li>マグショットの記録：<span class="mono">B5160-8</span> / <span class="mono">CRIME: MURDERING</span></li>
+              <li><span class="nb">マグショットの記録：</span><span class="mono">B5160-8</span> / <span class="mono">CRIME: MURDERING</span></li>
             </ul>
           </div>
         </div>
@@ -2221,18 +2229,18 @@ body.menu-open{overflow:hidden}
       <article class="rel perfume-slip reveal">
         <p class="rel-no" aria-hidden="true">01</p>
         <h3><span class="en">IMAGE PERFUME</span>イメージ香水</h3>
-        <p>イメージ香水の注文記録。届いたら、香りの構成と選定理由をこの伝票へ書き足す。</p>
+        <p>イメージ香水の注文記録。届いたら、<span class="nb">香りの構成と選定理由を</span><span class="nb">この伝票へ書き足す。</span></p>
         <dl>
           <div><dt>Status</dt><dd>注文済み</dd></div>
           <div><dt>Arrival</dt><dd>2027年1月下旬、到着見込み</dd></div>
           <div><dt>Composition</dt><dd class="unobserved" style="color:var(--muted)">未観測 — 到着後に記録</dd></div>
         </dl>
-        <p class="note">実際の製品と公式設定を混同しないための、個人の選定記録。</p>
+        <p class="note">実際の製品と公式設定を混同しないための、<span class="nb">個人の選定記録。</span></p>
       </article>
       <article class="rel song-strip reveal">
         <p class="rel-no" aria-hidden="true">02</p>
         <h3>君という変数<span class="label" style="display:block;margin-top:8px">Image Song / イメージソング</span></h3>
-        <p>観測者が個人として重ねているイメージソングの記録。選曲理由は、後日ここへ。</p>
+        <p>観測者が個人として重ねている<span class="nb">イメージソングの</span><span class="nb">記録。</span><span class="nb">選曲理由は、</span><span class="nb">後日ここへ。</span></p>
         <div class="grooves" aria-hidden="true"></div>
         <p class="note">音源・歌詞の転載は行わない。</p>
       </article>
@@ -2244,7 +2252,7 @@ body.menu-open{overflow:hidden}
           <p class="big-date" aria-hidden="true">12.31</p>
           <p class="label">Personal Illustration</p>
         </div>
-        <p>個人制作の誕生日イラストを収める額縁。完成したら、ここへ大きく掲げる。</p>
+        <p>個人制作の誕生日イラストを収める額縁。<span class="nb">完成したら、</span><span class="nb">ここへ大きく掲げる。</span></p>
         <p class="note">イラストの権利は制作者個人に帰属する。</p>
       </article>
       <article class="rel reveal">
@@ -2256,7 +2264,7 @@ body.menu-open{overflow:hidden}
           <div class="line" aria-hidden="true"></div>
           <p class="hang">IMAGE<br>NOT YET FILED</p>
         </div>
-        <p>個人が重ねて見ている象徴としての記録。カードの解釈を公式設定として扱わない。</p>
+        <p>個人が重ねて見ている象徴としての記録。<span class="nb">カードの解釈を</span><span class="nb">公式設定として扱わない。</span></p>
         <p class="note">図像と解釈文は未収蔵。</p>
       </article>
     </div>
@@ -2529,7 +2537,7 @@ body.menu-open{overflow:hidden}
       </div>
     </div>
 
-    <p class="observe-note">リンクはすべて外部サイトへ、別タブで開きます。各サービスの利用条件は、リンク先でご確認ください。</p>
+    <p class="observe-note">リンクはすべて外部サイトへ、別タブで開きます。<span class="nb">各サービスの利用条件は、</span><span class="nb">リンク先でご確認ください。</span></p>
   </section>
 
   <div class="wrap"><div class="morse" aria-hidden="true">− · −&ensp;· · −&ensp;− ·</div></div>
