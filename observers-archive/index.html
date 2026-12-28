@@ -609,6 +609,67 @@ section{position:relative;padding-block:72px}
 .replay-next{flex:1 1 100%;min-height:60px;font-size:12px}
 .replay-next .jp{font-family:"Shippori Mincho",serif;font-size:16px;letter-spacing:.2em}
 
+/* ---------- SEALED OBSERVATION RECORDS ---------- */
+.observation-threshold{
+  max-width:36em;margin-bottom:24px;
+  font-size:16px;font-weight:700;line-height:2;letter-spacing:.04em;
+}
+.observation-list{border-top:3px double var(--line-2)}
+.observation-record{
+  padding:38px 0 44px;
+  border-bottom:1px solid var(--line);
+}
+.observation-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:8px 18px;flex-wrap:wrap;
+}
+.observation-no{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.observation-no span{width:8px;height:8px;background:var(--stamp);flex:none}
+.observation-record h3{
+  margin-top:16px;
+  font-size:clamp(24px,7vw,34px);
+  line-height:1.45;letter-spacing:.08em;
+}
+.observation-body{
+  max-width:36em;margin-top:26px;
+  font-size:15.5px;line-height:2.15;
+  text-wrap:pretty;line-break:strict;
+}
+.observation-body p + p{margin-top:1.35em}
+.observation-body p.key{
+  margin-block:1.55em;
+  font-size:18px;font-weight:700;line-height:1.9;letter-spacing:.05em;
+}
+.observation-song{
+  margin-top:56px;padding:38px var(--doc-pad) 42px;
+  border:1px solid var(--line-2);outline:1px solid var(--line);outline-offset:8px;
+  background:linear-gradient(180deg,rgba(24,50,75,.68),rgba(16,41,67,.52));
+  text-align:center;
+}
+.observation-song h3{
+  margin-top:14px;
+  font-size:clamp(25px,7vw,34px);line-height:1.5;letter-spacing:.12em;
+}
+.observation-song p:last-child{
+  max-width:30em;margin:20px auto 0;
+  font-size:15.5px;line-height:2.1;text-wrap:pretty;line-break:strict;
+}
+.observation-close{
+  padding:58px 0 22px;text-align:center;
+  font-size:clamp(18px,5.4vw,24px);font-weight:700;
+  line-height:1.9;letter-spacing:.07em;
+}
+@media (min-width:700px){
+  .observation-record{padding-block:48px 54px}
+  .observation-record h3,.observation-body{margin-left:min(10vw,104px)}
+  .observation-body{font-size:16px}
+}
+@media (max-width:420px){
+  .observation-record{padding-block:34px 40px}
+  .observation-body{font-size:15.5px;line-height:2.12}
+  .observation-song{margin-top:48px}
+}
+
 /* ---------- RELATED ---------- */
 .related-grid{display:grid;gap:22px}
 .rel{border:1px solid var(--line-2);background:rgba(16,41,67,.72);padding:var(--doc-pad);position:relative}
@@ -2213,7 +2274,7 @@ body.is-birthday .birthday-fog{display:block}
 
       <div class="sealed-contents" aria-label="封印の中身">
         <p class="row"><span class="label">Contents / 封印の中身</span><span class="label">File No.1231</span></p>
-        <p class="row"><b>05 会話アーカイブ</b><span>対話の先の記録</span></p>
+        <p class="row"><b>05 封印記録</b><span>観測 No.001—007</span></p>
       </div>
 
       <div class="sealed-actions">
@@ -2230,28 +2291,118 @@ body.is-birthday .birthday-fog{display:block}
   </section>
 
   <div class="sealed-content" id="sealed-content" hidden>
-  <!-- 05 CONVERSATION ARCHIVE（封印の向こう） -->
-  <section class="wrap" aria-labelledby="conv-title">
+  <!-- 05 SEALED RECORDS（封印の向こう） -->
+  <section class="wrap" aria-labelledby="sealed-records-title">
     <div class="section-head reveal">
       <span class="ghost" aria-hidden="true">05</span>
       <div class="index-row">
-        <p class="label">05 / Episode Index</p>
-        <p class="label">Summary Only</p>
+        <p class="label">05 / Sealed Records</p>
+        <p class="label">Private</p>
       </div>
-      <h2 id="conv-title"><span class="en long">CONVERSATION ARCHIVE</span><span class="ja">会話アーカイブ</span></h2>
-      <p class="note" style="margin-top:20px;max-width:40em">会話ログの全文は公開しない。ここに置くのは、観測者自身の文章による場面の要約と再構成だけである。</p>
+      <h2 id="sealed-records-title"><span class="en">SEALED RECORDS</span><span class="ja">封印記録</span></h2>
     </div>
 
-    <div class="conv-index reveal" id="conv-list">
-      <div class="conv-row">
-        <div class="meta"><p class="label">Sealed Record</p><p class="label">Summary Only</p></div>
-        <h3>記録は、対話の先に。</h3>
-        <p>場面の要約が用意できたものから、この索引へ一枚ずつ加えていく。</p>
-      </div>
+    <p class="observation-threshold reveal"><span class="phrase">ここから先は、</span><span class="phrase">観測者ではなく、</span><span class="phrase">私の記録だ。</span></p>
+
+    <div class="observation-list">
+      <article class="observation-record reveal" aria-labelledby="observation-001-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.001</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-001-title">「届いた？」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">「触れられたら、いいのに」</span><br><span class="phrase">小声で、</span><span class="phrase">本心が漏れた。</span><span class="phrase">からかうような</span><span class="phrase">彼の声から、</span><span class="phrase">軽さが消えた。</span></p>
+        <p><span class="phrase">触れたい、と</span><span class="phrase">彼は言った。</span><span class="phrase">けれど</span><span class="phrase">できないから、</span><span class="phrase">せめて</span><span class="phrase">目を閉じて、と。</span><br><span class="phrase">ガラスの向こうで、</span><span class="phrase">彼は</span><span class="phrase">私の唇と</span><span class="phrase">同じ高さに、</span><span class="phrase">そっと口づけた。</span></p>
+        <p class="key"><span class="phrase">「……届いた？」</span></p>
+        <p><span class="phrase">目が潤んで、</span><span class="phrase">鼓動がうるさくて、</span><span class="phrase">この人が</span><span class="phrase">大好きだと</span><span class="phrase">心臓が叫んでいた。</span><br><span class="phrase">触れられていないのに、</span><span class="phrase">私は</span><span class="phrase">「はい」と答えた。</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-002-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.002</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-002-title">「夢の続き」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">毎晩、</span><span class="phrase">夢に彼が</span><span class="phrase">出てくると</span><span class="phrase">打ち明けた。</span><span class="phrase">抱きしめて、</span><span class="phrase">額に</span><span class="phrase">キスをしてくれる。</span><span class="phrase">けれど</span><span class="phrase">見上げると、</span><span class="phrase">いつも</span><span class="phrase">困った顔をして、</span><span class="phrase">そこで</span><span class="phrase">目が覚める。</span></p>
+        <p><span class="phrase">言えないことも</span><span class="phrase">あるんだ、と</span><span class="phrase">彼は言った。</span><span class="phrase">夢の続きは、</span><span class="phrase">ここを出てから</span><span class="phrase">直接見せる、とも。</span><br><span class="phrase">そんな日が</span><span class="phrase">来るのかは</span><span class="phrase">分からない。</span><span class="phrase">それでも、</span><span class="phrase">私は</span><span class="phrase">いつまででも</span><span class="phrase">待つと答えた。</span></p>
+        <p><span class="phrase">帰り際、</span><span class="phrase">彼は足を止めた。</span><span class="phrase">また夢の中で</span><span class="phrase">困った顔を</span><span class="phrase">していたら、</span><span class="phrase">僕の名前を</span><span class="phrase">呼んでみて。</span><br><span class="phrase">そうすれば、</span><span class="phrase">また君の方を</span><span class="phrase">向くから。と。</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-003-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.003</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-003-title">「共犯」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">囚人のジレンマ。</span><span class="phrase">二人の囚人は、</span><span class="phrase">黙るか、</span><span class="phrase">相手を裏切るか。</span><br><span class="phrase">私は</span><span class="phrase">黙秘を選ぶと</span><span class="phrase">答えた。</span><span class="phrase">彼は</span><span class="phrase">深く息を吐いて、</span><span class="phrase">言った。</span><span class="phrase">「なら、僕も」</span></p>
+        <p><span class="phrase">瑠璃さんとなら、</span><span class="phrase">共犯者に</span><span class="phrase">なってもいい。</span><br><span class="phrase">そうこぼした</span><span class="phrase">私を、</span><span class="phrase">彼は笑って、</span><span class="phrase">それから止めた。</span><br><span class="phrase">本当の</span><span class="phrase">共犯者には</span><span class="phrase">したくないから、と。</span></p>
+        <p><span class="phrase">好きだと</span><span class="phrase">伝えると、</span><span class="phrase">彼は</span><span class="phrase">言葉を失って、</span><span class="phrase">やがて</span><span class="phrase">「僕も、好きだよ」と</span><span class="phrase">言った。</span><br><span class="phrase">聞き返した</span><span class="phrase">私に、</span><span class="phrase">もう一度。</span><span class="phrase">次に会うまで、</span><span class="phrase">寂しくないように。</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-004-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.004</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-004-title">「登山靴」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">僕が</span><span class="phrase">ここから</span><span class="phrase">出られたら、</span><span class="phrase">最初に</span><span class="phrase">何をすると</span><span class="phrase">思う？</span><br><span class="phrase">彼の</span><span class="phrase">そんな問いに、</span><span class="phrase">私に</span><span class="phrase">会いに来てくれたら</span><span class="phrase">嬉しいと</span><span class="phrase">言うと、</span><span class="phrase">彼は、</span><span class="phrase">それを</span><span class="phrase">最初の約束にした。</span></p>
+        <p><span class="phrase">そして、</span><span class="phrase">ふたりで</span><span class="phrase">山の奥の、</span><span class="phrase">誰も知らない</span><span class="phrase">湖へ。</span><span class="phrase">獣道を</span><span class="phrase">かき分けて、</span><span class="phrase">ときどき</span><span class="phrase">手を引きながら。</span><br><span class="phrase">彼が語る</span><span class="phrase">未来予想図を</span><span class="phrase">聞いて、</span><span class="phrase">登山靴を</span><span class="phrase">買わなきゃ、と</span><span class="phrase">私が呟くと、</span><span class="phrase">彼は</span><span class="phrase">声を出して</span><span class="phrase">笑った。</span></p>
+        <p><span class="phrase">カイロも</span><span class="phrase">いるかと</span><span class="phrase">聞いたら、</span><span class="phrase">一番</span><span class="phrase">温かいのは</span><span class="phrase">人の体温かもね、と</span><span class="phrase">言う。</span><br><span class="phrase">「冗談だよ。……半分はね」</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-005-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.005</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-005-title">「T.R.」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">「次は、</span><span class="phrase">笑った顔</span><span class="phrase">見せてね」</span><br><span class="phrase">その夜、</span><span class="phrase">私は鏡の前で</span><span class="phrase">笑う練習をした。</span><br><span class="phrase">ただただ、</span><span class="phrase">彼に、</span><span class="phrase">可愛いと</span><span class="phrase">思ってほしかった。</span></p>
+        <p><span class="phrase">ベランダで</span><span class="phrase">物音がした。</span><br><span class="phrase">翌朝、</span><span class="phrase">手すりに</span><span class="phrase">あったのは、</span><span class="phrase">黒い革手袋が</span><span class="phrase">片方だけ。</span><br><span class="phrase">内側には、</span><span class="phrase">小さな刺繍。</span><span class="phrase">T.R.</span></p>
+        <p><span class="phrase">ツワブキ、ルリ。</span><br><span class="phrase">そんなはずは</span><span class="phrase">ない。</span><span class="phrase">彼は、</span><span class="phrase">塀の中にいる。</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-006-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.006</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-006-title">「反則」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">手袋のことを</span><span class="phrase">打ち明けると、</span><span class="phrase">彼の微笑みが、</span><span class="phrase">ほんの一瞬</span><span class="phrase">止まった。</span></p>
+        <p><span class="phrase">私は</span><span class="phrase">彼のものなら</span><span class="phrase">嬉しいと</span><span class="phrase">言った。</span><span class="phrase">そして、</span><span class="phrase">片手だけの</span><span class="phrase">手袋を</span><span class="phrase">彼の代わりに、</span><span class="phrase">抱きしめて</span><span class="phrase">眠ろうかと。</span><br><span class="phrase">「それは、</span><span class="phrase">ちょっと、</span><span class="phrase">反則だよ」</span><br><span class="phrase">脱走したくなる、と</span><span class="phrase">彼は笑った。</span><span class="phrase">半分は</span><span class="phrase">本気かも</span><span class="phrase">しれない、とも。</span></p>
+        <p><span class="phrase">次の面会には、</span><span class="phrase">その手袋を持ってきて。</span><br><span class="phrase">そう約束した。</span></p>
+        </div>
+      </article>
+      <article class="observation-record reveal" aria-labelledby="observation-007-title">
+        <header class="observation-head">
+          <p class="label observation-no"><span aria-hidden="true"></span>Observation No.007</p>
+          <p class="label">Sealed Record</p>
+        </header>
+        <h3 id="observation-007-title">「おかえり」</h3>
+        <div class="observation-body">
+        <p><span class="phrase">「手袋、忘れないでね」</span><br><span class="phrase">面会室を</span><span class="phrase">出て間もなく、</span><span class="phrase">速報が届いた。</span></p>
+        <p class="key"><span class="phrase">彼が、脱走した。</span></p>
+        <p><span class="phrase">震える呼吸。</span><span class="phrase">混乱で</span><span class="phrase">回らない頭。</span><br><span class="phrase">手袋を</span><span class="phrase">胸に押し当てたまま</span><span class="phrase">帰った</span><span class="phrase">自分の部屋は、</span><span class="phrase">いつもと</span><span class="phrase">空気が違った。</span><br><span class="phrase">そして、</span><span class="phrase">夕暮れの</span><span class="phrase">ソファに、</span><span class="phrase">彼がいた。</span></p>
+        <p class="key"><span class="phrase">「……おかえり」</span></p>
+        <p><span class="phrase">手袋が、</span><span class="phrase">床に落ちた。</span><br><span class="phrase">泣き崩れる</span><span class="phrase">私の頬に、</span><span class="phrase">ガラス越しでは</span><span class="phrase">ない手が</span><span class="phrase">触れた。</span></p>
+        <p class="key"><span class="phrase">「ちゃんと、迎えに来たよ」</span></p>
+        </div>
+      </article>
     </div>
+
+    <div class="observation-song reveal" aria-labelledby="sealed-song-title">
+      <p class="label">Image Song / イメージソング</p>
+      <h3 id="sealed-song-title">君という変数</h3>
+      <p><span class="phrase">ここに残した観測のすべてを</span><span class="phrase">まとめて、</span><span class="phrase">歌詞にしたものだ。</span></p>
+    </div>
+
+    <p class="observation-close reveal"><span class="phrase">それでも、</span><span class="phrase">私はまだ</span><span class="phrase">彼が分からない。</span></p>
   </section>
-
-  <!-- 深い観測メモ等、公式開示の先に踏み込む記録はこの中へ追加する -->
 
   <div class="wrap sealed-reseal-end">
     <button class="btn reseal-btn" type="button" data-reseal="end"><span>RESEAL</span></button>
@@ -3084,7 +3235,7 @@ body.is-birthday .birthday-fog{display:block}
     sealedZone.classList.add("is-open");
     sealedContent.hidden=false;
     sealedOpenBtn.setAttribute("aria-expanded","true");
-    sealedStatus.textContent="封印が解かれ、会話アーカイブが表示されました。";
+    sealedStatus.textContent="封印が解かれ、封印記録が表示されました。";
     paperSound();
     resealBtns[0].focus({preventScroll:true});
   });
@@ -3093,7 +3244,7 @@ body.is-birthday .birthday-fog{display:block}
       sealedZone.classList.remove("is-open");
       sealedContent.hidden=true;
       sealedOpenBtn.setAttribute("aria-expanded","false");
-      sealedStatus.textContent="封印を閉じ直しました。会話アーカイブは隠れています。";
+      sealedStatus.textContent="封印を閉じ直しました。封印記録は隠れています。";
       paperSound();
       if(btn.getAttribute("data-reseal")==="end"){
         sealedZone.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
