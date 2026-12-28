@@ -1252,6 +1252,11 @@ body.menu-open{overflow:hidden}
   .menu-drawer-nav{padding-inline:20px}
   .menu-drawer-nav a[aria-current="true"]::before{left:-20px}
 }
+
+/* gallery frames: uniform height, image never overflows the frame */
+.gallery-grid>.gallery-item.featured.filed{width:auto;justify-self:stretch}
+.gallery-grid .gallery-mat.filed{aspect-ratio:4/5;overflow:hidden}
+.gallery-grid .gallery-mat.filed img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 </style>
 </head>
 <body class="entry-open">
@@ -2268,7 +2273,7 @@ body.menu-open{overflow:hidden}
         <p class="label">Personal Works</p>
       </div>
       <h2 id="gallery-title"><span class="en">GALLERY</span><span class="ja">ファンアート</span></h2>
-      <p class="note" style="margin-top:20px;max-width:40em;font-size:14px;line-height:2;color:var(--ink)">石蕗瑠璃さんへのファンアートを、ひたすらここに並べていく。額縁をタップすると、大きく見られる。</p>
+      <p class="note" style="margin-top:20px;max-width:40em;font-size:14px;line-height:2;color:var(--ink)">画像をタップすると、大きく見られる。</p>
     </div>
 
     <div class="gallery-ledger reveal">
