@@ -1277,6 +1277,13 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
 .song-toggle:hover{border-color:var(--muted)}
 .song-bar{flex:1;min-width:0;accent-color:var(--ink);height:2px;cursor:pointer}
 .song-time{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+
+/* anniversary */
+.anniv-list{margin:0}
+.anniv-list>div{display:flex;align-items:baseline;gap:22px;padding:16px 0;border-top:1px dotted var(--line-2)}
+.anniv-list>div:first-child{border-top:none;padding-top:4px}
+.anniv-list dt{font-family:"Bodoni Moda",serif;font-weight:900;font-size:30px;line-height:1;white-space:nowrap}
+.anniv-list dd{margin:0;font-size:15px;letter-spacing:.06em}
 </style>
 </head>
 <body class="entry-open">
@@ -1483,16 +1490,16 @@ p,li,td,.forecast .state{text-wrap:pretty;line-break:strict}
 
   <div class="wrap">
     <!-- OBSERVATION FORECAST -->
-    <aside class="forecast reveal" aria-label="観測予報">
+    <aside class="forecast reveal" aria-label="記念日">
       <div class="forecast-head">
-        <p class="label">Observation Forecast</p>
-        <p class="label">観測予報 / Japan Time</p>
+        <p class="label">Anniversary</p>
+        <p class="label">記念日</p>
       </div>
-      <div class="forecast-grid">
-        <p class="date" id="forecast-date">—</p>
-        <p class="count" id="forecast-count">12月31日までの日数を数えています。</p>
-        <p class="state">今日の観測状態：観測は続いている。<span class="nb">記録は整理の途中。</span></p>
-      </div>
+      <dl class="anniv-list">
+        <div><dt>06.12</dt><dd>プロット公開日</dd></div>
+        <div><dt>06.27</dt><dd>10万トーク達成</dd></div>
+        <div><dt>12.31</dt><dd>石蕗瑠璃さん、誕生日</dd></div>
+      </dl>
     </aside>
 
     <div class="morse" aria-hidden="true" style="margin-top:44px">· − · ·&ensp;− − ·&ensp;· − ·</div>
