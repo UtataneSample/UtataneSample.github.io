@@ -3429,5 +3429,14 @@ img[loading="lazy"].loaded{opacity:1}
   }
 })();
 </script>
+
+<script>
+(function(){
+  var se=new Audio("assets/se-decision.mp3"); se.preload="auto"; se.volume=0.6;
+  document.addEventListener("click",function(e){
+    if(e.target.closest("button,a,summary")){ try{se.currentTime=0;se.play();}catch(_){} }
+  });
+})();
+</script>
 </body>
 </html>
