@@ -2697,18 +2697,18 @@ img[loading="lazy"].loaded{opacity:1}
   var weekdays = ["日","月","火","水","木","金","土"];
   var todayUTC = Date.UTC(today.y,today.m-1,today.d);
   var wd = weekdays[new Date(todayUTC).getUTCDay()];
-  document.getElementById("forecast-date").textContent =
+  var fd=document.getElementById("forecast-date"); if(fd) fd.textContent =
     today.y + "." + String(today.m).padStart(2,"0") + "." + String(today.d).padStart(2,"0") + "（" + wd + "）";
   var countEl = document.getElementById("forecast-count");
   var isBirthday = (today.m===12 && today.d===31);
   var daysToBirthday = 0;
   if(isBirthday){
-    countEl.textContent = "本日、観測対象の誕生日。";
+    if(countEl) countEl.textContent = "本日、観測対象の誕生日。";
   }else{
     var target = Date.UTC(today.y,11,31);
     if(target < todayUTC) target = Date.UTC(today.y+1,11,31);
     daysToBirthday = Math.round((target-todayUTC)/86400000);
-    countEl.innerHTML = "12月31日まで、あと<strong>" + daysToBirthday + "</strong>日。";
+    if(countEl) countEl.innerHTML = "12月31日まで、あと<strong>" + daysToBirthday + "</strong>日。";
   }
   document.getElementById("fw-date").textContent =
     today.y + "." + String(today.m).padStart(2,"0") + "." + String(today.d).padStart(2,"0") + "（" + wd + "）";
