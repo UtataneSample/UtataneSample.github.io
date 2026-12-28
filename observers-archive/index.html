@@ -1434,7 +1434,7 @@ body.is-birthday .birthday-fog{display:block}
   position:relative;margin:0;border:1px solid var(--line-2);
   overflow:hidden;background:#081627;isolation:isolate;
 }
-.art-figure>img{display:block;width:100%;height:100%;object-fit:cover}
+.art-figure>img{display:block;width:100%;height:auto}
 .art-figure figcaption{
   position:absolute;left:12px;bottom:10px;z-index:2;
   padding:5px 8px;background:rgba(5,14,24,.72);
@@ -1442,11 +1442,9 @@ body.is-birthday .birthday-fog{display:block}
   letter-spacing:.18em;line-height:1.5;color:var(--ink);white-space:nowrap;
 }
 .art-material{position:absolute;pointer-events:none;z-index:1}
-.cover-art{height:clamp(215px,58vw,350px);margin-top:26px}
-.cover-art>img{object-position:50% 36%}
+.cover-art{margin-top:26px}
 .cover-art .art-material{width:200px;right:-58px;top:-70px;opacity:.5;mix-blend-mode:screen}
-.invite-art{height:clamp(230px,62vw,370px);margin-top:36px}
-.invite-art>img{object-position:50% 42%}
+.invite-art{margin-top:36px}
 .invite-art .art-material{width:54px;left:-8px;top:-16px;opacity:.88;transform:rotate(-4deg)}
 .paper-doc{position:relative;overflow:hidden}
 .paper-doc>*{position:relative;z-index:1}
@@ -1459,8 +1457,7 @@ body.is-birthday .birthday-fog{display:block}
   position:absolute;width:118px;right:0;top:118px;z-index:1;
   opacity:.94;transform:rotate(-7deg);pointer-events:none;
 }
-.sealed-art{height:clamp(210px,56vw,320px);margin:26px 0 4px}
-.sealed-art>img{object-position:50% 30%}
+.sealed-art{margin:26px 0 4px}
 .sealed-art .art-material{width:170px;right:-34px;bottom:-42px;opacity:.34;filter:invert(1)}
 .perfume-slip{overflow:hidden}
 .perfume-slip>*{position:relative;z-index:1}
@@ -1468,14 +1465,11 @@ body.is-birthday .birthday-fog{display:block}
   position:absolute;width:92px;right:8px;top:8px;z-index:0;
   opacity:.72;pointer-events:none;
 }
-.song-art{height:clamp(190px,52vw,300px);margin:22px 0 24px}
-.song-art>img{object-position:50% 48%}
+.song-art{margin:22px 0 24px}
 .song-art .art-material{width:150px;right:-38px;top:-48px;opacity:.62;mix-blend-mode:screen}
-.observe-art{height:clamp(220px,60vw,350px);margin:34px 0}
-.observe-art>img{object-position:50% 38%}
+.observe-art{margin:34px 0}
 .observe-art .art-material{width:150px;left:-68px;top:-68px;opacity:.34;filter:invert(1)}
-.creator-art{height:clamp(215px,58vw,340px);margin:34px 0}
-.creator-art>img{object-position:50% 28%}
+.creator-art{margin:34px 0}
 .creator-art .art-material{width:150px;right:-34px;top:-44px;opacity:.78}
 .colophon{position:relative;overflow:hidden}
 .colophon>*{position:relative;z-index:1}
@@ -1630,7 +1624,6 @@ body.is-birthday .birthday-fog{display:block}
 
     <figure class="art-figure cover-art reveal">
       <img src="assets/ruri-cover-gerbera.jpg" alt="深い青を背に、赤いガーベラに顔の半分を隠した石蕗瑠璃" width="1400" height="1092">
-      <img class="art-material" src="assets/mat-wire-disc.png" alt="" aria-hidden="true">
       <figcaption>Observation 00 / Gerbera</figcaption>
     </figure>
 
@@ -1698,7 +1691,6 @@ body.is-birthday .birthday-fog{display:block}
     </div>
     <figure class="art-figure invite-art reveal">
       <img src="assets/ruri-reading.jpg" alt="薄暗い部屋で本を読む石蕗瑠璃" width="1400" height="1057" loading="lazy" decoding="async">
-      <img class="art-material" src="assets/mat-torn-graph.png" alt="" aria-hidden="true">
       <figcaption>Observation 02 / Reading</figcaption>
     </figure>
   </section>
@@ -1744,7 +1736,6 @@ body.is-birthday .birthday-fog{display:block}
       </div>
 
       <article class="paper-doc reveal">
-        <img class="paper-material" src="assets/mat-graph-paper.png" alt="" aria-hidden="true">
         <div class="file-head">
           <div>
             <p class="label">Subject Name</p>
@@ -1781,7 +1772,6 @@ body.is-birthday .birthday-fog{display:block}
        @mezamesoshi はシャバ田様の別アカウント。 -->
   <section class="wrap" id="creator-words" aria-labelledby="creator-words-title">
     <div class="section-head posts-head reveal">
-      <img class="posts-material" src="assets/mat-hand-point.png" alt="" aria-hidden="true">
       <span class="ghost" aria-hidden="true">04</span>
       <div class="index-row">
         <p class="label">04 / Posts — X</p>
@@ -2358,7 +2348,6 @@ body.is-birthday .birthday-fog{display:block}
 
       <figure class="art-figure sealed-art">
         <img src="assets/ruri-red-hands.jpg" alt="赤い手に囲まれ、こちらを見る石蕗瑠璃" width="1092" height="1400" loading="lazy" decoding="async">
-        <img class="art-material" src="assets/mat-hatch.png" alt="" aria-hidden="true">
         <figcaption>Sealed / Red Hands</figcaption>
       </figure>
 
@@ -2522,7 +2511,6 @@ body.is-birthday .birthday-fog{display:block}
 
     <div class="related-grid">
       <article class="rel perfume-slip reveal">
-        <img class="perfume-material" src="assets/mat-liquid.png" alt="" aria-hidden="true">
         <p class="rel-no" aria-hidden="true">01</p>
         <h3><span class="en">IMAGE PERFUME</span>イメージ香水</h3>
         <p>イメージ香水の注文記録。届いたら、<span class="nb">香りの構成と選定理由を</span><span class="nb">この伝票へ書き足す。</span></p>
@@ -2539,7 +2527,6 @@ body.is-birthday .birthday-fog{display:block}
         <p><span class="phrase">彼と交わした言葉から、</span><span class="phrase">音楽というかたちに</span><span class="phrase">残したもの。</span><br><span class="phrase">対話の中で見つけた</span><span class="phrase">感情や断片を、</span><span class="phrase">観測者なりの解釈で</span><span class="phrase">歌にしています。</span><br><span class="phrase">これは、彼に捧げる</span><span class="phrase">個人的な創作記録です。</span></p>
         <figure class="art-figure song-art">
           <img src="assets/ruri-train.jpg" alt="赤い光の車内で、同じ姿の石蕗瑠璃が並んで座っている" width="1400" height="783" loading="lazy" decoding="async">
-          <img class="art-material" src="assets/mat-wire-ring.png" alt="" aria-hidden="true">
           <figcaption>Image Song / Variable</figcaption>
         </figure>
         <div class="song-player">
@@ -2862,7 +2849,6 @@ body.is-birthday .birthday-fog{display:block}
 
     <figure class="art-figure observe-art reveal">
       <img src="assets/ruri-corridor.jpg" alt="薄暗い廊下で腕を組み、こちらを見る石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async">
-      <img class="art-material" src="assets/mat-orbit.png" alt="" aria-hidden="true">
       <figcaption>Door / Corridor</figcaption>
     </figure>
 
@@ -2957,7 +2943,6 @@ body.is-birthday .birthday-fog{display:block}
 
     <figure class="art-figure creator-art reveal">
       <img src="assets/ruri-clasped-hands.jpg" alt="両手を重ね、微笑んでこちらを見る石蕗瑠璃" width="1400" height="1092" loading="lazy" decoding="async">
-      <img class="art-material" src="assets/mat-black-moon.png" alt="" aria-hidden="true">
       <figcaption>Gratitude / Hands</figcaption>
     </figure>
 
@@ -2993,7 +2978,6 @@ body.is-birthday .birthday-fog{display:block}
 
   <!-- 10 COLOPHON -->
   <footer class="colophon wrap" id="colophon" aria-labelledby="colophon-title">
-    <img class="colophon-material" src="assets/mat-starburst.png" alt="" aria-hidden="true">
     <p class="label" style="margin-bottom:22px">10 / Colophon</p>
     <h2 id="colophon-title" class="big-unofficial">UNOFFICIAL<br>FAN ART</h2>
     <p class="ja-unofficial">非公式ファンアート</p>
