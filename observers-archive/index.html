@@ -2788,17 +2788,14 @@ img[loading="lazy"].loaded{opacity:1}
     if(Math.random()<0.6) pianoNote(base*1.5,t+0.9,0.016);
     ambientTimer=setTimeout(ambientStep,6500+Math.random()*3500);
   }
+  var bgm=new Audio("assets/bgm.mp3"); bgm.loop=true; bgm.volume=0.5; bgm.preload="none";
   function setSound(on){
     if(on){
-      if(!ensureAudio()) return;
-      audioCtx.resume();
       soundOn=true;
-      clearTimeout(ambientTimer);
-      ambientStep();
+      bgm.play().catch(function(){});
     }else{
       soundOn=false;
-      clearTimeout(ambientTimer);
-      if(audioCtx) audioCtx.suspend();
+      bgm.pause();
     }
     toggleBtn.setAttribute("aria-pressed",String(soundOn));
     toggleText.textContent = soundOn ? "SOUND ON" : "SOUND OFF";
