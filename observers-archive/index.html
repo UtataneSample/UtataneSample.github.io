@@ -2487,12 +2487,12 @@ body.is-birthday .birthday-fog{display:block}
       <article class="rel reveal">
         <p class="rel-no" aria-hidden="true">03</p>
         <h3><span class="en">BIRTHDAY</span>誕生日イラスト</h3>
-        <div class="birthday-frame" role="img" aria-label="誕生日イラストの封印枠。12月31日。">
-          <p class="label">Sealed / 封印</p>
+        <div class="birthday-frame" id="birthday-frame" role="img" aria-label="誕生日イラストの封印枠。12月31日。">
+          <p class="label" id="birthday-frame-state">Sealed / 封印</p>
           <p class="big-date" aria-hidden="true">12.31</p>
           <p class="label">Personal Illustration</p>
         </div>
-        <p style="font-family:'Bodoni Moda',serif;font-style:italic;letter-spacing:.04em">To be continued, on 12.31.</p>
+        <p id="birthday-frame-caption" style="font-family:'Bodoni Moda',serif;font-style:italic;letter-spacing:.04em">To be continued, on 12.31.</p>
       </article>
     </div>
       <div id="gallery" aria-labelledby="gallery-title" style="margin-top:84px">
@@ -3476,6 +3476,14 @@ body.is-birthday .birthday-fog{display:block}
   (function(){
     var unsealed=(today.m===12&&today.d===31)||(today.m===1&&today.d<=7);
     if(!unsealed) return;
+    var bFrame=document.getElementById("birthday-frame");
+    if(bFrame){
+      bFrame.setAttribute("aria-label","誕生日イラスト。12月31日、開封済み。GalleryのNo.016からNo.019。");
+      var bState=document.getElementById("birthday-frame-state");
+      if(bState) bState.textContent="Open / 開封";
+      var bCaption=document.getElementById("birthday-frame-caption");
+      if(bCaption) bCaption.textContent="Happy birthday, Ruri.";
+    }
     var sealed=document.getElementById("gallery-sealed");
     if(!sealed||!sealed.parentNode) return;
     for(var i=3;i>=0;i--){
