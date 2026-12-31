@@ -3472,9 +3472,9 @@ body.is-birthday .birthday-fog{display:block}
     });
   });
 
-  /* ---------- Gallery: sealed frame opens 12.31-01.07 (JST) ---------- */
+  /* ---------- Gallery: birthday frames unsealed 2026-12-31, permanent ---------- */
   (function(){
-    var unsealed=(today.m===12&&today.d===31)||(today.m===1&&today.d<=7);
+    var unsealed=true;
     if(!unsealed) return;
     var bFrame=document.getElementById("birthday-frame");
     if(bFrame){
